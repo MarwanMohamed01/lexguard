@@ -56,5 +56,12 @@
   // Secret names only (values are set with `wrangler secret put`, or .dev.vars locally).
   // TENANT_KEYS: JSON object mapping SHA-256(api key) in hex to a tenant ID.
   "secrets": { "required": ["TENANT_KEYS"] },
+  // M6 (D56, D57). All three are OFF by default (empty = off):
+  //  AI_GATEWAY_ID      an AI Gateway for the exact-match answer cache; created by Marwan, never
+  //                     by deploy. Calls through it turn log collection off (T24).
+  //  ROUTER_LARGE_MODEL a priced Workers AI model (packages/router cost table) for the checker to
+  //                     escalate to; unset because no routing policy beat always-small yet (D56).
+  //  ROUTER_POLICY      packages/router POLICIES name; "broken" = escalate only invalid answers.
+  "vars": { "AI_GATEWAY_ID": "", "ROUTER_LARGE_MODEL": "", "ROUTER_POLICY": "broken" },
   // More bindings (Queues...) are added in later milestones.
 }

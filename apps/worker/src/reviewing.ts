@@ -25,6 +25,14 @@ import {
 import type { Section } from "@lexguard/chunker";
 import { isInstructionLike } from "@lexguard/guardrails";
 import { gdpr, getRule, ndaPlaybook, ruleText, type Rulebook } from "@lexguard/rulebook";
+import {
+  cacheKey,
+  NEURON_PRICES,
+  POLICIES,
+  routedCheck,
+  type EscalationPolicy,
+  type TierModel,
+} from "@lexguard/router";
 import { chunkedText, verifyClaim, type Claim } from "@lexguard/verifier";
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
@@ -32,17 +40,22 @@ import { z } from "zod";
 import {
   actualNeurons,
   DAILY_EXTRACT_NEURONS,
+  estimateNeurons,
   EXTRACT_MODEL,
+  MAX_OUTPUT_TOKENS,
   STEP,
   workersAiCompletion,
   type Completion,
+  type CompletionHint,
+  type GatewayOptions,
   type StepRunner,
 } from "./extraction";
-import { estimateNeurons } from "./extraction";
 import { hybridTopChunks, type SearchServices } from "./search";
 import { vectorIndex, workersAiEmbedder } from "./indexing";
 
 export const REVIEW_MODEL = EXTRACT_MODEL;
+/** Price for a routed model with no table entry: the dearest one we know, never zero. */
+const MODEL_PRICE_FALLBACK = { input: 127_273, output: 400_000 };
 /** Model, checker prompt and verifier rules: a change to any of them is a new version. */
 export const REVIEW_VERSION = `${REVIEW_MODEL}/${CHECK_PROMPT_VERSION}/verify-1`;
 /** Rules per Workflow step (3,000 steps a day on Free, D43). */
@@ -71,8 +84,20 @@ export interface ReviewParams {
   jobId: string;
 }
 
+/**
+ * Model routing for the checker (D55, D57). Off unless a large model is configured: with one
+ * model there is nobody to escalate to, and the measurement (D56) found no policy that beats
+ * always-small with the models we could test.
+ */
+export interface RoutingServices {
+  policy: EscalationPolicy;
+  /** Must have a Neuron price (cost.ts); asked only when the policy says so. */
+  largeModel: string;
+}
+
 export interface ReviewServices {
-  complete(prompt: { system: string; user: string }): Promise<Completion>;
+  complete(prompt: { system: string; user: string }, hint?: CompletionHint): Promise<Completion>;
+  routing?: RoutingServices | undefined;
   nonce(): string;
   today(): string;
   /** Embeddings and Vectorize for hybrid search; without them, keyword search only. */
@@ -200,40 +225,132 @@ export async function runReview(
 
       let result: CheckResult | null = null;
       let neurons = 0;
+      let route: string | null = null;
       if (passages.length > 0) {
-        const nonce = services.nonce();
-        const estimate = estimateNeurons(
-          buildCheckPrompt(
+        const texts = passages.map((p) => p.text);
+        // Exact-match cache key (D56): tenant, pipeline version, rulebook, model, rule, passages.
+        // The nonce is not in it; a different tenant or version can never share an answer (T14).
+        const keyFor = (model: string) =>
+          cacheKey(
+            {
+              tenantId,
+              promptVersion: REVIEW_VERSION,
+              rulebookVersion: `${book.source.id}@${book.source.sourceSha256.slice(0, 16)}`,
+              model,
+            },
             rulePrompt,
-            passages.map((p) => p.text),
-            nonce,
-          ),
-        );
+            texts,
+          );
         const day = services.today();
-        const [, reserved] = await db.batch([
-          db.prepare("INSERT OR IGNORE INTO neuron_budget (day, neurons) VALUES (?, 0)").bind(day),
+        // One atomic reservation per model call, settled with the real cost afterwards.
+        const reserve = async (estimate: number) => {
+          const [, reserved] = await db.batch([
+            db
+              .prepare("INSERT OR IGNORE INTO neuron_budget (day, neurons) VALUES (?, 0)")
+              .bind(day),
+            db
+              .prepare(
+                "UPDATE neuron_budget SET neurons = neurons + ? WHERE day = ? AND neurons + ? <= ?",
+              )
+              .bind(estimate, day, estimate, DAILY_EXTRACT_NEURONS),
+          ]);
+          return reserved?.meta.changes === 1;
+        };
+        const settle = (estimate: number, actual: number) =>
           db
-            .prepare(
-              "UPDATE neuron_budget SET neurons = neurons + ? WHERE day = ? AND neurons + ? <= ?",
-            )
-            .bind(estimate, day, estimate, DAILY_EXTRACT_NEURONS),
-        ]);
-        if (reserved?.meta.changes !== 1) return { budget: true };
-        const call: { completion: Completion | null } = { completion: null };
-        result = await checkRule(
-          rulePrompt,
-          passages.map((p) => p.text),
-          async (prompt) => {
-            call.completion = await services.complete(prompt);
-            return call.completion.text;
-          },
-          { nonce },
-        );
-        neurons = call.completion === null ? estimate : actualNeurons(call.completion, estimate);
-        await db
-          .prepare("UPDATE neuron_budget SET neurons = max(0, neurons + ?) WHERE day = ?")
-          .bind(neurons - estimate, day)
-          .run();
+            .prepare("UPDATE neuron_budget SET neurons = max(0, neurons + ?) WHERE day = ?")
+            .bind(actual - estimate, day)
+            .run();
+
+        const routing = services.routing;
+        if (routing === undefined) {
+          const nonce = services.nonce();
+          const estimate = estimateNeurons(buildCheckPrompt(rulePrompt, texts, nonce));
+          if (!(await reserve(estimate))) return { budget: true };
+          const call: { completion: Completion | null } = { completion: null };
+          result = await checkRule(
+            rulePrompt,
+            texts,
+            async (prompt) => {
+              call.completion = await services.complete(prompt, {
+                cacheKey: await keyFor(REVIEW_MODEL),
+              });
+              return call.completion.text;
+            },
+            { nonce },
+          );
+          neurons = call.completion === null ? estimate : actualNeurons(call.completion, estimate);
+          await settle(estimate, neurons);
+        } else {
+          const budget = { refused: false };
+          const priceOf = (model: string) =>
+            Object.hasOwn(NEURON_PRICES, model)
+              ? (NEURON_PRICES[model] ?? MODEL_PRICE_FALLBACK)
+              : MODEL_PRICE_FALLBACK;
+          const tier = (model: string): TierModel => ({
+            model,
+            complete: async (prompt) => {
+              const price = priceOf(model);
+              const estimate = estimateNeurons(prompt, price);
+              if (!(await reserve(estimate))) {
+                budget.refused = true;
+                throw new Error("daily_budget");
+              }
+              const completion = await services.complete(prompt, {
+                model,
+                cacheKey: await keyFor(model),
+              });
+              await settle(estimate, actualNeurons(completion, estimate, price));
+              return {
+                text: completion.text,
+                usage: {
+                  inputTokens:
+                    completion.inputTokens ??
+                    Math.ceil((prompt.system.length + prompt.user.length) / 3),
+                  outputTokens: completion.outputTokens ?? MAX_OUTPUT_TOKENS,
+                },
+              };
+            },
+          });
+          const routed = await routedCheck({
+            rule: rulePrompt,
+            passages: texts,
+            risk: "low",
+            policy: routing.policy,
+            tiers: { small: tier(REVIEW_MODEL), large: tier(routing.largeModel) },
+            nonce: () => services.nonce(),
+            // The atomic reservation inside the call is the real guard; this only avoids
+            // asking for a call that cannot be paid for.
+            canAfford: async (_tier, worst) => {
+              const row = await db
+                .prepare("SELECT neurons FROM neuron_budget WHERE day = ?")
+                .bind(day)
+                .first<{ neurons: number }>();
+              return (row?.neurons ?? 0) + worst <= DAILY_EXTRACT_NEURONS;
+            },
+          });
+          if (!routed.result.ok) {
+            if (budget.refused) return { budget: true };
+            // Every call threw (provider down): let the Workflow step retry, as one model does.
+            const first = routed.calls[0]?.error;
+            if (first != null && routed.calls.every((c) => c.error !== null)) {
+              throw new Error(first);
+            }
+          }
+          result = routed.result;
+          neurons = routed.neurons;
+          route = JSON.stringify({
+            tier: routed.tier,
+            escalatedFor: routed.escalatedFor,
+            keptSmall: routed.keptSmall,
+            calls: routed.calls.map((c) => ({
+              tier: c.tier,
+              model: c.model,
+              cached: c.cached,
+              neurons: Math.round(c.neurons * 100) / 100,
+            })),
+          });
+        }
       }
 
       // No passage at all: nothing addresses the rule, a silent claim without a model call.
@@ -294,8 +411,8 @@ export async function runReview(
       await db
         .prepare(
           `INSERT OR REPLACE INTO review_claims (tenant_id, document_id, rule_id, outcome, verdict,
-             claimed, evidence, rule_quote, reason, refs, problems, passages, neurons, withheld)
-           SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${OWNS}`,
+             claimed, evidence, rule_quote, reason, refs, problems, passages, neurons, withheld, route)
+           SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${OWNS}`,
         )
         .bind(
           tenantId,
@@ -314,6 +431,7 @@ export async function runReview(
           passages.length,
           neurons,
           withheld,
+          route,
           ...owner,
         )
         .run();
@@ -401,14 +519,42 @@ export async function runReview(
   }
 }
 
+/** A saved answer holds contract-derived text: keep it a day, no longer. */
+export const CACHE_TTL_SECONDS = 86_400;
+
+/** AI Gateway for the cache; an empty or missing ID means no Gateway (D56, T24). */
+export function gatewayFrom(env: { AI_GATEWAY_ID?: string }): GatewayOptions | undefined {
+  const id = env.AI_GATEWAY_ID?.trim() ?? "";
+  return id === "" ? undefined : { id, ttlSeconds: CACHE_TTL_SECONDS };
+}
+
+/** Routing needs a priced large model; any other setting leaves routing off. */
+export function routingFrom(env: {
+  ROUTER_LARGE_MODEL?: string;
+  ROUTER_POLICY?: string;
+}): RoutingServices | undefined {
+  const largeModel = env.ROUTER_LARGE_MODEL?.trim() ?? "";
+  if (largeModel === REVIEW_MODEL || !Object.hasOwn(NEURON_PRICES, largeModel)) return undefined;
+  const name = env.ROUTER_POLICY?.trim() ?? "broken";
+  const policy = Object.hasOwn(POLICIES, name)
+    ? POLICIES[name as keyof typeof POLICIES]
+    : POLICIES.broken;
+  return { policy, largeModel };
+}
+
+/** Everything the review job calls out to, from the environment's bindings and settings. */
+export function reviewServices(env: Env): ReviewServices {
+  return {
+    complete: workersAiCompletion(env.AI, gatewayFrom(env)),
+    routing: routingFrom(env),
+    nonce: () => crypto.randomUUID().replaceAll("-", ""),
+    today: () => new Date().toISOString().slice(0, 10),
+    search: { embed: workersAiEmbedder(env.AI), vectors: vectorIndex(env) },
+  };
+}
+
 export class ReviewDocument extends WorkflowEntrypoint<Env, ReviewParams> {
   override async run(event: Readonly<WorkflowEvent<ReviewParams>>, step: WorkflowStep) {
-    const services: ReviewServices = {
-      complete: workersAiCompletion(this.env.AI),
-      nonce: () => crypto.randomUUID().replaceAll("-", ""),
-      today: () => new Date().toISOString().slice(0, 10),
-      search: { embed: workersAiEmbedder(this.env.AI), vectors: vectorIndex(this.env) },
-    };
-    return runReview(this.env.DB, services, event.payload, step);
+    return runReview(this.env.DB, reviewServices(this.env), event.payload, step);
   }
 }

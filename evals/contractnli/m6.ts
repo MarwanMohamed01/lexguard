@@ -97,7 +97,7 @@ export function scoreRouting(
   name: string,
   pairs: readonly PairRecord[],
   escalate: Decision,
-  options: { largeFirst?: (pair: PairRecord) => boolean } = {},
+  options: { largeFirst?: (pair: PairRecord) => boolean; largeModel?: string } = {},
 ): RoutingScore {
   let neurons = 0;
   let ms = 0;
@@ -116,7 +116,7 @@ export function scoreRouting(
       ms += small.ms;
     }
     if (goes) {
-      neurons += neuronsOf(large, LARGE_MODEL);
+      neurons += neuronsOf(large, options.largeModel ?? LARGE_MODEL);
       ms += large.ms;
       if (!first) {
         escalated++;

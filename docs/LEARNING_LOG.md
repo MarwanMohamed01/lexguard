@@ -687,3 +687,82 @@ results and the quiz come at the end of this section.)
   The data says the boilerplate is not shared across contracts at the level the model reads
   (ten sentences at once). Better to measure and drop a feature than to ship a cache that never
   hits, or worse, one that hits wrongly on "shall" vs "shall not".
+
+### Step 6 — Plugging it into the real pipeline (in very simple words)
+
+- **Everything is switched off by default.** Think of three light switches on the Worker, all
+  "off": the Gateway (the notebook shelf at Cloudflare), a second model (the senior lawyer), and
+  the rule for when to call them. With all three off the Worker behaves exactly as before; only
+  one thing is always on: every call now carries the notebook label (our cache key), and each
+  stored claim records which model answered (the `route` note).
+- **Why off?** Turning them on needs things only you can do (create a Gateway, pick and measure a
+  stronger model). We built and tested the plumbing so it is one setting away.
+- **The privacy detail that matters.** A Gateway keeps a diary of every request by default,
+  including the full contract text. Every call through it says "do not keep a diary"
+  (`collectLog: false`) and "forget this answer after a day".
+- **Worked example.** You review the same NDA twice. Both times the checker sees the same rule
+  and the same ten sentences, so the label is identical: the second review's calls come back from
+  the Gateway shelf without paying Neurons. If two different customers upload the same NDA, their
+  labels differ because the customer is part of the label.
+- **If the cheap model is down**, the routed path asks the other model instead (failover). If
+  both are down, the step is retried by the Workflow, exactly like before.
+
+### What was built (the whole milestone, in very simple words)
+
+Lexguard can now **choose which model reads a clause, remember answers, and measure whether that
+was worth it.**
+
+| Piece                                | What it does                                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/router` escalation policy  | Plain rules (invalid answer, claim with no real quote, the verdict, the rule's risk) say whether to ask a second model                   |
+| `packages/router` cost table         | Turns tokens into Neurons per model, from Cloudflare's price list (checked 2026-11-27)                                                   |
+| `packages/router` routed check       | Cheap model first, at most two calls, a failed big model never replaces a valid small answer, a budget hook, every decision in the trace |
+| `packages/router` cache              | A label (key) made of customer, versions, model, rule text and passages; near-duplicate finder behind a "risky words" guard              |
+| `evals/contractnli/m6*`              | The measurement: routing vs "always small", "always large", random, oracle; cache replay                                                 |
+| `evals/results/m6-pairs.json` + gate | Derived per-pair data committed, re-scored in CI with no network and no key                                                              |
+| Worker: cache key, Gateway options   | Every model call carries our cache key; Gateway calls never keep a log; 24-hour TTL                                                      |
+| Worker: routing + `route` note       | Failover and escalation behind a setting; each claim records which model answered                                                        |
+| Migration 0010                       | Adds the `route` note column (written, not applied to the real database)                                                                 |
+
+### Every test and measurement, with numbers
+
+- **Docs checked (2026-11-27):** AI Gateway cache is exact match only (semantic is "planned"), our
+  own key is allowed, free; Workers AI prices per model; Gateway logs keep prompts by default.
+- **Routing, 200 saved pairs:** always small 0.692 macro F1 (1,107 Neurons per 100 checks);
+  always large 0.654 (3,393); `broken_or_silent` 0.680, `broken_or_conflicts` 0.662,
+  `broken_or_nonagree` 0.649; random routing at the same rates 0.680 / 0.689 / 0.675; oracle 0.765
+  at 5% escalation. **Result: failed to beat "always small"**, and the signals were no better than
+  chance. The cheap model never broke the form (0 of 289), so the default policy only watches for
+  that.
+- **Cache, 340 real prompts:** same review twice: 289 of 578 hits, 0 wrong, 3,176 Neurons and 919
+  seconds saved. Across 20 NDAs: 0 exact hits, 0 near hits at thresholds 0.5 to 0.95; two
+  customers never shared an entry (hits exactly doubled). **Passed** the safety questions;
+  **failed** the hope of boilerplate savings.
+- **Tests:** router 13 -> 58, evals 147 -> 173, worker 178 -> 195; 864 in all, all green in
+  `npm run check`.
+- **Mutation checks (break the code on purpose, see if a test notices):** router routed check 24
+  (19 caught first, 4 gaps closed, 1 equivalent), router cache 42 (36 first, 6 gaps closed),
+  eval code 26 (23 first, 3 gaps closed), Worker 35 (31 first, 4 gaps closed). Final: 0 real
+  survivors.
+- **CI gate:** `evals/contractnli/m6.test.ts` (26 tests): always-small macro F1 at least 0.67,
+  accuracy at least 0.77, evidence precision at least 0.90; the default policy within 1% quality and
+  10% cost; every policy's escalation equals an independent count; cache: rerun at least 50% hits
+  with 0 wrong, tenants never share, the guard never adds a wrong hit.
+- **Not done, and why:** nothing deployed or created (rules of the run); the strongest model was
+  not measured (today's free Neurons were already spent); the last 51 gemma-4 checker pairs and the
+  last 2 injection cases wait for 00:00 UTC (Open items).
+
+### Lessons
+
+- **Measure the second opinion before paying for it.** The "stronger" model was not stronger,
+  so the router had nothing to add; the oracle row shows what a truly stronger model could add.
+- **A cache hit rate is a property of the data, not the code.** Different contracts share almost
+  no sentences; the same contract reviewed again shares all of them.
+- **A random lock word and an exact-match cache do not mix.** The nonce that protects the prompt
+  also makes every request unique; the key has to be built without it.
+- **Shell edits were again the main source of lost time** (backticks and apostrophes inside
+  one-line scripts): writing the script to a file and running it was reliable.
+
+### Quiz score
+
+- End of M6: _not taken yet_ (questions in `docs/QUIZ_M6.md`; record the score here).

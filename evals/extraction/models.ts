@@ -155,6 +155,7 @@ const WORKERS_AI_PRICES: Record<string, { input: number; output: number }> = {
   "@cf/google/gemma-4-26b-a4b-it": { input: 9_091, output: 27_273 },
   "@cf/qwen/qwen3-30b-a3b-fp8": { input: 4_625, output: 30_475 },
   "@cf/openai/gpt-oss-20b": { input: 18_182, output: 27_273 },
+  "@cf/openai/gpt-oss-120b": { input: 31_818, output: 68_182 },
 };
 
 const workersAiModel = (name: string) =>

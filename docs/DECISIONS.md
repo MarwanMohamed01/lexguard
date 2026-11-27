@@ -2073,3 +2073,45 @@ cacheKey, cacheTtl, collectLog: false } })`. Our `cacheKey` is passed as the Gat
   untested key-format tag, a redundant field now removed, "best not first" near match, digits in
   the risk profile): all closed, 0 survive; eval code 26 breakages, 3 first survived (the interval
   bounds, a vacuous tenant test, one spec lost to formatting): closed, 0 survive.
+
+## D57. Routing and the exact cache in the Worker, off by default (M6 step 6, 2026-11-27)
+
+- **Nothing is deployed or created.** Code, one migration (0010) and three settings; Marwan applies
+  the migration, deploys, creates the Gateway and flips the settings (PROGRESS, "Waiting for
+  Marwan").
+- **Three settings in `wrangler.jsonc` `vars`, all off or safe by default:**
+  `AI_GATEWAY_ID` (empty = no Gateway), `ROUTER_LARGE_MODEL` (empty = no routing; must be a
+  model in the router's price table and different from the default model, otherwise ignored),
+  `ROUTER_POLICY` (a `POLICIES` name; unknown or empty falls back to `broken`).
+- **The cache key rides on every call.** `checkOne` builds `cacheKey({tenant, REVIEW_VERSION
+(model + prompt + verifier), rulebook id@hash, model}, rule, passages shown)` and hands it to
+  `services.complete(prompt, { model, cacheKey })`. `workersAiCompletion` turns it into
+  `gateway: { id, cacheKey, cacheTtl: 86,400, collectLog: false }` only when a Gateway ID is set
+  and a key is given; otherwise the call is exactly what it was. The key is checked by a test
+  against an independent computation, so a change to what it covers fails the build.
+- **Budget.** Each model call reserves its estimate atomically and settles the real cost (the
+  M4/M5 rule, now per model price). A cache hit through the Gateway is counted at full price: the
+  binding does not tell a hit from a miss, so the budget is conservative; real savings show in
+  the Gateway analytics. The large model is asked only if the day's remaining budget covers its
+  worst case (`canAfford`), else the small answer stays (`keptSmall`). If not even the small call
+  can be reserved the job stops with `daily_budget`, as before.
+- **Failover and retries.** With routing on, a thrown small call is an escalation reason
+  (`failed`), so the other model answers (provider failover). If every call threw, the Workflow
+  step is retried as with one model (a provider outage is not a failed claim); one broken answer
+  from either model is a failed claim, as before. With routing off the old single-model path runs
+  unchanged.
+- **Route log (migration 0010, `review_claims.route`).** One small JSON note per claim: final
+  tier, why the large model was wanted, whether the small answer was kept, and per call the tier,
+  model, cached flag and Neurons. No contract text. It is how the real escalation rate and cache
+  hit rate get measured later.
+- **Not built, on purpose:** near-duplicate matching in the Worker (D56: nothing to match);
+  a cache store of our own in D1 or KV (the Gateway's is free and keyed by ours); routing by risk
+  (D56: worse than always-small with the measured pair); a confidence field in the form (T1).
+- **Tests:** worker 178 -> 195 (the key from its parts and per tenant, model and rule; routed
+  review with a sound small answer, an escalation with both costs, failover and retry, a
+  budget that cannot pay for the large model, a budget that cannot pay for any; settings parsing;
+  Gateway options and the untouched call without them; the services the job is built with).
+  Mutation check: 35 breakages over `reviewing.ts` and `extraction.ts`; 4 first survived (a
+  redundant empty-string check, now removed; the affordability check, tested by counting the
+  calls made; the settling of each reservation, tested against the day's total; the Workflow's
+  service wiring, now a function with a test): closed, 0 survive.

@@ -170,6 +170,45 @@ it("scores routing and caching on the saved answers", async () => {
     })),
   );
 
+  // A stronger candidate, measured later (D56: gpt-oss-120b on Workers AI, run with
+  // PROVIDER=workers-ai MODEL=@cf/openai/gpt-oss-120b npm run check:contractnli). Skipped until
+  // its answers exist; no model is called here.
+  const STRONG = "@cf/openai/gpt-oss-120b";
+  const strong = new AnswerCache(workersAiChat(STRONG).name, CHECK_PROMPT_VERSION, CACHE_DIR);
+  const strongRecords: PairRecord[] = [];
+  for (const [i, x] of cases.entries()) {
+    const answer = await tierAnswer(x, strong.get(x.key));
+    const record = records[i];
+    if (answer !== null && record?.small != null) strongRecords.push({ ...record, large: answer });
+  }
+  if (strongRecords.length >= 10) {
+    const options = { largeModel: STRONG };
+    const rows120 = [
+      scoreRouting("always small (gemma-4)", strongRecords, () => false, options),
+      scoreRouting("always large (gpt-oss-120b)", strongRecords, () => true, options),
+      ...policies.map((p) => scoreRouting(p.name, strongRecords, policyDecision(p), options)),
+      scoreRouting("oracle ceiling", strongRecords, oracleDecision, options),
+    ];
+    writeFileSync(
+      new URL("m6-routing-gpt-oss-120b.json", RESULTS),
+      `${JSON.stringify({ pairs: strongRecords.length, rows: rows120 }, null, 1)}
+`,
+    );
+    console.table(
+      rows120.map((r) => ({
+        name: r.name,
+        pairs: r.pairs,
+        esc: r.escalationRate.toFixed(3),
+        acc: r.accuracy.toFixed(3),
+        macroF1: r.macroF1.toFixed(3),
+        contrF1: r.contradictionF1.toFixed(3),
+        N100: r.neuronsPer100.toFixed(1),
+        smallAccOnEsc: r.smallAccuracyOnEscalated?.toFixed(3),
+        largeAccOnEsc: r.largeAccuracyOnEscalated?.toFixed(3),
+      })),
+    );
+  }
+
   // ---- cache ----
   const cachePairs: CachePair[] = cases.map((x, i) => {
     const s = records[i]?.small ?? null;

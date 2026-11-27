@@ -14,9 +14,9 @@ _Last updated: 2026-11-27._
 | M2 Ingestion & splitting                 | ✅ Done (deployed, smoke test green)                |
 | M3 Index & retrieval                     | ✅ Done (deployed; full-corpus eval and gates, D42) |
 | **M4 Extraction swarm**                  | ⏳ Nearly done (deployed; eval finishing nightly)   |
-| **M5 Research, verification, synthesis** | ⏳ **Next** (new chat)                              |
-| **M6 Routing & caching**                 | ⏳ In progress (one unattended run, 2026-11-27)     |
-| M7 Guardrails & red team                 | Not started                                         |
+| **M5 Research, verification, synthesis** | ✅ Done (deployed; quiz 7/8, D43-D53)               |
+| **M6 Routing & caching**                 | ✅ Built, measured, gated (not deployed; D54-D57)   |
+| **M7 Guardrails & red team**             | ⏳ **Next** (new chat)                              |
 | M8 A2A & observability                   | Not started                                         |
 | M9 Evals in CI & write-up                | Not started                                         |
 
@@ -35,37 +35,38 @@ Rulebook MCP server: https://lexguard-rulebook.marwan-dev.workers.dev/mcp, versi
 `lexguard#TenantAuth`, private entrypoint `RulebookInternal`. Repo:
 https://github.com/MarwanMohamed01/lexguard (public).
 
-## Resume here (M6 running as one unattended run, 2026-11-27)
+## Resume here (M6 is built; next chat: Marwan's quiz, then M7)
 
-**M6 step status is in the "M6 plan" section below; continue at the first unticked step.** Rules for
-this run: no Cloudflare create/deploy/remote migration, no keys, no Groq, Workers AI only through
-the probe Worker and the shared ledger (it is spent for 2026-11-27 UTC: 8,939 of 9,000), commit as
-Marwan without any co-author line, never push, everything Marwan must do goes in "Waiting for
-Marwan" (end of this file).
+**M6 was built, measured and committed in one unattended run on 2026-11-27 (D54-D57).** Nothing
+was deployed, created or pushed. State of M6: router with escalation policy, cost table and
+two-call cap (`packages/router`); tenant- and version-safe answer cache; routing and cache
+measured on saved answers (no routing policy beats always-small with the models we have; the
+cache serves 50% of a rerun, 0 near-duplicate hits across 20 NDAs); CI gate
+`evals/contractnli/m6.test.ts`; routing and the Gateway cache wired into the Worker behind three
+settings that are all off; migration 0010 written, not applied.
 
-(Older note, M5 hand-over:)
+First in the next chat:
 
-**M5 is built and deployed** (D43-D53): rulebook + MCP server with OAuth, checker, verifier,
-report, review pipeline in the Worker, instruction screen. End-of-M5 quiz 7/8. M6 is not
-blocked by the M5 leftovers below; they are runs that finish on their own plus short follow-ups.
+1. Give Marwan the end-of-M6 quiz: `docs/QUIZ_M6.md` (questions only; the answer key is in the
+   memory file `m6-quiz-answers.md`; do not show it before he answers). Record the score in
+   LEARNING_LOG (Milestone 6, "Quiz score").
+2. Go through **Waiting for Marwan** (below). Nothing in M7 depends on it, except that real review
+   numbers (escalation and cache hit rate) need step 3-5 first.
+3. Start **M7 Guardrails & red team** (PROJECT.md section 7): explain it simply, plan, design the
+   eval first (D10). Much of M7 already exists in pieces (dual-model pattern D36/D49, screen D53,
+   rulebook pinning D53, red-team data BIPIA D41); the open M7 items are the MCP tool-schema
+   pinning on the client, the hidden-text PDF red team end to end, the tool policy and approval
+   for exporting a report, PII redaction before provider calls, per-tenant caps (T15) and the
+   kill switch (T16).
 
-First in the new chat:
+## Open items (carried from M5, still open after M6)
 
-1. ✅ **Overnight runs checked (2026-11-27):** M4 step 4 closed (gemma-4 F1 0.52 vs keyword
-   0.17 on all 473 chunks, D38); Groq checker re-scored on 200 of 340 pairs (macro F1 0.654 vs
-   bar 0.588 on the same pairs, D49); gemma-4 checker 289 of 340 (on the same 200 pairs
-   macro F1 0.692 vs Groq 0.654, evidence precision 0.94; D49). Still open: the last 2
-   injection cases (D41, nightly) and the last 51 gemma-4 checker pairs (after 00:00 UTC: start the probe Worker, then
-   `PROVIDER=workers-ai npm run check:contractnli -w @lexguard/evals`); Groq's other 140 pairs
-   are optional now.
-2. **Start M6 (routing & caching)**: explain M6 simply with small examples, draft the plan, verify
-   free-tier limits in the official docs first (AI Gateway caching, Workers AI models and
-   prices), design the M6 eval before building (D10: public data only). Build with fake models
-   first; gemma-4 is the measured default checker (D49); a stronger model mainly for
-   contradiction verdicts.
-
-## Open items (carry into M6)
-
+- **M6 leftovers (D56, D57):** a stronger model (gpt-oss-120b) is not measured for routing, so
+  routing stays off; the Gateway cache is not live (no Gateway, migration 0010 and the deploy are
+  Marwan's); real escalation and cache hit rates from live reviews are measured from the
+  `route` note once it is deployed; near-duplicate caching needs a corpus that repeats a template.
+  Checked 2026-11-27 09:28 UTC: today's Neuron ledger is 8,939 of 9,000, so no Workers AI call was
+  possible in the M6 run; the two close-out runs below wait for 00:00 UTC.
 - **M5 leftovers (D49, D53, D52):** the last 51 of 340 gemma-4 checker pairs
   (289 done 2026-11-27, stopped at the daily Neuron cap); a real-model run of planted attacks
   against the checker; a live review that quotes
@@ -94,6 +95,74 @@ First in the new chat:
   out in Section 5.3", D40, the M5 verifier needs them); flagging instruction-like lines in
   chunks (D41, M7).
 
+## Waiting for Marwan (everything below needs you; nothing was created, deployed or pushed)
+
+Written at the end of the unattended M6 run, 2026-11-27. Do these in order; each is independent
+of the others unless it says so.
+
+1. **Push** the local commits (M6 and earlier): `git push`.
+2. **Apply migration 0010** (adds `review_claims.route`; the new Worker code needs it, so apply it
+   before deploying):
+
+   ```powershell
+   cd C:\Users\lenovo\Desktop\Projects\lexguard\apps\worker
+   npx wrangler d1 migrations apply lexguard --remote
+   ```
+
+3. **Deploy the Worker** (with everything M6 off by default: same behaviour as before, plus the
+   `route` note on each claim and our cache key on each call):
+
+   ```powershell
+   cd C:\Users\lenovo\Desktop\Projects\lexguard
+   npm run deploy -w @lexguard/worker
+   ```
+
+   Then run your usual smoke test (`scripts/smoke.mjs`, your key) to confirm a review still works.
+
+4. **Create an AI Gateway** (a Cloudflare resource: yours to create). Dashboard: AI > AI Gateway >
+   Create Gateway, ID `lexguard`. Leave **Cache Responses** at its default (off): the docs say a
+   request with a custom cache key opts itself in. Turn **Collect logs off** if the dashboard
+   offers it (our calls already send `collectLog: false`, T24). If step 5 shows no cache hits,
+   turn Cache Responses on with a 1-day TTL and try again.
+5. **Switch the cache on:** in `apps/worker/wrangler.jsonc` set `"AI_GATEWAY_ID": "lexguard"` in
+   `vars`, redeploy (step 3 command), run the same review twice on one document, and look at the
+   Gateway analytics: the second review's calls should be cache hits. Expected (D56): a full
+   rerun is about half of all calls and about 11 Neurons saved per check. Our Neuron budget still
+   counts a cache hit at full price (the binding does not say whether it was a hit), so the
+   budget is conservative; the Gateway analytics show the real savings.
+6. **Measure a stronger model for routing (optional, after 00:00 UTC; today's Neurons are
+   spent).** The measured "large" model (gpt-oss-20b) is not stronger than gemma-4 (D56), so
+   routing stays off until a real candidate is measured. The probe Worker and the price table
+   now allow `@cf/openai/gpt-oss-120b` (about 39 Neurons per check; its request shape is not
+   verified, so start with 3 pairs):
+
+   ```powershell
+   cd C:\Users\lenovo\Desktop\Projects\lexguard
+   npx wrangler dev -c experiments/embed-probe/wrangler.jsonc --port 8787
+   ```
+
+   In a second terminal:
+
+   ```powershell
+   $env:PROVIDER = "workers-ai"; $env:MODEL = "@cf/openai/gpt-oss-120b"; $env:LIMIT = "3"; npm run check:contractnli -w @lexguard/evals
+   ```
+
+   If the three answers look sane (valid JSON with verdict and quotes), run it with `LIMIT=100`
+   (about 3,900 Neurons, the first 100 pairs), then `npm run m6:contractnli -w @lexguard/evals`;
+   it writes `evals/results/m6-routing-gpt-oss-120b.json` (always small vs always large vs each
+   policy vs the oracle on the same pairs). If one policy beats always-small there, set
+   `ROUTER_LARGE_MODEL` and `ROUTER_POLICY` in `vars` and redeploy.
+
+7. **The 51 missing gemma-4 checker pairs** (after 00:00 UTC, probe Worker on):
+   `PROVIDER=workers-ai npm run check:contractnli -w @lexguard/evals`, then record the final
+   340-pair result in D49.
+8. **The last 2 injection cases** are finished by the nightly task; when it disables itself run
+   `LIMIT=0 npm run injection:cuad -w @lexguard/evals` and put 75 of 75 in D41.
+9. **Decisions that are yours:** (a) keep routing off until a stronger model is measured (my
+   recommendation), or spend the Neurons on gpt-oss-120b first; (b) whether to try near-duplicate
+   caching later on a corpus of one customer's repeated template (this data has none, D56); (c) rotate the API key
+   (open since M3).
+
 ## M6 plan (drafted 2026-11-27; the explanation of each step is in LEARNING_LOG, Milestone 6)
 
 Goal: send each check to the cheap model first, escalate to a stronger one only on objective
@@ -113,9 +182,11 @@ escalation rate, hit rate and time saved against "always small", "always large" 
    Neurons, 919 s saved), 0 near-duplicate hits across 20 NDAs; derived data committed.
 5. ✅ CI gate on the committed derived data (evals/contractnli/m6.test.ts, 26 tests); threat model
    T14 updated, T23-T25 added.
-6. Worker integration behind config (AI Gateway key and routed check), tested with fakes; nothing
-   deployed.
-7. Close-out: learning log, quiz prepared, open items re-checked, "Waiting for Marwan".
+6. ✅ Worker integration (D57): cache key on every call, Gateway options (log off, 24 h), routed
+   check with failover, budget and retry rules, route note (migration 0010, not applied remotely),
+   three settings all off; tested with fakes; nothing deployed.
+7. ✅ Close-out: learning log, quiz prepared (docs/QUIZ_M6.md), open items re-checked (Neuron ledger
+   spent for 2026-11-27, so the 51 pairs and the last 2 injection cases wait), "Waiting for Marwan".
 
 ## M5 plan (draft, explained to Marwan on 2026-11-26; explain each step again before starting)
 
@@ -351,6 +422,8 @@ npm run eval:watch -w @lexguard/evals      # Evalite case-by-case view
 npm run deploy -w @lexguard/worker         # deploy (after `npx wrangler login`)
 LEXGUARD_API_KEY=... node scripts/smoke.mjs <worker-url>   # production smoke test (your key)
 node apps/worker/scripts/new-tenant-key.mjs <tenant> --set  # new API key, stored as the secret (run it yourself)
+# M6 (saved answers only, no model call; writes evals/results/m6-*.json)
+npm run m6:contractnli -w @lexguard/evals
 # M3
 npx wrangler dev -c experiments/embed-probe/wrangler.jsonc  # probe Worker for corpus embedding (keep running)
 npm run embed:cuad -w @lexguard/evals      # corpus embedding, 9,000 Neurons/day cap (NEURON_CAP=n), resumes
@@ -362,6 +435,12 @@ PICK=3 node scripts/cpu-load.mjs <worker-url>        # one new upload + 20 searc
 ```
 
 ## Key numbers so far
+
+- **M6 (D56):** on 200 saved pairs, always small (gemma-4) macro F1 0.692 at 1,107 Neurons per 100
+  checks; always large (gpt-oss-20b) 0.654 at 3,393; no escalation policy beats always small and
+  none beats random routing at the same rate; oracle 0.765 at 5% escalation. Cache: a rerun is
+  50% hits (289 of 578), 0 wrong, 3,176 Neurons and 919 s saved; 0 near-duplicate hits across 20
+  NDAs (best passage-set similarity 0.114).
 
 - PII redaction on Gretel (5,000 docs): precision 0.966, recall 0.750 (CI gate 0.96 / 0.74).
 - CUAD (510 real contracts): redaction changes 0.06% of characters, touches 0 of 13,823
@@ -376,6 +455,6 @@ PICK=3 node scripts/cpu-load.mjs <worker-url>        # one new upload + 20 searc
   indexing ~5 ms per step.
 - ContractNLI test split (2,091 pairs, D44): majority label macro F1 0.211, majority per
   hypothesis 0.617 (the checker's bar); keyword top 10 spans hold expert evidence for 89%.
-- Tests: 776 (worker 178, rulebook-mcp 58, checker 26, verifier 25, report 14, a2a 34, chunker 68, extraction 51, guardrails 88,
-  retrieval 26, router 13, rulebook 24, trace 24, evals 147; the live-run, converted-PDF and hybrid-gate evals skip in
+- Tests: 864 (worker 195, rulebook-mcp 58, checker 26, verifier 25, report 14, a2a 34, chunker 68, extraction 51, guardrails 88,
+  retrieval 26, router 58, rulebook 24, trace 24, evals 173; the live-run, converted-PDF and hybrid-gate evals skip in
   CI).

@@ -57,8 +57,15 @@ export interface Completion {
   outputTokens: number | null;
 }
 
+/** Per-call options: which model to ask (default: the extraction model) and the cache key. */
+export interface CompletionHint {
+  model?: string;
+  /** Our own exact-match key (tenant, versions, model, rule, passages), D56. */
+  cacheKey?: string;
+}
+
 export interface ExtractServices {
-  complete(prompt: Prompt): Promise<Completion>;
+  complete(prompt: Prompt, hint?: CompletionHint): Promise<Completion>;
   /** Fresh random lowercase letters/digits for the document wrapper (D36). */
   nonce(): string;
   /** "YYYY-MM-DD" in UTC, for the daily budget. */
@@ -82,23 +89,56 @@ const OWNS = `EXISTS (SELECT 1 FROM documents
 const superseded = () => new NonRetryableError("a newer extraction job owns this document");
 
 /** Upper bound for one call, before it is made: ~3 characters per token (D26 measured 3.2). */
-export function estimateNeurons(prompt: Prompt): number {
+export function estimateNeurons(prompt: Prompt, price = MODEL_PRICE): number {
   const inputTokens = (prompt.system.length + prompt.user.length) / 3;
-  return (inputTokens * MODEL_PRICE.input + MAX_OUTPUT_TOKENS * MODEL_PRICE.output) / 1_000_000;
+  return (inputTokens * price.input + MAX_OUTPUT_TOKENS * price.output) / 1_000_000;
 }
 
-export function actualNeurons(c: Completion, estimate: number): number {
+export function actualNeurons(c: Completion, estimate: number, price = MODEL_PRICE): number {
   if (c.inputTokens === null || c.outputTokens === null) return estimate;
-  return (c.inputTokens * MODEL_PRICE.input + c.outputTokens * MODEL_PRICE.output) / 1_000_000;
+  return (c.inputTokens * price.input + c.outputTokens * price.output) / 1_000_000;
 }
 
-export function workersAiCompletion(ai: Ai): ExtractServices["complete"] {
+/** AI Gateway for the exact-match cache (D56). Off unless a Gateway ID is configured. */
+export interface GatewayOptions {
+  id: string;
+  /** How long a saved answer may be served; short, because it holds contract-derived text. */
+  ttlSeconds: number;
+}
+
+/** The Gateway options of one call, or none: only a call with our cache key goes through. */
+export function gatewayOptions(
+  gateway: GatewayOptions | undefined,
+  hint: CompletionHint | undefined,
+) {
+  if (gateway === undefined || gateway.id === "" || hint?.cacheKey === undefined) return undefined;
+  return {
+    gateway: {
+      id: gateway.id,
+      cacheKey: hint.cacheKey,
+      cacheTtl: gateway.ttlSeconds,
+      // Gateway logs keep prompts and responses (contract text) unless told not to (T24).
+      collectLog: false,
+    },
+  };
+}
+
+export function workersAiCompletion(ai: Ai, gateway?: GatewayOptions): ExtractServices["complete"] {
   // The model ID is not in the binding's generated model list, so `run` is called untyped.
-  const run = ai.run.bind(ai) as unknown as (model: string, input: unknown) => Promise<unknown>;
-  return async (prompt) => {
+  const run = ai.run.bind(ai) as unknown as (
+    model: string,
+    input: unknown,
+    options?: unknown,
+  ) => Promise<unknown>;
+  return async (prompt, hint) => {
     // Request and parsing shared with the eval (@lexguard/extraction, D38): thinking off,
     // answer read from choices[0].message.content, validated.
-    const answer = parseWorkersAiChat(await run(EXTRACT_MODEL, workersAiChatInput(prompt)));
+    const options = gatewayOptions(gateway, hint);
+    const input = workersAiChatInput(prompt);
+    const model = hint?.model ?? EXTRACT_MODEL;
+    const answer = parseWorkersAiChat(
+      options === undefined ? await run(model, input) : await run(model, input, options),
+    );
     return {
       text: answer.text,
       inputTokens: answer.inputTokens,

@@ -33,7 +33,7 @@ export interface RoutedCheckInput {
    * Asked before the large model is called, with the Neurons it could cost at most; false keeps
    * the small result (or "failed" when there is none). The daily budget lives behind this.
    */
-  canAfford?(tier: Tier, neurons: number): boolean;
+  canAfford?(tier: Tier, neurons: number): boolean | Promise<boolean>;
   /** Saved model answers; a failing cache never fails a check. */
   cache?: CheckCache;
   parent?: SpanHandle;
@@ -156,7 +156,7 @@ export async function routedCheck(input: RoutedCheckInput): Promise<RoutedCheck>
       inputTokens: Math.ceil(chars / 3) + 700,
       outputTokens: 600,
     });
-    if (!input.canAfford("large", worst)) {
+    if (!(await input.canAfford("large", worst))) {
       decide(input, "stay", "small", "unaffordable");
       return kept();
     }

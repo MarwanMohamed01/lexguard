@@ -14,6 +14,8 @@ const CHAT_MODELS = new Set([
   "@cf/google/gemma-4-26b-a4b-it",
   "@cf/qwen/qwen3-30b-a3b-fp8",
   "@cf/openai/gpt-oss-20b",
+  // M6 (D56): the stronger candidate to measure for routing; its request shape is unverified.
+  "@cf/openai/gpt-oss-120b",
 ]);
 
 interface ProbeEnv {

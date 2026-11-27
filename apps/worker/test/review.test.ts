@@ -2,12 +2,25 @@
 // local D1, in the Workers runtime (M5 step 8, D52). Workers AI cannot run locally, so the
 // checker's model is a fake that answers per rule; search runs on keywords (FTS5) only.
 import { ftsScopeToken } from "@lexguard/retrieval";
+import { getRule, ndaPlaybook, ruleText } from "@lexguard/rulebook";
+import { cacheKey, POLICIES } from "@lexguard/router";
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { handle, type AppDeps } from "../src/app";
-import { DAILY_EXTRACT_NEURONS, type Completion, type StepRunner } from "../src/extraction";
 import {
+  DAILY_EXTRACT_NEURONS,
+  gatewayOptions,
+  workersAiCompletion,
+  type Completion,
+  type StepRunner,
+} from "../src/extraction";
+import {
+  CACHE_TTL_SECONDS,
+  gatewayFrom,
+  REVIEW_MODEL,
   REVIEW_VERSION,
+  reviewServices,
+  routingFrom,
   runReview,
   sectionsFromChunks,
   type ReviewServices,
@@ -527,5 +540,330 @@ describe("planted instructions are withheld from the checker (D53)", () => {
       review: { withheldPassages: number };
     }>();
     expect(report.review.withheldPassages).toBe(1);
+  });
+});
+
+// ---- M6: routing and the answer cache (D55-D57) --------------------------------------------
+
+/** Scripted models: the answer depends on which model was asked. Records every call. */
+function routedServices(
+  answer: (model: string, ruleId: string, passages: string[]) => unknown,
+  extra: Partial<ReviewServices> = {},
+  today = TODAY,
+) {
+  const calls: { model: string; ruleId: string; cacheKey: string | undefined }[] = [];
+  const services: ReviewServices = {
+    complete: (prompt, hint): Promise<Completion> => {
+      const model = hint?.model ?? REVIEW_MODEL;
+      const { ruleId, passages } = readPrompt(prompt.user);
+      calls.push({ model, ruleId, cacheKey: hint?.cacheKey });
+      const a = answer(model, ruleId, passages);
+      if (a instanceof Error) return Promise.reject(a);
+      return Promise.resolve({
+        text: typeof a === "string" ? a : JSON.stringify(a),
+        inputTokens: 800,
+        outputTokens: 80,
+      });
+    },
+    nonce: () => crypto.randomUUID().replaceAll("-", ""),
+    today: () => today,
+    ...extra,
+  };
+  return { services, calls };
+}
+
+const LARGE = "@cf/openai/gpt-oss-120b";
+const routing = { policy: POLICIES.broken, largeModel: LARGE };
+const ONE_RULE = [{ ruleId: "nda:11", policy: "require" }];
+const routeOf = async (tenant: string, id: string, ruleId: string) =>
+  JSON.parse(
+    (
+      await env.DB.prepare(
+        "SELECT route FROM review_claims WHERE tenant_id = ? AND document_id = ? AND rule_id = ?",
+      )
+        .bind(tenant, id, ruleId)
+        .first<{ route: string | null }>()
+    )?.route ?? "null",
+  ) as {
+    tier: string;
+    escalatedFor: string | null;
+    keptSmall: boolean;
+    calls: { tier: string; model: string; cached: boolean; neurons: number }[];
+  } | null;
+
+describe("the answer cache key sent with every model call (D56)", () => {
+  it("is a hash that differs per tenant and rule, and repeats for the same tenant and text", async () => {
+    const keys = async (tenant: string) => {
+      const doc = await reviewedDocument(tenant, SCOPE.slice(0, 2));
+      const { services, calls } = routedServices(() => ({ verdict: "silent", quotes: [] }));
+      await runReview(env.DB, services, doc.params, directSteps().step);
+      return calls.map((c) => [c.ruleId, c.cacheKey] as const);
+    };
+    const first = await keys("acme");
+    const again = await keys("acme");
+    const other = await keys("globex");
+    expect(first).toHaveLength(2);
+    for (const [, key] of first) expect(key).toMatch(/^[0-9a-f]{64}$/u);
+    // A rerun of the same text for the same tenant repeats every key (so a cache can hit)...
+    expect(again).toEqual(first);
+    // ...another tenant never shares one, and the two rules of one tenant differ.
+    expect(other.map(([, key]) => key).some((k) => first.some(([, f]) => f === k))).toBe(false);
+    expect(first[0]?.[1]).not.toBe(first[1]?.[1]);
+  });
+});
+
+describe("the exact key (D56)", () => {
+  it("is built from tenant, pipeline version, rulebook, model, rule and the passages shown", async () => {
+    const doc = await reviewedDocument("acme", ONE_RULE);
+    const seen: string[][] = [];
+    const { services, calls } = routedServices((_m, ruleId, p) => {
+      seen.push(p);
+      return honest(ruleId, p);
+    });
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    const rule = getRule(ndaPlaybook, "nda:11");
+    expect(rule).toBeDefined();
+    const expected = await cacheKey(
+      {
+        tenantId: "acme",
+        promptVersion: REVIEW_VERSION,
+        rulebookVersion: ndaPlaybook.source.id + "@" + ndaPlaybook.source.sourceSha256.slice(0, 16),
+        model: REVIEW_MODEL,
+      },
+      { id: "nda:11", text: ruleText(ndaPlaybook, rule as NonNullable<typeof rule>) },
+      seen[0] ?? [],
+    );
+    expect(calls[0]?.cacheKey).toBe(expected);
+  });
+
+  it("differs between the small and the large model", async () => {
+    const doc = await reviewedDocument("acme", [{ ruleId: "nda:16", policy: "require" }]);
+    const { services, calls } = routedServices((_m, ruleId, p) => honest(ruleId, p), { routing });
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    expect(calls.map((c) => c.model)).toEqual([REVIEW_MODEL, LARGE]);
+    expect(calls[0]?.cacheKey).not.toBe(calls[1]?.cacheKey);
+  });
+});
+
+describe("runReview with routing", () => {
+  it("records a failed claim, and does not retry, when one model is down and the other answers badly", async () => {
+    const doc = await reviewedDocument("acme", ONE_RULE);
+    const { services } = routedServices(
+      (model) => (model === LARGE ? "this is not JSON" : new Error("small down")),
+      { routing },
+    );
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    const [row] = await claims("acme", doc.id);
+    expect(row).toMatchObject({ outcome: "not_json", verdict: null });
+  });
+
+  it("keeps the small answer when it is sound: one call, route logged", async () => {
+    const doc = await reviewedDocument("acme", ONE_RULE);
+    const { services, calls } = routedServices((_m, ruleId, p) => honest(ruleId, p), { routing });
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    expect(calls.map((c) => c.model)).toEqual([REVIEW_MODEL]);
+    expect(await routeOf("acme", doc.id, "nda:11")).toMatchObject({
+      tier: "small",
+      escalatedFor: null,
+      keptSmall: false,
+      calls: [{ tier: "small", model: REVIEW_MODEL, cached: false }],
+    });
+  });
+
+  it("settles each call's reservation to its real cost", async () => {
+    const day = "2031-02-05";
+    const doc = await reviewedDocument("acme", ONE_RULE);
+    const { services } = routedServices((_m, ruleId, p) => honest(ruleId, p), { routing }, day);
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    const used = await env.DB.prepare("SELECT neurons FROM neuron_budget WHERE day = ?")
+      .bind(day)
+      .first<{ neurons: number }>();
+    // 800 in / 80 out at the small model's price, not the much larger reserved estimate.
+    expect(used?.neurons).toBeCloseTo((800 * 9_091 + 80 * 27_273) / 1e6, 4);
+  });
+
+  it("escalates a claim without a findable quote, stores the large answer and both costs", async () => {
+    const doc = await reviewedDocument("acme", [{ ruleId: "nda:16", policy: "require" }]);
+    const { services, calls } = routedServices(
+      (model, ruleId, p) =>
+        model === LARGE ? { verdict: "silent", quotes: [], reason: "large" } : honest(ruleId, p),
+      { routing },
+    );
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    // honest() gives nda:16 an invented quote: the small answer is downgraded, so the large one is asked.
+    expect(calls.map((c) => c.model)).toEqual([REVIEW_MODEL, LARGE]);
+    const route = await routeOf("acme", doc.id, "nda:16");
+    expect(route).toMatchObject({ tier: "large", escalatedFor: "downgraded" });
+    expect(route?.calls.map((c) => c.tier)).toEqual(["small", "large"]);
+    const [row] = await claims("acme", doc.id);
+    expect(row).toMatchObject({ outcome: "verified", verdict: "silent", claimed: "silent" });
+    // 800 in / 80 out on each model, at each model's price.
+    const expected = (800 * 9_091 + 80 * 27_273) / 1e6 + (800 * 31_818 + 80 * 68_182) / 1e6;
+    expect(row?.neurons).toBeCloseTo(expected, 4);
+  });
+
+  it("asks the large model when the small one is down, and retries the step when both are", async () => {
+    const doc = await reviewedDocument("acme", ONE_RULE);
+    const failover = routedServices(
+      (model, ruleId, p) => (model === LARGE ? honest(ruleId, p) : new Error("provider down")),
+      { routing },
+    );
+    await runReview(env.DB, failover.services, doc.params, directSteps().step);
+    expect(await routeOf("acme", doc.id, "nda:11")).toMatchObject({
+      tier: "large",
+      escalatedFor: "failed",
+    });
+
+    const doc2 = await reviewedDocument("acme", ONE_RULE);
+    const down = routedServices(() => new Error("provider down"), { routing });
+    await expect(runReview(env.DB, down.services, doc2.params, directSteps().step)).rejects.toThrow(
+      "provider down",
+    );
+    expect(await claims("acme", doc2.id)).toEqual([]);
+  });
+
+  it("stays small when the day's budget cannot pay for the large model", async () => {
+    const doc = await reviewedDocument("acme", [{ ruleId: "nda:16", policy: "require" }]);
+    const day = "2031-02-03";
+    await env.DB.prepare("INSERT OR REPLACE INTO neuron_budget (day, neurons) VALUES (?, ?)")
+      .bind(day, DAILY_EXTRACT_NEURONS - 75)
+      .run();
+    const { services, calls } = routedServices(
+      (_m, ruleId, p) => honest(ruleId, p),
+      { routing },
+      day,
+    );
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    expect(calls.map((c) => c.model)).toEqual([REVIEW_MODEL]);
+    const route = await routeOf("acme", doc.id, "nda:16");
+    expect(route).toMatchObject({ tier: "small", keptSmall: true, escalatedFor: "downgraded" });
+    // The large model was never even tried: the budget check came first.
+    expect(route?.calls).toHaveLength(1);
+  });
+
+  it("stops the job when not even the small call can be reserved", async () => {
+    const doc = await reviewedDocument("acme", ONE_RULE);
+    const day = "2031-02-04";
+    await env.DB.prepare("INSERT OR REPLACE INTO neuron_budget (day, neurons) VALUES (?, ?)")
+      .bind(day, DAILY_EXTRACT_NEURONS - 1)
+      .run();
+    const { services, calls } = routedServices(
+      (_m, ruleId, p) => honest(ruleId, p),
+      { routing },
+      day,
+    );
+    expect(await runReview(env.DB, services, doc.params, directSteps().step)).toEqual({
+      failed: "daily_budget",
+    });
+    expect(calls).toEqual([]);
+  });
+
+  it("without routing, no route is stored and behaviour is the one-model path", async () => {
+    const doc = await reviewedDocument("acme", ONE_RULE);
+    const { services, calls } = routedServices((_m, ruleId, p) => honest(ruleId, p));
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    expect(calls).toHaveLength(1);
+    expect(await routeOf("acme", doc.id, "nda:11")).toBeNull();
+  });
+});
+
+describe("the services the review job is built with", () => {
+  const fakeAi = (seen: unknown[][]) =>
+    ({
+      run: (...args: unknown[]) => {
+        seen.push(args);
+        return Promise.resolve({ choices: [{ message: { content: "{}" } }] });
+      },
+    }) as unknown as Ai;
+  const withSettings = (seen: unknown[][], settings: Partial<Env>) =>
+    reviewServices({ ...env, AI: fakeAi(seen), ...settings });
+
+  it("uses no Gateway and no routing unless configured", async () => {
+    const seen: unknown[][] = [];
+    const services = withSettings(seen, { AI_GATEWAY_ID: "", ROUTER_LARGE_MODEL: "" });
+    expect(services.routing).toBeUndefined();
+    await services.complete({ system: "s", user: "u" }, { cacheKey: "k" });
+    expect(seen[0]?.[2]).toBeUndefined();
+  });
+
+  it("sends our key through the configured Gateway and routes to the configured model", async () => {
+    const seen: unknown[][] = [];
+    const services = withSettings(seen, {
+      AI_GATEWAY_ID: "lexguard",
+      ROUTER_LARGE_MODEL: LARGE,
+      ROUTER_POLICY: "broken_or_conflicts",
+    });
+    expect(services.routing).toEqual({ policy: POLICIES.broken_or_conflicts, largeModel: LARGE });
+    await services.complete({ system: "s", user: "u" }, { cacheKey: "k" });
+    expect(seen[0]?.[2]).toEqual({
+      gateway: { id: "lexguard", cacheKey: "k", cacheTtl: 86_400, collectLog: false },
+    });
+  });
+});
+
+describe("routing and Gateway settings from the environment", () => {
+  it("routing is off unless a priced, different large model is configured", () => {
+    expect(routingFrom({})).toBeUndefined();
+    expect(routingFrom({ ROUTER_LARGE_MODEL: "" })).toBeUndefined();
+    expect(routingFrom({ ROUTER_LARGE_MODEL: "made-up-model" })).toBeUndefined();
+    expect(routingFrom({ ROUTER_LARGE_MODEL: "__proto__" })).toBeUndefined();
+    expect(routingFrom({ ROUTER_LARGE_MODEL: REVIEW_MODEL })).toBeUndefined();
+    expect(routingFrom({ ROUTER_LARGE_MODEL: ` ${LARGE} ` })).toEqual({
+      policy: POLICIES.broken,
+      largeModel: LARGE,
+    });
+  });
+
+  it("takes a known policy by name and falls back to the default for anything else", () => {
+    const pick = (ROUTER_POLICY: string) =>
+      routingFrom({ ROUTER_LARGE_MODEL: LARGE, ROUTER_POLICY })?.policy;
+    expect(pick("broken_or_conflicts")).toBe(POLICIES.broken_or_conflicts);
+    expect(pick("never")).toBe(POLICIES.never);
+    expect(pick("nonsense")).toBe(POLICIES.broken);
+    expect(pick("toString")).toBe(POLICIES.broken);
+    expect(pick("")).toBe(POLICIES.broken);
+  });
+
+  it("the Gateway is off with no ID, and its options turn log collection off", () => {
+    expect(gatewayFrom({})).toBeUndefined();
+    expect(gatewayFrom({ AI_GATEWAY_ID: "  " })).toBeUndefined();
+    const gateway = gatewayFrom({ AI_GATEWAY_ID: " lexguard " });
+    expect(gateway).toEqual({ id: "lexguard", ttlSeconds: CACHE_TTL_SECONDS });
+    expect(CACHE_TTL_SECONDS).toBe(86_400);
+    expect(gatewayOptions(gateway, { cacheKey: "k" })).toEqual({
+      gateway: { id: "lexguard", cacheKey: "k", cacheTtl: 86_400, collectLog: false },
+    });
+    // No key, no Gateway, or no ID: the call goes straight to Workers AI.
+    expect(gatewayOptions(gateway, {})).toBeUndefined();
+    expect(gatewayOptions(gateway, undefined)).toBeUndefined();
+    expect(gatewayOptions(undefined, { cacheKey: "k" })).toBeUndefined();
+    expect(gatewayOptions({ id: "", ttlSeconds: 1 }, { cacheKey: "k" })).toBeUndefined();
+  });
+
+  it("workersAiCompletion passes the Gateway options and the model only when told to", async () => {
+    const seen: unknown[][] = [];
+    const ai = {
+      run: (...args: unknown[]) => {
+        seen.push(args);
+        return Promise.resolve({
+          choices: [{ message: { content: "{}" } }],
+          usage: { prompt_tokens: 5, completion_tokens: 2 },
+        });
+      },
+    } as unknown as Ai;
+    const prompt = { system: "s", user: "u" };
+    const plain = workersAiCompletion(ai);
+    await plain(prompt);
+    await plain(prompt, { cacheKey: "k" });
+    const gated = workersAiCompletion(ai, { id: "gw", ttlSeconds: 60 });
+    await gated(prompt);
+    const out = await gated(prompt, { cacheKey: "k", model: LARGE });
+    expect(out).toEqual({ text: "{}", inputTokens: 5, outputTokens: 2 });
+    expect(seen.map((a) => [a[0], a[2]])).toEqual([
+      [REVIEW_MODEL, undefined],
+      [REVIEW_MODEL, undefined],
+      [REVIEW_MODEL, undefined],
+      [LARGE, { gateway: { id: "gw", cacheKey: "k", cacheTtl: 60, collectLog: false } }],
+    ]);
   });
 });

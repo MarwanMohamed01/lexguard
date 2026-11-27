@@ -6,6 +6,9 @@ interface __BaseEnv_Env {
 	VECTORS: VectorizeIndex;
 	AI: Ai;
 	TENANT_KEYS: string;
+	AI_GATEWAY_ID: string;
+	ROUTER_LARGE_MODEL: string;
+	ROUTER_POLICY: string;
 	CHUNK_DOCUMENT: Workflow<Parameters<import("./src/index").ChunkDocument['run']>[0]['payload']>;
 	INDEX_DOCUMENT: Workflow<Parameters<import("./src/index").IndexDocument['run']>[0]['payload']>;
 	EXTRACT_DOCUMENT: Workflow<Parameters<import("./src/index").ExtractDocument['run']>[0]['payload']>;
