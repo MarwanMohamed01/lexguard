@@ -103,8 +103,8 @@ escalation rate, hit rate and time saved against "always small", "always large" 
 1. ✅ Limits and eval design (D54): Gateway caching is exact-match only (semantic is "planned"),
    custom cache key allowed; Neuron prices; random nonce means the default key never hits; eval
    designed with baselines, oracle ceiling and break-even before any code.
-2. Router: escalation policy on checker signals, Neuron cost table, routed check with trace
-   decisions (fakes, tests, mutation check).
+2. ✅ Router (D55): escalation policy on checker signals, Neuron cost table, routed check with trace
+   decisions, budget hook, hard cap of 2 calls; 34 router tests, 0 real survivors of 24 mutations.
 3. Cache: tenant- and version-safe key, near-duplicate finder, store interface (fakes, tests,
    mutation check).
 4. Measure on the cached answers (200 pairs, two models; 340 prompts): routing curve, cache hits,

@@ -10,13 +10,13 @@
     "resolvedReferences": 56
   },
   "groq": {
-    "claims": 165,
-    "verified": 165,
-    "nonSilent": 93,
-    "tampered": 608,
-    "tamperRejected": 608,
-    "withReferences": 3,
-    "references": 9,
+    "claims": 199,
+    "verified": 199,
+    "nonSilent": 116,
+    "tampered": 745,
+    "tamperRejected": 745,
+    "withReferences": 4,
+    "references": 10,
     "resolvedReferences": 7
   }
 }

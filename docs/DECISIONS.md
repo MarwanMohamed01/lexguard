@@ -1952,3 +1952,31 @@ herein..."`), copied despite the prompt. **Fix in code, not the prompt:** a lead
   - **CI gate (no network, no keys):** the per-pair numbers behind the eval are committed as
     derived data (labels, verdicts, tokens, signals; no contract text) in
     `evals/results/m6-routing-pairs.json`, and the gate re-scores them with the real policy code.
+
+## D55. The routed check: policy on objective signals, cost in Neurons, hard cap of two calls (M6 step 2, 2026-11-27)
+
+- **Where:** `packages/router` (the M1 `Router` stays for generic schema tasks); new
+  `escalation.ts`, `cost.ts`, `routed-check.ts`. The router now depends on the checker.
+- **Signals (all free, all code):** the answer did not fit the form or the call threw
+  (`failed`); the model claimed agrees/conflicts with no findable quote (`downgraded`, the
+  checker's own evidence rule, D49); the accepted verdict itself (`verdict_silent`,
+  `verdict_conflicts`); the risk of the rule, known before the call (`largeFirstFor`). No model
+  scores its own confidence: the checker form has no confidence field on purpose, because a
+  self-reported number is one more thing a planted instruction could set (T1).
+- **Policies:** `never`, `broken`, `broken_or_silent`, `broken_or_conflicts`,
+  `broken_or_nonagree`; large-first by risk is a separate field. Which one to use is decided by
+  the measurement (step 4), not by taste.
+- **Hard cap:** at most two model calls per check (small, then large). A failed large call keeps a
+  valid small answer (`keptSmall`), never replaces it with a broken one; with no valid answer
+  at all the result is the large model's failure. No loop is possible (T16).
+- **Budget hook:** `canAfford("large", worstCaseNeurons)` is asked only when about to escalate
+  (worst case = prompt tokens + 700 + a 600-token answer at the large model's price). False keeps
+  the small answer and logs `unaffordable`. The Worker plugs its daily Neuron ledger in here (T15).
+- **Fresh nonce per call** (never reused between the two calls); every decision and model call is a
+  trace span with tier, model, reason, risk, policy and token usage.
+- **Cost:** `neuronsFor(model, usage)` from the price table of D54 (checked 2026-11-27). An
+  unknown model **throws** rather than costing 0, so a new model cannot silently be free.
+- **Tests:** router 13 -> 34. Mutation check: 24 breakages over the three files, 19 caught at
+  first; four gaps closed with tests (both models broken, exact worst-case estimate, the
+  high-risk decision log, a failed large answer vs a valid small one); 1 equivalent mutation
+  (`escalatedFor: reason` where reason is already null).
