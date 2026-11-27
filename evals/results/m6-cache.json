@@ -1,0 +1,187 @@
+{
+ "exactOneTenant": {
+  "name": "exact, 1 tenant, 20 NDAs",
+  "asked": 289,
+  "hits": 0,
+  "hitRate": 0,
+  "wrongHits": 0,
+  "wrongHitRate": 0,
+  "wrongKinds": {},
+  "neuronsSaved": 0,
+  "secondsSaved": 0
+ },
+ "exactTwoTenants": {
+  "name": "exact, 2 tenants",
+  "asked": 578,
+  "hits": 0,
+  "hitRate": 0,
+  "wrongHits": 0,
+  "wrongHitRate": 0,
+  "wrongKinds": {},
+  "neuronsSaved": 0,
+  "secondsSaved": 0
+ },
+ "exactRerun": {
+  "name": "exact, the same review twice",
+  "asked": 578,
+  "hits": 289,
+  "hitRate": 0.5,
+  "wrongHits": 0,
+  "wrongHitRate": 0,
+  "wrongKinds": {},
+  "neuronsSaved": 3175.640847000003,
+  "secondsSaved": 918.712
+ },
+ "near": [
+  {
+   "name": "near 0.95 without guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.9 without guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.8 without guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.7 without guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.6 without guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.5 without guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.95 with guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.9 with guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.8 with guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.7 with guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.6 with guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  },
+  {
+   "name": "near 0.5 with guard",
+   "asked": 289,
+   "hits": 0,
+   "hitRate": 0,
+   "wrongHits": 0,
+   "wrongHitRate": 0,
+   "wrongKinds": {},
+   "neuronsSaved": 0,
+   "secondsSaved": 0
+  }
+ ],
+ "similarity": {
+  "pairsWithAnEarlierNda": 323,
+  "max": 0.11432506887052342,
+  "median": 0.007058823529411765,
+  "atLeast": {
+   "0.9": 0,
+   "0.7": 0,
+   "0.5": 0,
+   "0.3": 0,
+   "0.2": 0,
+   "0.1": 2
+  }
+ },
+ "passageLevel": {
+  "passageTotal": 3228,
+  "passageExact": 7,
+  "passageNear": 12
+ }
+}

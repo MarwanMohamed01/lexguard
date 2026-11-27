@@ -1,0 +1,9033 @@
+{
+ "note": "Derived from saved model answers on the pinned ContractNLI subset (D54, D56). No contract text.",
+ "smallModel": "@cf/google/gemma-4-26b-a4b-it",
+ "largeModel": "@cf/openai/gpt-oss-20b",
+ "largeIsPricedAs": "Groq gpt-oss-20b answers, tokens priced as Workers AI gpt-oss-20b",
+ "promptVersion": "check/1",
+ "pairs": [
+  {
+   "nda": "contractnli-606",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 1057,
+    "outputTokens": 100,
+    "ms": 3182
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6,
+     16
+    ],
+    "inputTokens": 1107,
+    "outputTokens": 369,
+    "ms": 848
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 941,
+    "outputTokens": 147,
+    "ms": 4284
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     6,
+     17
+    ],
+    "inputTokens": 987,
+    "outputTokens": 238,
+    "ms": 721
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 975,
+    "outputTokens": 59,
+    "ms": 2353
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 1027,
+    "outputTokens": 292,
+    "ms": 923
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     44
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 939,
+    "outputTokens": 79,
+    "ms": 3235
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 990,
+    "outputTokens": 163,
+    "ms": 483
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     22,
+     25,
+     27,
+     28,
+     29,
+     30
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     30
+    ],
+    "inputTokens": 968,
+    "outputTokens": 116,
+    "ms": 2998
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     28,
+     30
+    ],
+    "inputTokens": 1013,
+    "outputTokens": 218,
+    "ms": 435
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     22,
+     25,
+     27,
+     28,
+     29,
+     30
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     29
+    ],
+    "inputTokens": 998,
+    "outputTokens": 79,
+    "ms": 2272
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     29,
+     30
+    ],
+    "inputTokens": 1039,
+    "outputTokens": 251,
+    "ms": 612
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     48
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     48
+    ],
+    "inputTokens": 1148,
+    "outputTokens": 150,
+    "ms": 4194
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     48
+    ],
+    "inputTokens": 1186,
+    "outputTokens": 290,
+    "ms": 5222
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     25
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 1165,
+    "outputTokens": 132,
+    "ms": 3261
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1202,
+    "outputTokens": 164,
+    "ms": 11671
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1124,
+    "outputTokens": 62,
+    "ms": 1952
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1164,
+    "outputTokens": 102,
+    "ms": 9832
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32,
+     33,
+     42
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     42
+    ],
+    "inputTokens": 915,
+    "outputTokens": 115,
+    "ms": 5539
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     33,
+     42
+    ],
+    "inputTokens": 959,
+    "outputTokens": 250,
+    "ms": 8294
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32,
+     33,
+     42,
+     44,
+     45
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     33
+    ],
+    "inputTokens": 925,
+    "outputTokens": 95,
+    "ms": 3475
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     33
+    ],
+    "inputTokens": 972,
+    "outputTokens": 185,
+    "ms": 6858
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     19,
+     37,
+     38
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 873,
+    "outputTokens": 64,
+    "ms": 1929
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     5,
+     23
+    ],
+    "inputTokens": 921,
+    "outputTokens": 207,
+    "ms": 8802
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     56
+    ],
+    "inputTokens": 1071,
+    "outputTokens": 179,
+    "ms": 5936
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     56
+    ],
+    "inputTokens": 1107,
+    "outputTokens": 274,
+    "ms": 9906
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-17",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     18
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     59
+    ],
+    "inputTokens": 1117,
+    "outputTokens": 93,
+    "ms": 4405
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     17,
+     5
+    ],
+    "inputTokens": 1167,
+    "outputTokens": 286,
+    "ms": 9191
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-18",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     68
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1092,
+    "outputTokens": 57,
+    "ms": 1740
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1121,
+    "outputTokens": 112,
+    "ms": 8752
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     99,
+     100
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     99
+    ],
+    "inputTokens": 913,
+    "outputTokens": 91,
+    "ms": 1353
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     99,
+     100
+    ],
+    "inputTokens": 954,
+    "outputTokens": 180,
+    "ms": 5837
+   }
+  },
+  {
+   "nda": "contractnli-606",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     56,
+     57,
+     58,
+     59
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     59
+    ],
+    "inputTokens": 1069,
+    "outputTokens": 92,
+    "ms": 3448
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     45,
+     59
+    ],
+    "inputTokens": 1116,
+    "outputTokens": 252,
+    "ms": 8793
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 907,
+    "outputTokens": 72,
+    "ms": 2266
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 951,
+    "outputTokens": 74,
+    "ms": 9533
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     6,
+     9
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     9
+    ],
+    "inputTokens": 824,
+    "outputTokens": 70,
+    "ms": 1332
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 871,
+    "outputTokens": 78,
+    "ms": 7577
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 813,
+    "outputTokens": 50,
+    "ms": 1325
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 852,
+    "outputTokens": 66,
+    "ms": 6525
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 875,
+    "outputTokens": 93,
+    "ms": 2434
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 920,
+    "outputTokens": 252,
+    "ms": 7810
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-5",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 786,
+    "outputTokens": 73,
+    "ms": 2888
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 834,
+    "outputTokens": 95,
+    "ms": 7577
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     14
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     14
+    ],
+    "inputTokens": 817,
+    "outputTokens": 91,
+    "ms": 2453
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     14
+    ],
+    "inputTokens": 864,
+    "outputTokens": 213,
+    "ms": 7924
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-8",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 886,
+    "outputTokens": 75,
+    "ms": 2027
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 941,
+    "outputTokens": 130,
+    "ms": 6614
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     29
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 854,
+    "outputTokens": 69,
+    "ms": 3827
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 902,
+    "outputTokens": 126,
+    "ms": 5545
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 867,
+    "outputTokens": 62,
+    "ms": 2537
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 903,
+    "outputTokens": 66,
+    "ms": 7764
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     15,
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 784,
+    "outputTokens": 83,
+    "ms": 2347
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 834,
+    "outputTokens": 174,
+    "ms": 6863
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     15,
+     18
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18
+    ],
+    "inputTokens": 786,
+    "outputTokens": 78,
+    "ms": 2357
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     14,
+     18
+    ],
+    "inputTokens": 832,
+    "outputTokens": 205,
+    "ms": 6038
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     34
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     34
+    ],
+    "inputTokens": 853,
+    "outputTokens": 92,
+    "ms": 1627
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     14,
+     29,
+     30
+    ],
+    "inputTokens": 894,
+    "outputTokens": 330,
+    "ms": 7780
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 898,
+    "outputTokens": 72,
+    "ms": 2152
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     28
+    ],
+    "inputTokens": 946,
+    "outputTokens": 168,
+    "ms": 9625
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 882,
+    "outputTokens": 67,
+    "ms": 14631
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 936,
+    "outputTokens": 81,
+    "ms": 8486
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 827,
+    "outputTokens": 60,
+    "ms": 1949
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 873,
+    "outputTokens": 78,
+    "ms": 7487
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 750,
+    "outputTokens": 48,
+    "ms": 1538
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 803,
+    "outputTokens": 59,
+    "ms": 5608
+   }
+  },
+  {
+   "nda": "contractnli-83",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     28
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 859,
+    "outputTokens": 71,
+    "ms": 1180
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 915,
+    "outputTokens": 95,
+    "ms": 7701
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 908,
+    "outputTokens": 120,
+    "ms": 3424
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 955,
+    "outputTokens": 106,
+    "ms": 5837
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-2",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 925,
+    "outputTokens": 102,
+    "ms": 3481
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     5,
+     6
+    ],
+    "inputTokens": 971,
+    "outputTokens": 211,
+    "ms": 9011
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     5,
+     6
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 925,
+    "outputTokens": 87,
+    "ms": 1720
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 969,
+    "outputTokens": 126,
+    "ms": 7661
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-4",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 868,
+    "outputTokens": 66,
+    "ms": 1861
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 913,
+    "outputTokens": 130,
+    "ms": 6878
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     3
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 986,
+    "outputTokens": 72,
+    "ms": 1813
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 1022,
+    "outputTokens": 231,
+    "ms": 5935
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     3
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     3
+    ],
+    "inputTokens": 1027,
+    "outputTokens": 121,
+    "ms": 3400
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     3,
+     7
+    ],
+    "inputTokens": 1071,
+    "outputTokens": 237,
+    "ms": 7783
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     21
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     21
+    ],
+    "inputTokens": 863,
+    "outputTokens": 123,
+    "ms": 3082
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     21
+    ],
+    "inputTokens": 914,
+    "outputTokens": 294,
+    "ms": 7901
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     5,
+     9
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     9
+    ],
+    "inputTokens": 931,
+    "outputTokens": 107,
+    "ms": 1910
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     9
+    ],
+    "inputTokens": 968,
+    "outputTokens": 269,
+    "ms": 7047
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 865,
+    "outputTokens": 58,
+    "ms": 2991
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 920,
+    "outputTokens": 88,
+    "ms": 6550
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-12",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 866,
+    "outputTokens": 56,
+    "ms": 2144
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 916,
+    "outputTokens": 81,
+    "ms": 5632
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-13",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 907,
+    "outputTokens": 71,
+    "ms": 2762
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 959,
+    "outputTokens": 97,
+    "ms": 5592
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-15",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 819,
+    "outputTokens": 93,
+    "ms": 2455
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     2,
+     20
+    ],
+    "inputTokens": 866,
+    "outputTokens": 202,
+    "ms": 7719
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 773,
+    "outputTokens": 54,
+    "ms": 1825
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 817,
+    "outputTokens": 72,
+    "ms": 5528
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 931,
+    "outputTokens": 67,
+    "ms": 1856
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 986,
+    "outputTokens": 67,
+    "ms": 7782
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 985,
+    "outputTokens": 83,
+    "ms": 2451
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 1026,
+    "outputTokens": 185,
+    "ms": 8908
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 889,
+    "outputTokens": 52,
+    "ms": 3684
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 946,
+    "outputTokens": 100,
+    "ms": 5937
+   }
+  },
+  {
+   "nda": "contractnli-5",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 868,
+    "outputTokens": 56,
+    "ms": 1548
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 915,
+    "outputTokens": 85,
+    "ms": 5735
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     2
+    ],
+    "inputTokens": 1038,
+    "outputTokens": 88,
+    "ms": 2443
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1078,
+    "outputTokens": 78,
+    "ms": 6555
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     2
+    ],
+    "inputTokens": 856,
+    "outputTokens": 74,
+    "ms": 5510
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     2
+    ],
+    "inputTokens": 900,
+    "outputTokens": 116,
+    "ms": 5531
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 980,
+    "outputTokens": 52,
+    "ms": 1857
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1030,
+    "outputTokens": 68,
+    "ms": 8495
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 963,
+    "outputTokens": 96,
+    "ms": 3062
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6,
+     24
+    ],
+    "inputTokens": 1011,
+    "outputTokens": 284,
+    "ms": 8806
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     8
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     8
+    ],
+    "inputTokens": 1036,
+    "outputTokens": 111,
+    "ms": 3398
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     8
+    ],
+    "inputTokens": 1060,
+    "outputTokens": 197,
+    "ms": 7680
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 1091,
+    "outputTokens": 121,
+    "ms": 3044
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 1131,
+    "outputTokens": 376,
+    "ms": 11058
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     7
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 1092,
+    "outputTokens": 152,
+    "ms": 4439
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 1129,
+    "outputTokens": 338,
+    "ms": 8909
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     18,
+     19,
+     20
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 966,
+    "outputTokens": 84,
+    "ms": 2333
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 1005,
+    "outputTokens": 153,
+    "ms": 7721
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-11",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     40
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     40
+    ],
+    "inputTokens": 988,
+    "outputTokens": 107,
+    "ms": 3566
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     40
+    ],
+    "inputTokens": 1021,
+    "outputTokens": 279,
+    "ms": 7021
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-12",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1062,
+    "outputTokens": 56,
+    "ms": 2246
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     24,
+     6
+    ],
+    "inputTokens": 1098,
+    "outputTokens": 233,
+    "ms": 10753
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     10,
+     14,
+     15
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 933,
+    "outputTokens": 56,
+    "ms": 1550
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 969,
+    "outputTokens": 87,
+    "ms": 8599
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 889,
+    "outputTokens": 90,
+    "ms": 2459
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23,
+     24
+    ],
+    "inputTokens": 926,
+    "outputTokens": 203,
+    "ms": 5631
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-16",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 973,
+    "outputTokens": 103,
+    "ms": 3160
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 998,
+    "outputTokens": 201,
+    "ms": 9113
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-17",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 1029,
+    "outputTokens": 92,
+    "ms": 2673
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25,
+     26
+    ],
+    "inputTokens": 1068,
+    "outputTokens": 197,
+    "ms": 7783
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 949,
+    "outputTokens": 57,
+    "ms": 1014
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 986,
+    "outputTokens": 76,
+    "ms": 8701
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 829,
+    "outputTokens": 99,
+    "ms": 2045
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     28
+    ],
+    "inputTokens": 856,
+    "outputTokens": 224,
+    "ms": 4709
+   }
+  },
+  {
+   "nda": "contractnli-433",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     17
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1042,
+    "outputTokens": 74,
+    "ms": 1475
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     16,
+     6
+    ],
+    "inputTokens": 1083,
+    "outputTokens": 238,
+    "ms": 9730
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 776,
+    "outputTokens": 64,
+    "ms": 1894
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 823,
+    "outputTokens": 91,
+    "ms": 6552
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     9,
+     12
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     9,
+     12
+    ],
+    "inputTokens": 828,
+    "outputTokens": 168,
+    "ms": 6350
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 878,
+    "outputTokens": 226,
+    "ms": 6654
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 738,
+    "outputTokens": 65,
+    "ms": 1634
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 785,
+    "outputTokens": 68,
+    "ms": 7474
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     15,
+     35
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     15
+    ],
+    "inputTokens": 839,
+    "outputTokens": 99,
+    "ms": 3072
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     15
+    ],
+    "inputTokens": 881,
+    "outputTokens": 178,
+    "ms": 7680
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     24
+    ],
+    "inputTokens": 752,
+    "outputTokens": 89,
+    "ms": 2763
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     24,
+     26
+    ],
+    "inputTokens": 793,
+    "outputTokens": 184,
+    "ms": 5631
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     28,
+     29,
+     30,
+     31
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     17
+    ],
+    "inputTokens": 774,
+    "outputTokens": 96,
+    "ms": 2185
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     17,
+     20
+    ],
+    "inputTokens": 823,
+    "outputTokens": 253,
+    "ms": 6040
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32,
+     35
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     32
+    ],
+    "inputTokens": 951,
+    "outputTokens": 107,
+    "ms": 2725
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     32
+    ],
+    "inputTokens": 991,
+    "outputTokens": 273,
+    "ms": 6840
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 746,
+    "outputTokens": 68,
+    "ms": 2560
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 786,
+    "outputTokens": 103,
+    "ms": 8722
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 788,
+    "outputTokens": 58,
+    "ms": 1738
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 832,
+    "outputTokens": 65,
+    "ms": 5590
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     38,
+     42
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     42
+    ],
+    "inputTokens": 745,
+    "outputTokens": 80,
+    "ms": 2866
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     42
+    ],
+    "inputTokens": 788,
+    "outputTokens": 165,
+    "ms": 6573
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     38,
+     41
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     41
+    ],
+    "inputTokens": 772,
+    "outputTokens": 80,
+    "ms": 2255
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     41
+    ],
+    "inputTokens": 810,
+    "outputTokens": 142,
+    "ms": 7699
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     51
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     51
+    ],
+    "inputTokens": 776,
+    "outputTokens": 117,
+    "ms": 2867
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     51
+    ],
+    "inputTokens": 817,
+    "outputTokens": 202,
+    "ms": 5732
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 747,
+    "outputTokens": 57,
+    "ms": 3913
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 789,
+    "outputTokens": 72,
+    "ms": 6553
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-17",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     16,
+     18
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18
+    ],
+    "inputTokens": 753,
+    "outputTokens": 104,
+    "ms": 2059
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     18
+    ],
+    "inputTokens": 794,
+    "outputTokens": 173,
+    "ms": 6860
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 735,
+    "outputTokens": 62,
+    "ms": 1707
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 775,
+    "outputTokens": 72,
+    "ms": 5528
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     47,
+     48,
+     49,
+     59
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     47
+    ],
+    "inputTokens": 717,
+    "outputTokens": 52,
+    "ms": 1223
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     47,
+     38,
+     32
+    ],
+    "inputTokens": 760,
+    "outputTokens": 138,
+    "ms": 6247
+   }
+  },
+  {
+   "nda": "contractnli-129",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 750,
+    "outputTokens": 63,
+    "ms": 1942
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 796,
+    "outputTokens": 106,
+    "ms": 4811
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 846,
+    "outputTokens": 107,
+    "ms": 2662
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 891,
+    "outputTokens": 253,
+    "ms": 5938
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 906,
+    "outputTokens": 113,
+    "ms": 3073
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     12,
+     29,
+     30
+    ],
+    "inputTokens": 958,
+    "outputTokens": 337,
+    "ms": 8806
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 852,
+    "outputTokens": 73,
+    "ms": 950
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 896,
+    "outputTokens": 293,
+    "ms": 9317
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     18
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18
+    ],
+    "inputTokens": 768,
+    "outputTokens": 89,
+    "ms": 2186
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18,
+     20,
+     34
+    ],
+    "inputTokens": 813,
+    "outputTokens": 267,
+    "ms": 6757
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 851,
+    "outputTokens": 105,
+    "ms": 2148
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 903,
+    "outputTokens": 159,
+    "ms": 9197
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     16,
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     17
+    ],
+    "inputTokens": 850,
+    "outputTokens": 107,
+    "ms": 2666
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     17
+    ],
+    "inputTokens": 904,
+    "outputTokens": 256,
+    "ms": 5957
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     40
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 879,
+    "outputTokens": 76,
+    "ms": 1877
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 925,
+    "outputTokens": 144,
+    "ms": 5629
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 812,
+    "outputTokens": 64,
+    "ms": 2471
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 850,
+    "outputTokens": 83,
+    "ms": 7577
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 825,
+    "outputTokens": 50,
+    "ms": 1531
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 876,
+    "outputTokens": 77,
+    "ms": 7577
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     23,
+     27
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     27
+    ],
+    "inputTokens": 782,
+    "outputTokens": 73,
+    "ms": 4915
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     27
+    ],
+    "inputTokens": 830,
+    "outputTokens": 146,
+    "ms": 4810
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     23,
+     26
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     26
+    ],
+    "inputTokens": 814,
+    "outputTokens": 86,
+    "ms": 2458
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     26
+    ],
+    "inputTokens": 864,
+    "outputTokens": 169,
+    "ms": 5754
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     31
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     31
+    ],
+    "inputTokens": 758,
+    "outputTokens": 93,
+    "ms": 2247
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 798,
+    "outputTokens": 79,
+    "ms": 5919
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     33
+    ],
+    "inputTokens": 841,
+    "outputTokens": 128,
+    "ms": 3270
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 881,
+    "outputTokens": 206,
+    "ms": 4709
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-17",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     20
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     20
+    ],
+    "inputTokens": 781,
+    "outputTokens": 95,
+    "ms": 2137
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     21
+    ],
+    "inputTokens": 825,
+    "outputTokens": 214,
+    "ms": 5774
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 823,
+    "outputTokens": 64,
+    "ms": 1576
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 869,
+    "outputTokens": 80,
+    "ms": 6614
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     17,
+     64
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     64
+    ],
+    "inputTokens": 812,
+    "outputTokens": 104,
+    "ms": 2639
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     64
+    ],
+    "inputTokens": 863,
+    "outputTokens": 193,
+    "ms": 5732
+   }
+  },
+  {
+   "nda": "contractnli-22",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 835,
+    "outputTokens": 70,
+    "ms": 3174
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 874,
+    "outputTokens": 100,
+    "ms": 6552
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 968,
+    "outputTokens": 67,
+    "ms": 1835
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1029,
+    "outputTokens": 81,
+    "ms": 6756
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 1003,
+    "outputTokens": 122,
+    "ms": 3685
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1050,
+    "outputTokens": 75,
+    "ms": 6960
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     7,
+     46
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     7,
+     46
+    ],
+    "inputTokens": 1003,
+    "outputTokens": 81,
+    "ms": 2458
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     7,
+     46
+    ],
+    "inputTokens": 1058,
+    "outputTokens": 324,
+    "ms": 7068
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     15,
+     22,
+     23,
+     46
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     15,
+     46
+    ],
+    "inputTokens": 1110,
+    "outputTokens": 118,
+    "ms": 3000
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     15,
+     46
+    ],
+    "inputTokens": 1154,
+    "outputTokens": 250,
+    "ms": 8702
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 1356,
+    "outputTokens": 128,
+    "ms": 3136
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 1398,
+    "outputTokens": 176,
+    "ms": 12801
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 1126,
+    "outputTokens": 106,
+    "ms": 3058
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 1173,
+    "outputTokens": 225,
+    "ms": 7731
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     29
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     29
+    ],
+    "inputTokens": 1229,
+    "outputTokens": 169,
+    "ms": 4308
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     29
+    ],
+    "inputTokens": 1274,
+    "outputTokens": 303,
+    "ms": 9780
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     7,
+     65
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     65
+    ],
+    "inputTokens": 1084,
+    "outputTokens": 110,
+    "ms": 2772
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     65
+    ],
+    "inputTokens": 1125,
+    "outputTokens": 330,
+    "ms": 8904
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1296,
+    "outputTokens": 57,
+    "ms": 1836
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1332,
+    "outputTokens": 80,
+    "ms": 9830
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     8,
+     12
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     12
+    ],
+    "inputTokens": 1029,
+    "outputTokens": 79,
+    "ms": 2252
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": true,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1081,
+    "outputTokens": 116,
+    "ms": 6758
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     8,
+     10
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     10
+    ],
+    "inputTokens": 1017,
+    "outputTokens": 121,
+    "ms": 4010
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     10
+    ],
+    "inputTokens": 1063,
+    "outputTokens": 153,
+    "ms": 8602
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     13,
+     67
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     67
+    ],
+    "inputTokens": 1114,
+    "outputTokens": 112,
+    "ms": 3853
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     67
+    ],
+    "inputTokens": 1160,
+    "outputTokens": 211,
+    "ms": 8956
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     42,
+     43
+    ],
+    "inputTokens": 1065,
+    "outputTokens": 138,
+    "ms": 4904
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1102,
+    "outputTokens": 97,
+    "ms": 10089
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-17",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     22,
+     24
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     24
+    ],
+    "inputTokens": 1018,
+    "outputTokens": 75,
+    "ms": 2138
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     24,
+     32,
+     43
+    ],
+    "inputTokens": 1062,
+    "outputTokens": 254,
+    "ms": 5937
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-18",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     48
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     48
+    ],
+    "inputTokens": 1110,
+    "outputTokens": 141,
+    "ms": 4333
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     48
+    ],
+    "inputTokens": 1148,
+    "outputTokens": 245,
+    "ms": 8966
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     46
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     46
+    ],
+    "inputTokens": 980,
+    "outputTokens": 111,
+    "ms": 5709
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     46
+    ],
+    "inputTokens": 1028,
+    "outputTokens": 220,
+    "ms": 9774
+   }
+  },
+  {
+   "nda": "contractnli-564",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     42,
+     43
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     46
+    ],
+    "inputTokens": 1280,
+    "outputTokens": 117,
+    "ms": 3083
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1322,
+    "outputTokens": 144,
+    "ms": 8600
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     22
+    ],
+    "inputTokens": 949,
+    "outputTokens": 83,
+    "ms": 2461
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 992,
+    "outputTokens": 102,
+    "ms": 6757
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     23
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 973,
+    "outputTokens": 192,
+    "ms": 5013
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     23,
+     25
+    ],
+    "inputTokens": 1029,
+    "outputTokens": 293,
+    "ms": 9111
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 974,
+    "outputTokens": 91,
+    "ms": 3669
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1026,
+    "outputTokens": 79,
+    "ms": 9628
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     51
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     51
+    ],
+    "inputTokens": 1065,
+    "outputTokens": 89,
+    "ms": 1854
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     51
+    ],
+    "inputTokens": 1112,
+    "outputTokens": 230,
+    "ms": 7575
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-5",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1084,
+    "outputTokens": 66,
+    "ms": 2663
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1127,
+    "outputTokens": 113,
+    "ms": 360657
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-7",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 976,
+    "outputTokens": 76,
+    "ms": 2558
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     51
+    ],
+    "inputTokens": 1022,
+    "outputTokens": 216,
+    "ms": 340269
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-8",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 966,
+    "outputTokens": 74,
+    "ms": 2761
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1025,
+    "outputTokens": 88,
+    "ms": 431115
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 951,
+    "outputTokens": 67,
+    "ms": 1841
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 994,
+    "outputTokens": 88,
+    "ms": 348366
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1037,
+    "outputTokens": 62,
+    "ms": 1537
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1082,
+    "outputTokens": 70,
+    "ms": 401204
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-12",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1095,
+    "outputTokens": 62,
+    "ms": 16382
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1148,
+    "outputTokens": 86,
+    "ms": 437151
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     25,
+     26,
+     27,
+     28
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     26,
+     27
+    ],
+    "inputTokens": 942,
+    "outputTokens": 92,
+    "ms": 2557
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 996,
+    "outputTokens": 150,
+    "ms": 450566
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     54
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 944,
+    "outputTokens": 69,
+    "ms": 1912
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     51
+    ],
+    "inputTokens": 997,
+    "outputTokens": 197,
+    "ms": 374893
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-16",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     54
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     54
+    ],
+    "inputTokens": 874,
+    "outputTokens": 126,
+    "ms": 2561
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     54
+    ],
+    "inputTokens": 930,
+    "outputTokens": 206,
+    "ms": 381447
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 784,
+    "outputTokens": 65,
+    "ms": 1458
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 835,
+    "outputTokens": 78,
+    "ms": 442613
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-18",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     43,
+     44,
+     45
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     44,
+     48
+    ],
+    "inputTokens": 898,
+    "outputTokens": 95,
+    "ms": 2074
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     40,
+     44,
+     48
+    ],
+    "inputTokens": 952,
+    "outputTokens": 306,
+    "ms": 361124
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1005,
+    "outputTokens": 48,
+    "ms": 1304
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1057,
+    "outputTokens": 131,
+    "ms": 449238
+   }
+  },
+  {
+   "nda": "contractnli-412",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 851,
+    "outputTokens": 68,
+    "ms": 2135
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 905,
+    "outputTokens": 83,
+    "ms": 330846
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 796,
+    "outputTokens": 63,
+    "ms": 1528
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 839,
+    "outputTokens": 76,
+    "ms": 480570
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-2",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 873,
+    "outputTokens": 55,
+    "ms": 1196
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 915,
+    "outputTokens": 75,
+    "ms": 308231
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 786,
+    "outputTokens": 53,
+    "ms": 1881
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 830,
+    "outputTokens": 74,
+    "ms": 315788
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 892,
+    "outputTokens": 87,
+    "ms": 1854
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 922,
+    "outputTokens": 160,
+    "ms": 427329
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 837,
+    "outputTokens": 101,
+    "ms": 2452
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19,
+     20
+    ],
+    "inputTokens": 870,
+    "outputTokens": 201,
+    "ms": 346586
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 854,
+    "outputTokens": 102,
+    "ms": 3070
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 893,
+    "outputTokens": 453,
+    "ms": 466680
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     28
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     28
+    ],
+    "inputTokens": 844,
+    "outputTokens": 120,
+    "ms": 2764
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     28
+    ],
+    "inputTokens": 881,
+    "outputTokens": 328,
+    "ms": 452205
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 843,
+    "outputTokens": 62,
+    "ms": 1332
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 888,
+    "outputTokens": 79,
+    "ms": 418827
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 814,
+    "outputTokens": 55,
+    "ms": 3209
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 842,
+    "outputTokens": 65,
+    "ms": 272995
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     13,
+     14
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     14
+    ],
+    "inputTokens": 849,
+    "outputTokens": 72,
+    "ms": 1700
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     14
+    ],
+    "inputTokens": 888,
+    "outputTokens": 207,
+    "ms": 299117
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     13,
+     16
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 873,
+    "outputTokens": 89,
+    "ms": 1999
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     14
+    ],
+    "inputTokens": 914,
+    "outputTokens": 194,
+    "ms": 469196
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     24
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     24
+    ],
+    "inputTokens": 749,
+    "outputTokens": 78,
+    "ms": 38448
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 788,
+    "outputTokens": 92,
+    "ms": 432356
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-16",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 833,
+    "outputTokens": 101,
+    "ms": 5526
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 861,
+    "outputTokens": 202,
+    "ms": 413188
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-17",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     22
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     22
+    ],
+    "inputTokens": 889,
+    "outputTokens": 113,
+    "ms": 2444
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     22
+    ],
+    "inputTokens": 919,
+    "outputTokens": 214,
+    "ms": 487102
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 825,
+    "outputTokens": 61,
+    "ms": 1344
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 855,
+    "outputTokens": 69,
+    "ms": 438863
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     26
+    ],
+    "inputTokens": 852,
+    "outputTokens": 94,
+    "ms": 2844
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     26
+    ],
+    "inputTokens": 889,
+    "outputTokens": 193,
+    "ms": 534468
+   }
+  },
+  {
+   "nda": "contractnli-289",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     25
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 908,
+    "outputTokens": 112,
+    "ms": 3189
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 942,
+    "outputTokens": 89,
+    "ms": 284774
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 817,
+    "outputTokens": 67,
+    "ms": 1537
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 874,
+    "outputTokens": 92,
+    "ms": 399227
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-2",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 807,
+    "outputTokens": 69,
+    "ms": 1537
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     25,
+     31
+    ],
+    "inputTokens": 852,
+    "outputTokens": 172,
+    "ms": 308149
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 799,
+    "outputTokens": 58,
+    "ms": 1737
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 845,
+    "outputTokens": 108,
+    "ms": 451898
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32,
+     35
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     35
+    ],
+    "inputTokens": 837,
+    "outputTokens": 95,
+    "ms": 1737
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     35
+    ],
+    "inputTokens": 878,
+    "outputTokens": 211,
+    "ms": 392221
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32,
+     34
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     34
+    ],
+    "inputTokens": 847,
+    "outputTokens": 96,
+    "ms": 2045
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     34
+    ],
+    "inputTokens": 896,
+    "outputTokens": 158,
+    "ms": 450232
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32,
+     34
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     34
+    ],
+    "inputTokens": 897,
+    "outputTokens": 130,
+    "ms": 3987
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     31,
+     34
+    ],
+    "inputTokens": 946,
+    "outputTokens": 301,
+    "ms": 478424
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-8",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 856,
+    "outputTokens": 80,
+    "ms": 3360
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 906,
+    "outputTokens": 140,
+    "ms": 532680
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 900,
+    "outputTokens": 69,
+    "ms": 1858
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 950,
+    "outputTokens": 83,
+    "ms": 328855
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 880,
+    "outputTokens": 56,
+    "ms": 1569
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 921,
+    "outputTokens": 69,
+    "ms": 447953
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     25,
+     29
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     29
+    ],
+    "inputTokens": 843,
+    "outputTokens": 75,
+    "ms": 1758
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     29
+    ],
+    "inputTokens": 896,
+    "outputTokens": 138,
+    "ms": 214690
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     25,
+     28
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     28
+    ],
+    "inputTokens": 856,
+    "outputTokens": 117,
+    "ms": 3006
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     28,
+     31
+    ],
+    "inputTokens": 906,
+    "outputTokens": 251,
+    "ms": 469142
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     42
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     42
+    ],
+    "inputTokens": 909,
+    "outputTokens": 95,
+    "ms": 2267
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     42
+    ],
+    "inputTokens": 952,
+    "outputTokens": 175,
+    "ms": 480764
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     39
+    ],
+    "inputTokens": 833,
+    "outputTokens": 97,
+    "ms": 4903
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     39,
+     40
+    ],
+    "inputTokens": 882,
+    "outputTokens": 205,
+    "ms": 510995
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     36
+    ],
+    "inputTokens": 849,
+    "outputTokens": 80,
+    "ms": 1748
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     36
+    ],
+    "inputTokens": 903,
+    "outputTokens": 156,
+    "ms": 387491
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 900,
+    "outputTokens": 65,
+    "ms": 1015
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 943,
+    "outputTokens": 74,
+    "ms": 382146
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     47
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     47
+    ],
+    "inputTokens": 733,
+    "outputTokens": 81,
+    "ms": 2059
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     47
+    ],
+    "inputTokens": 777,
+    "outputTokens": 183,
+    "ms": 240748
+   }
+  },
+  {
+   "nda": "contractnli-25",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     30
+    ],
+    "inputTokens": 829,
+    "outputTokens": 78,
+    "ms": 1920
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     39,
+     40
+    ],
+    "inputTokens": 887,
+    "outputTokens": 162,
+    "ms": 460905
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1076,
+    "outputTokens": 66,
+    "ms": 1856
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1116,
+    "outputTokens": 111,
+    "ms": 573246
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     9
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 955,
+    "outputTokens": 54,
+    "ms": 1538
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 988,
+    "outputTokens": 73,
+    "ms": 346270
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 956,
+    "outputTokens": 50,
+    "ms": 42230
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 999,
+    "outputTokens": 74,
+    "ms": 465026
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     49
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     39
+    ],
+    "inputTokens": 924,
+    "outputTokens": 130,
+    "ms": 2925
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     39
+    ],
+    "inputTokens": 968,
+    "outputTokens": 228,
+    "ms": 467183
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     24,
+     25,
+     26,
+     40,
+     42
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     42
+    ],
+    "inputTokens": 1175,
+    "outputTokens": 118,
+    "ms": 13825
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     42
+    ],
+    "inputTokens": 1209,
+    "outputTokens": 164,
+    "ms": 659053
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     24,
+     25,
+     26,
+     40,
+     42
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25,
+     26
+    ],
+    "inputTokens": 1180,
+    "outputTokens": 87,
+    "ms": 2237
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     41,
+     46
+    ],
+    "inputTokens": 1215,
+    "outputTokens": 383,
+    "ms": 601706
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     61,
+     62,
+     63,
+     64
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     61
+    ],
+    "inputTokens": 1387,
+    "outputTokens": 159,
+    "ms": 3593
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     61
+    ],
+    "inputTokens": 1422,
+    "outputTokens": 225,
+    "ms": 753577
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     52
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     52
+    ],
+    "inputTokens": 1092,
+    "outputTokens": 147,
+    "ms": 3477
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     52
+    ],
+    "inputTokens": 1134,
+    "outputTokens": 456,
+    "ms": 489988
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1167,
+    "outputTokens": 61,
+    "ms": 1739
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1200,
+    "outputTokens": 66,
+    "ms": 601191
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     47,
+     48
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     47
+    ],
+    "inputTokens": 1078,
+    "outputTokens": 115,
+    "ms": 2662
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     47
+    ],
+    "inputTokens": 1113,
+    "outputTokens": 229,
+    "ms": 545283
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     10,
+     16,
+     47,
+     48
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 1196,
+    "outputTokens": 148,
+    "ms": 2862
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 1233,
+    "outputTokens": 219,
+    "ms": 557266
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32,
+     33,
+     176
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1000,
+    "outputTokens": 61,
+    "ms": 1228
+   },
+   "large": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     39,
+     44
+    ],
+    "inputTokens": 1037,
+    "outputTokens": 322,
+    "ms": 536385
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-16",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     66,
+     67,
+     68
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     67
+    ],
+    "inputTokens": 969,
+    "outputTokens": 124,
+    "ms": 64195
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     67,
+     71
+    ],
+    "inputTokens": 1009,
+    "outputTokens": 258,
+    "ms": 500425
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     71,
+     72
+    ],
+    "inputTokens": 1018,
+    "outputTokens": 136,
+    "ms": 2750
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     71,
+     72
+    ],
+    "inputTokens": 1052,
+    "outputTokens": 228,
+    "ms": 600788
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-18",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     32,
+     35,
+     91,
+     92,
+     93,
+     94
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1207,
+    "outputTokens": 68,
+    "ms": 1944
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1234,
+    "outputTokens": 81,
+    "ms": 661403
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     73
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     73
+    ],
+    "inputTokens": 848,
+    "outputTokens": 109,
+    "ms": 2146
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     73
+    ],
+    "inputTokens": 882,
+    "outputTokens": 237,
+    "ms": 335262
+   }
+  },
+  {
+   "nda": "contractnli-521",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     67,
+     68,
+     69,
+     70,
+     71,
+     72
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     71,
+     72
+    ],
+    "inputTokens": 1024,
+    "outputTokens": 142,
+    "ms": 3074
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     71,
+     72
+    ],
+    "inputTokens": 1059,
+    "outputTokens": 195,
+    "ms": 574062
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     8
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1328,
+    "outputTokens": 61,
+    "ms": 1839
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1379,
+    "outputTokens": 102,
+    "ms": 707175
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-2",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1123,
+    "outputTokens": 55,
+    "ms": 2354
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1181,
+    "outputTokens": 71,
+    "ms": 554000
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     8
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1105,
+    "outputTokens": 51,
+    "ms": 1228
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1159,
+    "outputTokens": 68,
+    "ms": 481041
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     17,
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 1232,
+    "outputTokens": 119,
+    "ms": 1946
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19,
+     18
+    ],
+    "inputTokens": 1284,
+    "outputTokens": 341,
+    "ms": 629498
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     15,
+     17,
+     18
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18
+    ],
+    "inputTokens": 1333,
+    "outputTokens": 148,
+    "ms": 2371
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18,
+     19
+    ],
+    "inputTokens": 1381,
+    "outputTokens": 364,
+    "ms": 721295
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     15,
+     17,
+     18
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18
+    ],
+    "inputTokens": 1230,
+    "outputTokens": 154,
+    "ms": 3054
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18,
+     15
+    ],
+    "inputTokens": 1273,
+    "outputTokens": 378,
+    "ms": 690893
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     24
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     24
+    ],
+    "inputTokens": 1426,
+    "outputTokens": 153,
+    "ms": 3477
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     24
+    ],
+    "inputTokens": 1479,
+    "outputTokens": 391,
+    "ms": 829772
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     21
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     20
+    ],
+    "inputTokens": 1128,
+    "outputTokens": 111,
+    "ms": 2356
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     20
+    ],
+    "inputTokens": 1170,
+    "outputTokens": 206,
+    "ms": 659752
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1405,
+    "outputTokens": 60,
+    "ms": 1847
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1454,
+    "outputTokens": 70,
+    "ms": 671691
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     9,
+     13
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 1305,
+    "outputTokens": 71,
+    "ms": 1735
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 1350,
+    "outputTokens": 141,
+    "ms": 590249
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     9,
+     10
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     10
+    ],
+    "inputTokens": 1276,
+    "outputTokens": 137,
+    "ms": 3072
+   },
+   "large": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     10,
+     11
+    ],
+    "inputTokens": 1329,
+    "outputTokens": 249,
+    "ms": 629976
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-15",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1331,
+    "outputTokens": 64,
+    "ms": 1530
+   },
+   "large": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1384,
+    "outputTokens": 87,
+    "ms": 645346
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 1242,
+    "outputTokens": 188,
+    "ms": 2562
+   },
+   "large": {
+    "ok": false,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 2039,
+    "outputTokens": 100,
+    "ms": 676452
+   }
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1298,
+    "outputTokens": 60,
+    "ms": 918
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-18",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     49
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1156,
+    "outputTokens": 65,
+    "ms": 1233
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     28
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 953,
+    "outputTokens": 48,
+    "ms": 1838
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-584",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     27
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     27
+    ],
+    "inputTokens": 1275,
+    "outputTokens": 117,
+    "ms": 2558
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     9,
+     10
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 827,
+    "outputTokens": 64,
+    "ms": 2045
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     9
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     9
+    ],
+    "inputTokens": 836,
+    "outputTokens": 163,
+    "ms": 5535
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     9,
+     10
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     9
+    ],
+    "inputTokens": 817,
+    "outputTokens": 79,
+    "ms": 2143
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     20
+    ],
+    "inputTokens": 785,
+    "outputTokens": 96,
+    "ms": 3581
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     27
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     27
+    ],
+    "inputTokens": 921,
+    "outputTokens": 96,
+    "ms": 2471
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     27
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     21
+    ],
+    "inputTokens": 863,
+    "outputTokens": 83,
+    "ms": 1522
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     12,
+     18
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     18
+    ],
+    "inputTokens": 963,
+    "outputTokens": 120,
+    "ms": 2561
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 891,
+    "outputTokens": 72,
+    "ms": 2151
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-11",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 897,
+    "outputTokens": 97,
+    "ms": 1842
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     12,
+     17
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     17
+    ],
+    "inputTokens": 848,
+    "outputTokens": 90,
+    "ms": 1944
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     12,
+     16
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 870,
+    "outputTokens": 88,
+    "ms": 2045
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     36,
+     38
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     38
+    ],
+    "inputTokens": 837,
+    "outputTokens": 113,
+    "ms": 2456
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 947,
+    "outputTokens": 70,
+    "ms": 1432
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-17",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     22
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     22
+    ],
+    "inputTokens": 907,
+    "outputTokens": 87,
+    "ms": 2011
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 934,
+    "outputTokens": 61,
+    "ms": 1740
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     40
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     40
+    ],
+    "inputTokens": 831,
+    "outputTokens": 107,
+    "ms": 2184
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-165",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 917,
+    "outputTokens": 70,
+    "ms": 1516
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     13
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 999,
+    "outputTokens": 104,
+    "ms": 2402
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-2",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 861,
+    "outputTokens": 55,
+    "ms": 2538
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     11,
+     13
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 904,
+    "outputTokens": 75,
+    "ms": 1426
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     19
+    ],
+    "inputTokens": 1116,
+    "outputTokens": 95,
+    "ms": 2049
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     21
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     21
+    ],
+    "inputTokens": 1194,
+    "outputTokens": 129,
+    "ms": 1428
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     21
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     21
+    ],
+    "inputTokens": 1218,
+    "outputTokens": 137,
+    "ms": 3072
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     25,
+     26
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1184,
+    "outputTokens": 81,
+    "ms": 23962
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     34
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     34
+    ],
+    "inputTokens": 1156,
+    "outputTokens": 141,
+    "ms": 1939
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1265,
+    "outputTokens": 65,
+    "ms": 10035
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     14,
+     17
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     17
+    ],
+    "inputTokens": 978,
+    "outputTokens": 63,
+    "ms": 1534
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     14,
+     16
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16
+    ],
+    "inputTokens": 1104,
+    "outputTokens": 125,
+    "ms": 2151
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-15",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1078,
+    "outputTokens": 61,
+    "ms": 1537
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     37
+    ],
+    "inputTokens": 1000,
+    "outputTokens": 120,
+    "ms": 16590
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1023,
+    "outputTokens": 57,
+    "ms": 1426
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-18",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     42,
+     43,
+     44,
+     45,
+     63,
+     64,
+     65
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 974,
+    "outputTokens": 70,
+    "ms": 1638
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 906,
+    "outputTokens": 48,
+    "ms": 1534
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-400",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     37
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     37
+    ],
+    "inputTokens": 1058,
+    "outputTokens": 126,
+    "ms": 6145
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 1017,
+    "outputTokens": 160,
+    "ms": 3479
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     13
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 890,
+    "outputTokens": 86,
+    "ms": 2659
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 814,
+    "outputTokens": 53,
+    "ms": 1538
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     18,
+     19,
+     20
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     20
+    ],
+    "inputTokens": 939,
+    "outputTokens": 96,
+    "ms": 2455
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     18,
+     19,
+     21
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     21
+    ],
+    "inputTokens": 938,
+    "outputTokens": 94,
+    "ms": 1535
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     18,
+     19,
+     21
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     21
+    ],
+    "inputTokens": 920,
+    "outputTokens": 147,
+    "ms": 3070
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 1067,
+    "outputTokens": 112,
+    "ms": 2461
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 997,
+    "outputTokens": 67,
+    "ms": 2454
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 1014,
+    "outputTokens": 63,
+    "ms": 2150
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-12",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 913,
+    "outputTokens": 56,
+    "ms": 1534
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     41,
+     45
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     45
+    ],
+    "inputTokens": 995,
+    "outputTokens": 80,
+    "ms": 1569
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     29,
+     37
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     37
+    ],
+    "inputTokens": 908,
+    "outputTokens": 103,
+    "ms": 2119
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 945,
+    "outputTokens": 75,
+    "ms": 1837
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 914,
+    "outputTokens": 65,
+    "ms": 1471
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 964,
+    "outputTokens": 61,
+    "ms": 1347
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 880,
+    "outputTokens": 48,
+    "ms": 1172
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-43",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     35
+    ],
+    "inputTokens": 977,
+    "outputTokens": 115,
+    "ms": 2976
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-1",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 863,
+    "outputTokens": 88,
+    "ms": 1847
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-2",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 872,
+    "outputTokens": 81,
+    "ms": 1520
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     6
+    ],
+    "inputTokens": 812,
+    "outputTokens": 79,
+    "ms": 1943
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     5
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     5
+    ],
+    "inputTokens": 851,
+    "outputTokens": 92,
+    "ms": 2457
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-5",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": true,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 805,
+    "outputTokens": 69,
+    "ms": 1739
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     13
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 887,
+    "outputTokens": 124,
+    "ms": 3176
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     14
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     14
+    ],
+    "inputTokens": 876,
+    "outputTokens": 137,
+    "ms": 3067
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 829,
+    "outputTokens": 64,
+    "ms": 1842
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 826,
+    "outputTokens": 57,
+    "ms": 1227
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-12",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 935,
+    "outputTokens": 51,
+    "ms": 613
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     6,
+     10
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 878,
+    "outputTokens": 56,
+    "ms": 921
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-15",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 885,
+    "outputTokens": 65,
+    "ms": 1534
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 901,
+    "outputTokens": 52,
+    "ms": 1843
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 832,
+    "outputTokens": 58,
+    "ms": 921
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 804,
+    "outputTokens": 52,
+    "ms": 1104
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 854,
+    "outputTokens": 48,
+    "ms": 1351
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-389",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 943,
+    "outputTokens": 56,
+    "ms": 918
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 806,
+    "outputTokens": 115,
+    "ms": 3072
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     3
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     3
+    ],
+    "inputTokens": 876,
+    "outputTokens": 126,
+    "ms": 2456
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     7
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 906,
+    "outputTokens": 74,
+    "ms": 2155
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     9,
+     10
+    ]
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     5
+    ],
+    "inputTokens": 891,
+    "outputTokens": 127,
+    "ms": 3066
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-5",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     10
+    ],
+    "inputTokens": 929,
+    "outputTokens": 97,
+    "ms": 1998
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-7",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     10
+    ],
+    "inputTokens": 950,
+    "outputTokens": 111,
+    "ms": 2914
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-8",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     11
+    ],
+    "inputTokens": 884,
+    "outputTokens": 122,
+    "ms": 2763
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 796,
+    "outputTokens": 64,
+    "ms": 1840
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 920,
+    "outputTokens": 64,
+    "ms": 1534
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-12",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 914,
+    "outputTokens": 55,
+    "ms": 1537
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-13",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 921,
+    "outputTokens": 72,
+    "ms": 1840
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-15",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 880,
+    "outputTokens": 103,
+    "ms": 2156
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 884,
+    "outputTokens": 62,
+    "ms": 1537
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 890,
+    "outputTokens": 58,
+    "ms": 911
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 856,
+    "outputTokens": 61,
+    "ms": 1373
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 724,
+    "outputTokens": 53,
+    "ms": 6510
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-8",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 915,
+    "outputTokens": 58,
+    "ms": 1644
+   },
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     77,
+     88
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     77,
+     88
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-4",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-5",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     78,
+     79
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-8",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-12",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-13",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-15",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-18",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     37,
+     40,
+     53,
+     54,
+     55,
+     58,
+     87
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-395",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-3",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     7
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     13,
+     16,
+     17,
+     18
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     10,
+     13
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     10,
+     13
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     25,
+     26
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-10",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     8,
+     13,
+     50
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     24
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     20,
+     23
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-15",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-16",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-17",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-19",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-585",
+   "key": "nda-20",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-1",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     25
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-2",
+   "gold": {
+    "choice": "Contradiction",
+    "evidence": [
+     25,
+     32
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-3",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-4",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     44,
+     49,
+     50,
+     53
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-5",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     37,
+     38,
+     55
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-7",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     37,
+     38
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-8",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     71
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-10",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-11",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-12",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     63,
+     67
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-13",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     63,
+     66
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-15",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     45
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-16",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     84,
+     85,
+     86
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-17",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     60
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-18",
+   "gold": {
+    "choice": "NotMentioned",
+    "evidence": []
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-19",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     76
+    ]
+   },
+   "small": null,
+   "large": null
+  },
+  {
+   "nda": "contractnli-1",
+   "key": "nda-20",
+   "gold": {
+    "choice": "Entailment",
+    "evidence": [
+     60
+    ]
+   },
+   "small": null,
+   "large": null
+  }
+ ]
+}

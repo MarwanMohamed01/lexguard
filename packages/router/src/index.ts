@@ -22,3 +22,20 @@ export {
   type RoutedCheckInput,
   type TierModel,
 } from "./routed-check";
+export {
+  MemoryAnswerStore,
+  NearIndex,
+  cacheKey,
+  cacheMaterial,
+  exactCheckCache,
+  jaccard,
+  normalizeText,
+  riskProfile,
+  scopeKey,
+  shingles,
+  type AnswerStore,
+  type CacheRule,
+  type CacheScope,
+  type CheckCache,
+  type NearHit,
+} from "./cache";

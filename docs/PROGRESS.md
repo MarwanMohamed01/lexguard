@@ -105,11 +105,14 @@ escalation rate, hit rate and time saved against "always small", "always large" 
    designed with baselines, oracle ceiling and break-even before any code.
 2. ✅ Router (D55): escalation policy on checker signals, Neuron cost table, routed check with trace
    decisions, budget hook, hard cap of 2 calls; 34 router tests, 0 real survivors of 24 mutations.
-3. Cache: tenant- and version-safe key, near-duplicate finder, store interface (fakes, tests,
-   mutation check).
-4. Measure on the cached answers (200 pairs, two models; 340 prompts): routing curve, cache hits,
-   wrong hits, savings; committed derived data.
-5. CI gate on the committed derived data; threat model (T14 updated, new risks).
+3. ✅ Cache (D54, D56): tenant- and version-safe key (no nonce), whitespace normalisation, risky-words
+   guard, near-duplicate finder, store interface, wired into the routed check; 58 router tests,
+   42 mutations, 0 survive.
+4. ✅ Measured on the saved answers (D56): no routing policy beats always-small (gemma-4 0.692 vs
+   0.654 for the 20b model; signals no better than random); the cache serves 50% of a rerun (3,176
+   Neurons, 919 s saved), 0 near-duplicate hits across 20 NDAs; derived data committed.
+5. ✅ CI gate on the committed derived data (evals/contractnli/m6.test.ts, 26 tests); threat model
+   T14 updated, T23-T25 added.
 6. Worker integration behind config (AI Gateway key and routed check), tested with fakes; nothing
    deployed.
 7. Close-out: learning log, quiz prepared, open items re-checked, "Waiting for Marwan".

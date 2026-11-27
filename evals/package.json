@@ -15,6 +15,7 @@
     "@lexguard/guardrails": "0.0.0",
     "@lexguard/report": "0.0.0",
     "@lexguard/retrieval": "0.0.0",
+    "@lexguard/router": "0.0.0",
     "@lexguard/rulebook": "0.0.0",
     "@lexguard/verifier": "0.0.0",
     "zod": "4.6.7"
@@ -33,6 +34,7 @@
     "fetch:contractnli": "node contractnli/fetch.mjs",
     "fetch:bipia": "node redteam/fetch-bipia.mjs",
     "injection:cuad": "vitest run --config vitest.injection.config.ts",
-    "check:contractnli": "vitest run --config vitest.checker.config.ts"
+    "check:contractnli": "vitest run --config vitest.checker.config.ts",
+    "m6:contractnli": "vitest run --config vitest.m6.config.ts"
   }
 }

@@ -627,3 +627,63 @@ results and the quiz come at the end of this section.)
   Gateway.
 - **Today's limit.** The daily free Neuron allowance is already used up, so we measure with the
   answers we saved earlier. Same questions, same answers, no new bill.
+
+### Step 2 — The router, built (what it does, in very simple words)
+
+- **A routed check = "ask the cheap model; look at its answer with simple rules; maybe ask the
+  expensive one".** Everyday picture: you ask a junior lawyer to read a clause. You do not
+  re-read the clause yourself, you only check three things: did they fill in the form properly,
+  did they point at a sentence that really exists, and is this one of the scary rules? If a
+  check fails, a senior lawyer redoes it. Never more than two readers, so it cannot loop.
+- **Small worked example.** Rule: "all confidential information must be marked". Gemma says
+  "agrees" and quotes a sentence that is not in the contract. The checker code cannot find the
+  sentence, so the claim is downgraded to "silent": warning sign number one, so the big model
+  reads it too and its answer replaces the small one. If instead Gemma quotes a real sentence,
+  we keep its answer and pay nothing extra.
+- **Cost is counted in Neurons** (Cloudflare's price unit): tokens in and out times the price of
+  that model. An escalated check costs both reads.
+- **Safety nets.** A failed big model never throws away a valid small answer. A budget hook can
+  say "no more money today", and the small answer stays. Every decision is written into the trace.
+
+### Step 3 — The cache, in very simple words
+
+- **Key = the label on the notebook page.** To find an old answer we need a label made only from
+  what the answer depends on: _whose_ document (tenant), _which rule text_, _which prompt version_,
+  _which rulebook version_, _which model_, and _the exact passages_ (spaces tidied). Change any
+  one part and the label changes, so an old answer can never be served for a changed question.
+  The random lock word is left out of the label, otherwise no label would ever match twice.
+- **Near-identical** ("the same boilerplate with a different company name") needs an extra step:
+  measure how many 5-word groups two passage sets share (Jaccard). But two clauses can share 95%
+  of their words and still opposite in meaning ("shall" vs "shall not", "two years" vs "five
+  years"). So a near match is only allowed if the _risky words_ (not, no, never, only, except,
+  must, may, numbers...) are identical. We measure how often this still goes wrong.
+- **A cached answer is re-checked.** The saved model text is run through the checker again
+  against today's passages: the quotes must still be found there. If not, it is treated as a miss.
+
+### Step 4 and 5 — What we measured (results written after the run; numbers from D56)
+
+- **Routing test, in one picture.** Two junior lawyers (gemma-4 and gpt-oss-20b) each read the
+  same 200 clauses. We asked: if the second one re-reads the clauses where the first looks
+  doubtful, does the team get better? **No.** Alone, gemma-4 scores macro F1 0.692 at 1,107
+  Neurons per 100 checks. Alone, the other scores 0.654 at 3,393. Every "re-read when doubtful"
+  rule landed between 0.649 and 0.692, and picking the clauses to re-read **at random** did just
+  as well (0.675 to 0.689). Everyday picture: asking a second person who is no better at the
+  job to double-check the shaky answers adds cost and no accuracy.
+- **But the ceiling is real.** If we could magically re-read only the 10 clauses where the first
+  lawyer is wrong and the second right, the score would be 0.765 for 5% extra work. The gap is a
+  stronger second reader, not a cleverer rule. That is the next measurement to make, with
+  gpt-oss-120b (about 39 Neurons per check instead of 11).
+- **The "form" safety net never fired**, because gemma-4 never broke the form on 289 checks and
+  the checker already rejects claims without a real quote. So the default is: only re-read broken
+  answers (costs nothing today, protects against a model update that breaks).
+- **Cache test, in one picture.** We replayed 340 real checks. Different NDAs share almost no
+  sentences (7 of 3,228 passages repeated; the most alike pair of passage sets was 11% alike), so
+  "near-identical boilerplate" caching found **zero** hits even at a loose 50% threshold. The
+  place the notebook pays off is **doing the same review again** (same file, or a new policy on
+  the same file): every check repeats, so half of 578 checks were answered from the notebook,
+  saving 3,176 Neurons and about 15 minutes of model time, with zero wrong answers and zero
+  answers shared between two customers.
+- **A lesson about bad assumptions.** The project brief says "semantic caching of boilerplate".
+  The data says the boilerplate is not shared across contracts at the level the model reads
+  (ten sentences at once). Better to measure and drop a feature than to ship a cache that never
+  hits, or worse, one that hits wrongly on "shall" vs "shall not".

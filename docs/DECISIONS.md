@@ -1980,3 +1980,96 @@ herein..."`), copied despite the prompt. **Fix in code, not the prompt:** a lead
   first; four gaps closed with tests (both models broken, exact worst-case estimate, the
   high-risk decision log, a failed large answer vs a valid small one); 1 equivalent mutation
   (`escalatedFor: reason` where reason is already null).
+
+## D56. M6 measured: routing does not help with the models we have; the cache pays off only on reruns (M6 steps 3-5, 2026-11-27)
+
+All numbers from saved answers (no model call), `npm run m6:contractnli -w @lexguard/evals`,
+files `evals/results/m6-routing.json`, `m6-cache.json` and the committed derived data
+`m6-pairs.json` (340 pairs, labels / verdicts / tokens / times, no contract text).
+
+- **Routing, 200 pairs both models answered (12 NDAs; the last one partly), cost in Neurons from
+  the D54 price table applied to each answer's own tokens:**
+
+  | Route                                            | Escalated   | Accuracy | Macro F1  | Contradiction F1 | Evidence P | Neurons / 100 pairs | Seconds / pair |
+  | ------------------------------------------------ | ----------- | -------- | --------- | ---------------- | ---------- | ------------------- | -------------- |
+  | **always small (gemma-4)**                       | 0%          | 0.785    | **0.692** | 0.439            | 0.940      | **1,107**           | **3.4**        |
+  | always large (gpt-oss-20b)                       | 100%        | 0.760    | 0.654     | 0.368            | 0.673      | 3,393               | 191.1 \*       |
+  | policy `broken` (bad form / no findable quote)   | 0%          | 0.785    | 0.692     | 0.439            | 0.940      | 1,107               | 3.4            |
+  | policy `broken_or_silent`                        | 37.5%       | 0.780    | 0.680     | 0.391            | 0.879      | 1,873               | 79.7 \*        |
+  | policy `broken_or_conflicts`                     | 11.0%       | 0.790    | 0.662     | 0.345            | 0.881      | 1,361               | 11.3 \*        |
+  | policy `broken_or_nonagree`                      | 48.5%       | 0.785    | 0.649     | 0.294            | 0.825      | 2,128               | 87.6 \*        |
+  | large first for the 4 riskiest rules (train)     | 23.5% first | 0.765    | 0.631     | 0.278            | 0.844      | 1,386               | 43.3 \*        |
+  | + `broken_or_conflicts`                          | 2%          | 0.775    | 0.643     | 0.303            | 0.844      | 1,433               | 45.4 \*        |
+  | oracle (escalate where small wrong, large right) | 5%          | 0.835    | 0.765     | 0.579            | 0.901      | 1,229               | 11.3           |
+
+  \* Groq's time includes its rate-limit waits (the run took days of wall clock), so any route
+  that touches the large answers looks slower than a Workers AI call would be. Cost, not time,
+  is the fair axis here.
+
+  - **No policy beats "always small".** Paired bootstrap over NDAs, macro F1 minus always small:
+    `broken_or_silent` -0.013 [-0.034, +0.006]; `broken_or_conflicts` -0.030 [-0.082, +0.016];
+    `broken_or_nonagree` -0.043 [-0.099, +0.009]. Chosen on even NDAs and read on odd ones the
+    sign flips (e.g. `broken_or_conflicts` 0.623 vs small 0.690 on even NDAs, 0.717 vs 0.694 on
+    odd): no stable gain.
+  - **The signals are no better than chance with this pair.** Random routing at the same
+    escalation rate scores macro F1 0.680 / 0.689 / 0.675 for the three policies, the same as or
+    better than the signal-based ones (0.680 / 0.662 / 0.649). A "conflicts" verdict from gemma-4
+    is right only 41% of the time (9 of 22), and gpt-oss-20b is right on only 45% (10 of 22) of
+    those: a second opinion from a model that is no better does not help.
+  - **The ceiling is real, though:** the two models' errors differ (small right 157, large right
+    152, small wrong and large right 10, both wrong 33), so an oracle would reach 0.765 at 5%
+    escalation. No cheap objective signal finds those 10 pairs: they need a model that is
+    actually stronger on contradictions.
+  - **Why `broken` never fires:** gemma-4 returned a valid form on all 289 pairs (0 failures, 1
+    claim without a findable quote). The D49 checker rules (evidence required, label stripping)
+    already remove the failures that routing was meant to catch. That is itself a measured
+    result: the cheap model is reliable in form; the open problem is quality on contradictions.
+
+- **Decision (default policy):** `broken` only. It costs nothing measurable now, protects against
+  a model that starts failing (schema break, outage, a prompt change), and the CI gate holds it
+  within 1% macro F1 and 10% cost of always-small. The other policies stay available and measured.
+  **High-risk-first is rejected for now:** sending the riskiest rules straight to the 20b model
+  lowers quality (0.631) because that model is not stronger.
+- **Break-even for a stronger model (how to read the table when one is measured):** on the pairs a
+  policy escalates, the large model must be right more often than the small model was there
+  (`smallAccuracyOnEscalated`: 0.787 for `broken_or_silent`, 0.409 for `broken_or_conflicts`,
+  0.701 for `broken_or_nonagree`). Cost per escalated pair at gpt-oss-120b's price is about 39
+  Neurons for a 1,000-in / 100-out call (gemma-4: 11). **Not measured:** gpt-oss-120b on the 97
+  "non-agree" pairs, about 3,800 Neurons: listed for Marwan (after 00:00 UTC, needs a short probe
+  of the request shape for that model first).
+- **Cache, 340 real prompts (289 answered by gemma-4; one review of them costs 3,176 Neurons and
+  919 s of model time):**
+  - **Exact key (our `cacheKey`):** across 20 different NDAs **0 hits**; two tenants replaying the
+    same documents: 0 cross-tenant hits (hits are exactly twice the single-tenant count, tested);
+    the **same review run twice: 289 of 578 checks are hits (50%), 0 wrong, 3,176 Neurons and 919
+    s saved**. A new policy on the same document changes no check (the checker sees only rule and
+    passages), so a policy change is a full hit, too.
+  - **Near-duplicates: none to find.** The best similarity between an NDA's passages for a rule
+    and any earlier NDA's, over 323 pairs: max 0.114, median 0.007; 2 of 323 reach 0.1. At the
+    passage level only 7 of 3,228 are word-for-word equal to an earlier NDA's and 12 more nearly
+    (>= 0.8). Result at every threshold from 0.5 to 0.95, with and without the risky-words guard:
+    **0 hits**, so the wrong-hit rate cannot be measured on this data (the guard's safety is
+    unit-tested: a flipped "shall not" or "two" vs "five years" is blocked while plain similarity
+    would accept it).
+  - **Decision:** exact cache only. Near-duplicate matching stays in the package (tested, guarded,
+    opt-in) and is **not wired into the Worker**; revisit with a corpus that really repeats
+    boilerplate (a customer who reviews one template many times) and re-measure the wrong-hit rate
+    before enabling. The cache is worth having for reruns and policy changes, not for
+    cross-contract savings.
+- **AI Gateway use (checked in the docs, D54):** `env.AI.run(model, input, { gateway: { id,
+cacheKey, cacheTtl, collectLog: false } })`. Our `cacheKey` is passed as the Gateway's custom
+  key, so its exact-match cache serves it (the Gateway's own key would never match, nonce).
+  **Gateway logs store prompts and responses by default** (up to 100,000 logs on the free plan):
+  contract text would be kept, so every call sets `collectLog: false` (T24). TTL 24 hours: long
+  enough for a rerun the same day, short for customer text.
+- **Tests and gate:** `evals/contractnli/m6.test.ts` 26 tests (scoring on tiny made-up pairs; the
+  gate re-scores `m6-pairs.json` with the real router code: small keeps >= 0.67 macro F1, the
+  large candidate costs over 2x, each policy's escalation equals an independent count and its cost
+  sits between the bounds, nothing beats the oracle, the default policy stays within 1% quality and
+  10% cost, `escalationReason` agrees with the eval's decision on every pair; cache: a rerun is
+  at least 50% hits with 0 wrong, tenants never share, the guard never adds a wrong hit). Router tests
+  34 -> 58 (cache key, normalisation, near index, routed check with a cache). Mutation checks:
+  router cache + routed-check cache 42 breakages, 6 first survived (an escaped test spec, an
+  untested key-format tag, a redundant field now removed, "best not first" near match, digits in
+  the risk profile): all closed, 0 survive; eval code 26 breakages, 3 first survived (the interval
+  bounds, a vacuous tenant test, one spec lost to formatting): closed, 0 survive.
