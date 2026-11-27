@@ -1885,3 +1885,70 @@ herein..."`), copied despite the prompt. **Fix in code, not the prompt:** a lead
 - **Deployed (2026-11-26, Marwan's OK):** migration 0009 applied to the remote D1 (the
   `review_claims.withheld` column checked afterwards); Worker version `41e1d114` (282 KB gzip,
   startup 54 ms). Live: `/health` 200, review and report 401 without a key.
+
+## D54. M6 limits checked, and the routing and cache eval designed before building (M6 step 1, 2026-11-27)
+
+- **Limits, read in the official docs on 2026-11-27:**
+  - **AI Gateway caching is exact match only.** Provider + endpoint + model + auth header + the
+    full request body are hashed; "semantic search for caching" is still only planned (page
+    updated 2026-09-30). So Gateway cannot serve "near-identical" prompts by itself. It does let
+    us set **our own cache key** (`cf-aig-cache-key`, which also opts the request in), a TTL
+    (`cf-aig-cache-ttl`, 60 s to 1 month; 5 minutes if nothing else is set) and skip the cache
+    (`cf-aig-skip-cache`). Hit or miss is reported in `cf-aig-cache-status`. Cache is volatile
+    (two identical requests sent together may both miss). Limit: 25 MB per cacheable request.
+  - **AI Gateway is free** (dashboard analytics, caching, rate limiting; pricing page updated
+    2026-11-02); 10 gateways per account on the free plan; legacy logs 100,000 per account (new
+    customers from 2026-09-24 use Workers Logs). Creating a gateway is a Cloudflare resource:
+    Marwan's step.
+  - **Workers AI: 10,000 Neurons/day free** (still our own ledger cap of 9,000, D26); price table
+    per model in tokens and Neurons. Relevant rows (Neurons per million input / output tokens):
+    gemma-4-26b-a4b-it 9,091 / 27,273; gpt-oss-20b 18,182 / 27,273; gpt-oss-120b 31,818 / 68,182;
+    llama-3.3-70b-instruct-fp8-fast 26,668 / 204,805; llama-3.1-8b-instruct-fp8 13,778 / 26,128.
+    Several newer models (kimi-k2.6, glm-5.x, deepseek-v4) need a paid billing method: out.
+- **The mismatch the cache must handle:** Gateway's default key hashes the whole body, and our
+  checker prompt carries a **random nonce** (T1: the untrusted-text wrapper), so two identical
+  checks never produce the same body and the default key would **never hit**. The cache key
+  therefore has to be computed by us from nonce-free content and passed as `cf-aig-cache-key`.
+- **Key design (security first, tested):** a SHA-256 over length-prefixed fields: purpose,
+  **tenant**, prompt version, rulebook version, model ID, rule ID + text, and the whitespace-
+  normalised passages. A different tenant, prompt version, rulebook or model is a different key
+  (never a shared answer, T11 and T14). Passages are the untrusted text the answer depends on, so
+  they are in the key; the answer never changes for the same inputs except through the model.
+- **Only two real model answer sets exist, and no Neurons are left today** (ledger: 8,939 of
+  9,000 on 2026-11-27 UTC; the nightly task used the day's budget). So M6 is **measured on cached
+  answers, with no new model call**: the same 200 ContractNLI pairs answered by gemma-4 (Workers
+  AI, the default) and by gpt-oss-20b (Groq's copy of the model that Workers AI also offers). Cost
+  is the Neuron price from the table above applied to each answer's measured tokens (the Groq
+  run's tokens priced as Workers AI gpt-oss-20b); latency is each answer's measured time (Groq's
+  includes rate-limit waits, so it overstates that model: stated, not hidden).
+- **What this cannot tell us, said up front:** the measured "large" model (gpt-oss-20b) is **not
+  stronger** than gemma-4 (macro F1 0.654 vs 0.692, D49), so a cheap-first router cannot beat
+  "always small" by much by borrowing it. A real stronger model (gpt-oss-120b, 31,818/68,182
+  Neurons per M tokens) has no measured answers yet. So the eval reports (a) what the real pair
+  allows, (b) the **ceiling** (an oracle that escalates exactly where small is wrong and large is
+  right) and (c) a **break-even**: how accurate a stronger model must be on the escalated pairs for
+  routing to beat "always small" at the measured cost. Measuring gpt-oss-120b on only the escalated
+  pairs (about 3,000 Neurons) is listed for the next UTC day (Waiting for Marwan).
+- **Eval design (before building):**
+  - **Data:** ContractNLI (public, CC BY 4.0, D44), pinned 20-NDA subset, the 200 pairs both
+    models answered. Never a hand-written case (D10).
+  - **Baselines:** always small (gemma-4), always large (gpt-oss-20b), **random routing at the same
+    escalation rate** (mean of 200 seeds), and the oracle ceiling.
+  - **Policies** (all plain code on objective signals; no model decides): never; failure or
+    "claimed but no quote found" (the checker's own downgrade); + every "silent"; + every
+    "conflicts"; large-first for high-risk rules (risk comes from the **train** split: rules whose
+    train labels hold the most contradictions, never from the test answers); always.
+  - **Metrics:** macro F1, accuracy, Contradiction F1, escalation rate, Neurons per 100 pairs
+    (small + large when escalated), seconds per pair. Differences against "always small" with a
+    bootstrap interval clustered by NDA (resampling NDAs, not pairs).
+  - **Selection without peeking:** the policy is chosen on the even-numbered NDAs and reported on
+    the odd-numbered ones (and the reverse), plus all 200.
+  - **Cache eval:** replay the 340 pairs' real prompts (nonce removed) per tenant; measure exact
+    hits (rerun of the same review), normalised hits, and near-duplicate hits at several Jaccard
+    thresholds on 5-word shingles of the passages; for each hit compare the **cached verdict with
+    the fresh model verdict** (the wrong-hit rate), and sum Neurons and seconds saved. Tenants
+    are replayed twice with the same prompts: cross-tenant hits must be 0. Wrong hits matter more
+    than hit rate: a cache that answers "agrees" for a negated clause is worse than none.
+  - **CI gate (no network, no keys):** the per-pair numbers behind the eval are committed as
+    derived data (labels, verdicts, tokens, signals; no contract text) in
+    `evals/results/m6-routing-pairs.json`, and the gate re-scores them with the real policy code.

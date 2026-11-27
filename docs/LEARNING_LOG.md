@@ -593,3 +593,37 @@ guardrails 88, a2a 34, chunker 68, extraction 51, retrieval 26, router 13, trace
     downgraded. Rate limits only made the run slow (median 7.7 s per call, waits up to 8
     minutes); they never cut an answer short (0 empty answers). Lesson: before blaming the
     model or the provider, look at why our own code rejected the answers (D49).
+
+## Milestone 6 — Routing & caching
+
+(Written during the unattended run of 2026-11-27, each explanation before its step was built; the
+results and the quiz come at the end of this section.)
+
+### Step 1 — Why two models, and what "cache" means here
+
+- **Routing is a hospital front desk.** A nurse (the cheap model) sees everyone first. Most
+  people go home with a plaster. Only when the nurse is unsure, or the patient is in a risky
+  group, does a specialist (the strong model) look. The point: the specialist is expensive, so
+  you want them to see only the cases where they change the outcome. Example: the checker reads
+  an NDA and a rule. If gemma-4 gives a clean answer with a real quote, keep it. If it says the
+  contract "agrees" but cannot show a quote, that is a warning sign: ask the bigger model.
+- **The signals are plain code, never a model.** "Did the answer fit the form?", "was the quote
+  really in the contract?", "is this a risky rule?". A model deciding when to trust a model would
+  be the nurse asking herself if she is sure. (The code was already there since M1; M6 plugs it
+  into the checker and measures it.)
+- **Caching is a notebook of answers.** If someone asks the same question twice, read the answer
+  from the notebook instead of calling the model again: faster and free. Example: the same
+  customer reviews the same NDA again after changing only their policy; the checks are identical.
+- **Why the notebook can be dangerous.** Two traps. (1) Two customers must never share a notebook:
+  a clause from customer A must not help customer B (that would leak that A has such a clause).
+  So the customer is part of the key. (2) "Almost the same question" is not "the same
+  question": "the Receiving Party shall keep it secret" and "shall not keep it secret" look 90%
+  alike to a computer and mean the opposite. A cache that treats them as the same gives a wrong
+  legal answer, and fast. So we measure how often a near-match gives a different answer before
+  trusting it.
+- **What Cloudflare gives us.** AI Gateway caches only identical requests, and ours are never
+  identical because each carries a random lock word (the nonce that stops a contract from
+  forging our wrapper). So we make our own key from the parts that matter and give it to the
+  Gateway.
+- **Today's limit.** The daily free Neuron allowance is already used up, so we measure with the
+  answers we saved earlier. Same questions, same answers, no new bill.

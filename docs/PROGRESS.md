@@ -3,7 +3,7 @@
 Where the project stands and how to resume. Read together with `PROJECT.md` (the spec),
 `docs/DECISIONS.md` (deviations and their reasons) and `docs/LEARNING_LOG.md`.
 
-_Last updated: 2026-11-26._
+_Last updated: 2026-11-27._
 
 ## Status
 
@@ -15,7 +15,7 @@ _Last updated: 2026-11-26._
 | M3 Index & retrieval                     | ✅ Done (deployed; full-corpus eval and gates, D42) |
 | **M4 Extraction swarm**                  | ⏳ Nearly done (deployed; eval finishing nightly)   |
 | **M5 Research, verification, synthesis** | ⏳ **Next** (new chat)                              |
-| M6 Routing & caching                     | Not started                                         |
+| **M6 Routing & caching**                 | ⏳ In progress (one unattended run, 2026-11-27)     |
 | M7 Guardrails & red team                 | Not started                                         |
 | M8 A2A & observability                   | Not started                                         |
 | M9 Evals in CI & write-up                | Not started                                         |
@@ -35,7 +35,15 @@ Rulebook MCP server: https://lexguard-rulebook.marwan-dev.workers.dev/mcp, versi
 `lexguard#TenantAuth`, private entrypoint `RulebookInternal`. Repo:
 https://github.com/MarwanMohamed01/lexguard (public).
 
-## Resume here (next chat: start M6, planned for 2026-11-27)
+## Resume here (M6 running as one unattended run, 2026-11-27)
+
+**M6 step status is in the "M6 plan" section below; continue at the first unticked step.** Rules for
+this run: no Cloudflare create/deploy/remote migration, no keys, no Groq, Workers AI only through
+the probe Worker and the shared ledger (it is spent for 2026-11-27 UTC: 8,939 of 9,000), commit as
+Marwan without any co-author line, never push, everything Marwan must do goes in "Waiting for
+Marwan" (end of this file).
+
+(Older note, M5 hand-over:)
 
 **M5 is built and deployed** (D43-D53): rulebook + MCP server with OAuth, checker, verifier,
 report, review pipeline in the Worker, instruction screen. End-of-M5 quiz 7/8. M6 is not
@@ -85,6 +93,26 @@ First in the new chat:
   per-tenant daily search and extraction cap (T15, D30); section cross-references ("as set
   out in Section 5.3", D40, the M5 verifier needs them); flagging instruction-like lines in
   chunks (D41, M7).
+
+## M6 plan (drafted 2026-11-27; the explanation of each step is in LEARNING_LOG, Milestone 6)
+
+Goal: send each check to the cheap model first, escalate to a stronger one only on objective
+signals, cache repeated checks without ever mixing tenants, and measure quality vs cost,
+escalation rate, hit rate and time saved against "always small", "always large" and random routing.
+
+1. ✅ Limits and eval design (D54): Gateway caching is exact-match only (semantic is "planned"),
+   custom cache key allowed; Neuron prices; random nonce means the default key never hits; eval
+   designed with baselines, oracle ceiling and break-even before any code.
+2. Router: escalation policy on checker signals, Neuron cost table, routed check with trace
+   decisions (fakes, tests, mutation check).
+3. Cache: tenant- and version-safe key, near-duplicate finder, store interface (fakes, tests,
+   mutation check).
+4. Measure on the cached answers (200 pairs, two models; 340 prompts): routing curve, cache hits,
+   wrong hits, savings; committed derived data.
+5. CI gate on the committed derived data; threat model (T14 updated, new risks).
+6. Worker integration behind config (AI Gateway key and routed check), tested with fakes; nothing
+   deployed.
+7. Close-out: learning log, quiz prepared, open items re-checked, "Waiting for Marwan".
 
 ## M5 plan (draft, explained to Marwan on 2026-11-26; explain each step again before starting)
 
