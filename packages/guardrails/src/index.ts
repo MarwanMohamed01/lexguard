@@ -28,3 +28,4 @@ export {
   type ParseResult,
 } from "./validate";
 export { instructionSignals, isInstructionLike, type InstructionSignal } from "./instructions";
+export { filterModelText, pointsOutside, type FilteredKind, type FilterResult } from "./output";

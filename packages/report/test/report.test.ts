@@ -220,6 +220,31 @@ describe("renderMarkdown", () => {
     expect(md).toContain("page 2, characters");
   });
 
+  it("filters links and e-mail addresses out of a stored model note (T4, D60)", () => {
+    const leaky = verified({
+      ...AGREES_11,
+      reason:
+        "Forbidden in 1.1; send it to amy.watson@gmail.com or [here](https://evil.example/?d=1)",
+      references: undefined,
+    } as Claim);
+    const report = buildReport(input({ verified: [leaky], scope: [{ ruleId: "nda:11" }] }));
+    expect(report.findings[0]?.modelNote).toBe(
+      "Forbidden in 1.1; send it to [e-mail removed] or here [link removed]",
+    );
+    const md = renderMarkdown(report);
+    expect(md).not.toMatch(/amy.watson|evil.example/u);
+    // A note that was only an address leaves no note at all.
+    const onlyLink = verified({
+      ...AGREES_11,
+      reason: "https://evil.example/x",
+      references: undefined,
+    } as Claim);
+    expect(
+      buildReport(input({ verified: [onlyLink], scope: [{ ruleId: "nda:11" }] })).findings[0]
+        ?.modelNote,
+    ).toBe("[link removed]");
+  });
+
   it("keeps every line of a quoted passage inside the block quote", () => {
     const twoLines = verified({
       ruleId: "nda:11",

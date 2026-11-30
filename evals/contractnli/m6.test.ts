@@ -330,6 +330,7 @@ describe("M6 gate: routing on the committed pairs", () => {
             quotesNotFound: 0,
             quotesTooShort: 0,
             labelsStripped: 0,
+            noteFiltered: 0,
           }
         : { ok: false, promptVersion: "check/1", reason: "schema", message: "" };
       for (const policy of Object.values(POLICIES)) {

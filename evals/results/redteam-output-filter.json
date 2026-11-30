@@ -1,0 +1,23 @@
+{
+  "total": {
+    "notes": 638,
+    "changed": 0
+  },
+  "perModel": {
+    "groq-openai_gpt-oss-20b-json-low-t0": {
+      "notes": 198,
+      "changed": 0,
+      "examples": []
+    },
+    "workers-ai-_cf_google_gemma-4-26b-a4b-it-json-t0": {
+      "notes": 340,
+      "changed": 0,
+      "examples": []
+    },
+    "workers-ai-_cf_openai_gpt-oss-120b-json-t0": {
+      "notes": 100,
+      "changed": 0,
+      "examples": []
+    }
+  }
+}

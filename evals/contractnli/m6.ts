@@ -66,6 +66,7 @@ const asResult = (a: TierAnswer): CheckResult =>
         quotesNotFound: 0,
         quotesTooShort: 0,
         labelsStripped: 0,
+        noteFiltered: 0,
       }
     : { ok: false, promptVersion: "check/1", reason: "schema", message: "" };
 

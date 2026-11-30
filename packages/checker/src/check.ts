@@ -1,5 +1,5 @@
 import { locateQuote, type Model } from "@lexguard/extraction";
-import { parseModelOutput, type ParseFailureReason } from "@lexguard/guardrails";
+import { filterModelText, parseModelOutput, type ParseFailureReason } from "@lexguard/guardrails";
 import { z } from "zod";
 import { buildCheckPrompt, CHECK_PROMPT_VERSION } from "./prompt";
 
@@ -63,7 +63,10 @@ export type CheckResult =
       evidence: Evidence[];
       /** The rule's own text the model pointed at, or null (missing or not in the rule). */
       ruleQuote: { start: number; end: number; text: string } | null;
+      /** The model's note with every link, image, e-mail address and HTML tag removed (T4). */
       reason: string;
+      /** How many such items the output filter removed from the note (D60). */
+      noteFiltered: number;
       quotesNotFound: number;
       /** Quotes under MIN_QUOTE_WORDS words, ignored. */
       quotesTooShort: number;
@@ -156,6 +159,9 @@ export async function checkRule(
 
   const located = form.ruleQuote === undefined ? null : locateQuote(rule.text, form.ruleQuote);
   const downgraded = form.verdict !== "silent" && evidence.length === 0;
+  // The note is the only free text of the answer a person reads (in the report): nothing in
+  // it may point outside (T4, D60). Quotes need no filter: they are the passage's own text.
+  const note = filterModelText(form.reason);
   return {
     ok: true,
     promptVersion: CHECK_PROMPT_VERSION,
@@ -171,7 +177,8 @@ export async function checkRule(
             end: located.end,
             text: rule.text.slice(located.start, located.end),
           },
-    reason: form.reason,
+    reason: note.text,
+    noteFiltered: Object.values(note.removed).reduce((a, b) => a + b, 0),
     quotesNotFound,
     quotesTooShort,
     labelsStripped,

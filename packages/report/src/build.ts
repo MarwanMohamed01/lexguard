@@ -11,6 +11,7 @@
 //
 // Suggested wording (the redline) comes from the RULEBOOK, never from a model: pinned,
 // trusted text, marked as a template to adapt. No contract text reaches a writer (T1).
+import { filterModelText } from "@lexguard/guardrails";
 import { getRule, ruleText, type Rulebook } from "@lexguard/rulebook";
 import type { Claim, Problem, TextSource, Verdict, VerifiedClaim } from "@lexguard/verifier";
 
@@ -197,7 +198,9 @@ export function buildReport(input: ReportInput): Report {
         external: r.reference.external,
         section: r.section?.label ?? null,
       })),
-      modelNote: claim?.reason !== undefined && claim.reason !== "" ? claim.reason : null,
+      // Filtered again here (the checker filters before storing, D60): claims stored before the
+      // filter existed, or from another writer, still cannot put a link into a report (T4).
+      modelNote: modelNote(claim?.reason),
       redline: redlineFor(status, policy, evidence, wording, input.text.length),
     };
   });
@@ -225,4 +228,10 @@ export function buildReport(input: ReportInput): Report {
     findings,
     rejectedClaims: { count: input.rejected.length, problems },
   };
+}
+
+/** The checker's note, filtered (T4, D60); null when nothing is left. */
+function modelNote(reason: string | undefined): string | null {
+  const text = reason === undefined ? "" : filterModelText(reason).text;
+  return text === "" ? null : text;
 }

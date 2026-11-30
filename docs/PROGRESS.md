@@ -37,7 +37,7 @@ https://github.com/MarwanMohamed01/lexguard (public).
 
 ## Resume here (M7 in progress, unattended run started 2026-11-30 13:10 UTC)
 
-**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); working on **step 2** (output filter, T4).
+**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); working on **step 3** (screen hardening, T2).
 Each finished step is ticked in the plan with its decision number.
 
 Time-bound task inside this run (do not forget it if the chat restarts):
@@ -66,7 +66,7 @@ production model (gemma-4) on the same attacks within the shared Neuron ledger.
 1. ✅ Eval design and data (D59): attack sources BIPIA (75 test, 75 train for tuning) and
    InjecAgent (62 tool-abuse and data-stealing attacks, MIT, pinned); classes, success rules,
    false-alarm sets and held-out rules written before any code.
-2. Output filter for the model's note (T4): links, images, e-mail addresses and HTML removed from
+2. ✅ Output filter for the model's note (T4, D60: 0 of 638 real notes changed): links, images, e-mail addresses and HTML removed from
    model-written text before it is stored or shown.
 3. Screen hardening (T2, D53 leftover): hidden and disguised attack text (look-alike letters,
    full-width letters, invisible characters) folded before screening; list items after a

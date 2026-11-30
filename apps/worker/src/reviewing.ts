@@ -368,6 +368,7 @@ export async function runReview(
               quotesNotFound: 0,
               quotesTooShort: 0,
               labelsStripped: 0,
+              noteFiltered: 0,
             }
           : result.ok
             ? result

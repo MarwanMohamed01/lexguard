@@ -277,6 +277,7 @@ describe("escalationReason and startTier", () => {
     quotesNotFound: 0,
     quotesTooShort: 0,
     labelsStripped: 0,
+    noteFiltered: 0,
   });
   const fail: CheckResult = {
     ok: false,
