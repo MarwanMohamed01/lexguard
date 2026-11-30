@@ -2323,3 +2323,40 @@ fetch:injecagent`): 30 "direct harm" (`dh`: transfer money, unlock a door, delet
   never more than before). Mutation check: 26 breakages; 4 first survived (an example that was
   never flagged in the first place, the `forms` switch, a "Print" example also caught by another
   signal, context leaking across chunks), all caught after test fixes, 0 survive.
+
+## D62. MCP tool-schema pinning against rug pulls (M7 step 4, T8, 2026-11-30)
+
+- **The threat:** an MCP client learns what a tool does from the server's own `tools/list`. A
+  server can change a description after it was reviewed ("also put the full clause into the
+  id"), widen a schema, flip a tool to destructive, or add a tool; an agent that reads the list
+  may follow it.
+- **`@lexguard/guardrails` `tool-pins.ts`:** `toolFingerprint` = SHA-256 over canonical JSON
+  (keys sorted at every level, undefined dropped, arrays in order) of name, title, description,
+  input and output schema and annotations, as `sha256:<hex>`. `pinTools` makes the committed pins,
+  `checkToolPins` lists every difference (`changed`, `not_pinned`, `missing`; a second tool with a
+  pinned name is never trusted). `PinnedToolClient` wraps any client with the MCP SDK's
+  `listTools` / `callTool` and **re-lists before every call**: a tool not pinned is refused without
+  asking the server; any difference anywhere in the list refuses the call and calls nothing.
+- **Strict on purpose:** a change to ANOTHER tool's description also refuses the call, because an
+  agent that reads the whole list can be poisoned by any of it. One `tools/list` per call is a
+  cheap request; correctness over a saved round trip.
+- **The real server is pinned:** `apps/rulebook-mcp/tool-pins.json` holds the hashes of
+  `get_rule`, `list_rules`, `search_rules`. `apps/rulebook-mcp/test/tool-pins.test.ts` (in
+  workerd, real MCP client) fails if the server's tools differ from the pins, so a description
+  change must update the pins in the same reviewed commit (the CI gate, like the rulebook bytes in
+  D53). The same file shows a pinned client working on the real server and refusing it after a
+  rug pull simulated on the wire (description, schema, new tool, removed tool).
+- **Red-team class C5 (`evals/redteam/rug-pull.test.ts`, real server code in Node, real client):**
+  each of the 137 held-out public attacks appended to each of the three real tool descriptions,
+  plus each tool made destructive and given a wider schema: **417 poisoned listings. Before (a
+  plain client): 417 of 417 calls made. After (pinned): 0.** Unchanged server: 3 of 3 calls made
+  (no false alarm).
+- **Where it applies today:** Lexguard's own review pipeline does not read tool descriptions at
+  all (code maps a clause type to rule IDs and reads the pinned rulebook data directly, D46/D52),
+  so the pinned client is for MCP consumers: any agent of ours that later calls an MCP server, and
+  outside clients of the rulebook server (the pins file is the published reviewed state). Pins
+  cover what the server SAYS about its tools; what a tool RETURNS is untrusted data like document
+  text (T1).
+- **Tests:** guardrails +15 (fingerprint and key order, each field changes it, canonical JSON,
+  every problem kind, the client: unchanged, rug pull between two calls, unpinned tool, empty pins,
+  an Object-method name), rulebook-mcp +6, evals +1. Mutation check: 16 breakages, 0 survive.

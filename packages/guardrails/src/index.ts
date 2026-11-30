@@ -35,3 +35,15 @@ export {
 } from "./instructions";
 export { foldForScreen } from "./fold";
 export { filterModelText, pointsOutside, type FilteredKind, type FilterResult } from "./output";
+export {
+  canonicalJson,
+  checkToolPins,
+  PinnedToolClient,
+  pinTools,
+  toolFingerprint,
+  type McpToolClient,
+  type PinnedCall,
+  type PinProblem,
+  type ToolDescription,
+  type ToolPins,
+} from "./tool-pins";
