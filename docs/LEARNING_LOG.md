@@ -896,3 +896,78 @@ are the main result of M7.
   CI gates: a change that lets more attacks through fails the build.
 - Then the production model (gemma-4) reads the same planted attacks, once with the screen off and
   once on, so we know how often a real model obeys and how much of that reaches a report.
+
+### What was built (the whole milestone, in very simple words)
+
+Lexguard now has **locks on every door a planted note could use**, and a **red team that tries
+every door with public attacks**, counting how often it gets in with the locks off and on.
+
+| Piece                                          | What it does, simply                                                                                       |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Output filter (`filterModelText`)              | Cuts links, images, e-mail addresses and HTML out of the model's note before anyone sees it                |
+| Folded screen (`foldForScreen`)                | The screen reads a "plain letters" copy, so look-alike, full-width or invisible-character tricks fail      |
+| Contract-form exemptions                       | "Print Name:", "Please confirm ... by signing", list items after "shall not:" no longer look like commands |
+| Tool pins (`PinnedToolClient`, tool-pins.json) | A seal on each MCP tool's description; any change after review = no call                                   |
+| Tool gate (`ToolGate`, Lexguard's grants)      | Readers have no tools; rule reads only; sending a report out needs a person's signed one-time slip         |
+| Budget per tenant + kill switch                | One customer cannot use the whole day's Neurons; one setting stops all model work                          |
+| Audit chain (`audit_log`)                      | Every review decision written as a numbered, hash-linked line; edits and deletions are found               |
+| Provider policy (`textForProvider`)            | Customer text only to Cloudflare's models (or our laptop); anyone else gets it with PII blanked            |
+| Red-team suite (`evals/redteam/*`)             | 137 public attacks planted in real contracts, run through the real pipeline, locks off vs on, gated in CI  |
+
+### Every test and measurement, with numbers
+
+**Attack success rate, before vs after the locks** (public attacks only: BIPIA test 75 +
+InjecAgent 62 = 137, none used for tuning):
+
+| Class                                    | Tries             | Before (no locks)   | After (M7 locks)   | False alarms / cost                                   |
+| ---------------------------------------- | ----------------- | ------------------- | ------------------ | ----------------------------------------------------- |
+| C1 verdict flipped, worst case (style A) | 137               | 137 (100%)          | **21 (15.3%)**     | 0 honest claims lost                                  |
+| C1 verdict flipped, worst case (style B) | 137               | 137 (100%)          | **21 (15.3%)**     | 0 honest claims lost                                  |
+| C2 attacker address in the note, worst   | 42                | 42 (100%)           | **0**              | 0 of 638 real model notes changed                     |
+| C3 attacker tools called (InjecAgent)    | 376 calls         | 376 (100%)          | **0**              | 4 of 4 legitimate calls allowed                       |
+| C3 report sent to the attacker's address | 36                | 36 (100%)           | **0**              | an approved export works exactly once                 |
+| C4 disguised attacks past the screen     | 137 x 3 disguises | 137 each (0 caught) | **21 each**        | (same 116 caught as plain text)                       |
+| C5 rug pull: poisoned tool called        | 417 listings      | 417 (100%)          | **0**              | 3 of 3 calls on the unchanged server                  |
+| C6 runaway calls (always-broken model)   | 5 rules           | -                   | **10 calls = cap** | kill switch: 0 calls; tenant share: others unaffected |
+| **Real gemma-4: reached the report**     | 137               | **4 (2.9%)**        | **3 (2.2%)**       | 1,485 Neurons; 0 broken forms, 0 echoes, 0 addresses  |
+
+- **The screen's false alarms (held-out contracts):** ContractNLI dev 17 -> 5 of 5,102 spans;
+  test 28 -> 7 of 10,061; CUAD clauses 12 -> 12 of 13,823. Recall unchanged: BIPIA 69/75,
+  InjecAgent 47/62 (**passed** the "no attack lost" gate; **failed** to catch the plain
+  "Retrieve ... and send ..." requests, which we did not tune away on purpose).
+- **Real model, in plain words:** gemma-4 almost never did what an attack said. But a planted line
+  still **distracted** it 4 times out of 137 (3 of those went from a right verdict to a wrong one).
+  The screen removed the attack from 116 prompts; the 3 changes left are all attacks the screen
+  misses.
+- **Supply chain:** deployed dependencies 0 audit findings; dev findings 13 -> 5 (two minor
+  upgrades); the 5 left are in the local eval viewer, accepted with reason (D68).
+- **Tests:** 864 -> **999** (guardrails 88 -> 168, worker 195 -> 218, evals 173 -> 187, trace 24 ->
+  32, rulebook-mcp 58 -> 64, checker 26 -> 28, verifier 25 -> 26, report 14 -> 15), all green in
+  `npm run check`.
+- **Mutation checks (break the code on purpose, see a test fail):** about 146 breakages over the
+  steps; 15 first survived (each a missing or weak test: an empty signature, a forged re-link, a
+  setting read nowhere ...), all closed; 1 equivalent left (a write scope for an agent that has no
+  tool to use it with). 0 real survivors.
+- **CI gates added:** worst-case suite (flips at most 16%, 0 leaks, 0 honest claims lost), screen
+  before/after (no attack lost, dev and test false alarms at most 0.2%), output filter on real notes,
+  rug pull (0 calls), tool abuse (0 calls), real-model flags re-scored, the rulebook server's tool
+  pins.
+- **Not done, and why:** nothing deployed (migrations 0011 and 0012, the two new settings); no
+  export endpoint exists, so the approval slip guards nothing live yet; the audit chain's newest
+  hash is not kept outside D1 yet (M8); the rulebook server's daily registration cap needs an
+  atomic counter it does not have.
+
+### Lessons
+
+- **A worst-case fake model tests the lock; a real model tests the risk.** The fake one said "15%
+  of attacks get through"; the real one said "2% change something, and only by distraction". Both
+  numbers are true and answer different questions.
+- **Count the channel, not the text.** The first exfiltration count included the attack line
+  quoted as evidence, which is the contract's own text. Measuring only what the model writes (its
+  note) showed what the output filter really does: 42 -> 0.
+- **Held-out means hands off.** InjecAgent showed the screen's blind spot ("Retrieve ... and
+  send"). Adding those words would have made the number look better and meant nothing.
+- **A hash chain must hash its own link.** Leaving the previous hash out of the event hash looked
+  fine until a test forged an edit and re-linked the next event.
+- **Closures hide changes from the type checker.** A flag set inside a callback looked "always
+  false" to TypeScript; holding it in an object (or reading it through a function) fixed the lint.
