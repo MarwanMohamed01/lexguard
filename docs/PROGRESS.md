@@ -3,7 +3,7 @@
 Where the project stands and how to resume. Read together with `PROJECT.md` (the spec),
 `docs/DECISIONS.md` (deviations and their reasons) and `docs/LEARNING_LOG.md`.
 
-_Last updated: 2026-11-27._
+_Last updated: 2026-11-30._
 
 ## Status
 
@@ -15,7 +15,7 @@ _Last updated: 2026-11-27._
 | M3 Index & retrieval                     | ✅ Done (deployed; full-corpus eval and gates, D42) |
 | **M4 Extraction swarm**                  | ⏳ Nearly done (deployed; eval finishing nightly)   |
 | **M5 Research, verification, synthesis** | ✅ Done (deployed; quiz 7/8, D43-D53)               |
-| **M6 Routing & caching**                 | ✅ Built, measured, gated (not deployed; D54-D57)   |
+| M6 Routing & caching                     | ✅ Done (Gateway cache live; quiz 5/8, D54-D58)     |
 | **M7 Guardrails & red team**             | ⏳ **Next** (new chat)                              |
 | M8 A2A & observability                   | Not started                                         |
 | M9 Evals in CI & write-up                | Not started                                         |
@@ -35,29 +35,37 @@ Rulebook MCP server: https://lexguard-rulebook.marwan-dev.workers.dev/mcp, versi
 `lexguard#TenantAuth`, private entrypoint `RulebookInternal`. Repo:
 https://github.com/MarwanMohamed01/lexguard (public).
 
-## Resume here (M6 is built; next chat: Marwan's quiz, then M7)
+## Resume here (M6 done and live; next: M7 in a new chat, one unattended run)
 
-**M6 was built, measured and committed in one unattended run on 2026-11-27 (D54-D57).** Nothing
-was deployed, created or pushed. State of M6: router with escalation policy, cost table and
-two-call cap (`packages/router`); tenant- and version-safe answer cache; routing and cache
-measured on saved answers (no routing policy beats always-small with the models we have; the
-cache serves 50% of a rerun, 0 near-duplicate hits across 20 NDAs); CI gate
-`evals/contractnli/m6.test.ts`; routing and the Gateway cache wired into the Worker behind three
-settings that are all off; migration 0010 written, not applied.
+**M6 is finished (2026-11-30, D54-D58):** router with escalation policy, Neuron cost table and
+two-call cap; tenant- and version-safe answer cache; AI Gateway `lexguard` live with our cache
+key (`AI_GATEWAY_ID=lexguard`, Worker `cdd7a000`, migration 0010 applied; two identical smoke
+runs: 8 Gateway requests, 4 cache hits); routing wired but **off** (`ROUTER_LARGE_MODEL` empty).
+End-of-M6 quiz **5/8** (missed: Q4 routing to a model that is not better makes things worse, Q6
+the risky-words guard is about meaning, Q7 near-duplicates across NDAs were almost none).
+D41 closed (75/75, 0 stored); D49 final (gemma-4 all 340 pairs, macro F1 0.728 vs bar 0.579).
 
-First in the next chat:
+First in the next chat (M7, unattended run):
 
-1. Give Marwan the end-of-M6 quiz: `docs/QUIZ_M6.md` (questions only; the answer key is in the
-   memory file `m6-quiz-answers.md`; do not show it before he answers). Record the score in
-   LEARNING_LOG (Milestone 6, "Quiz score").
-2. Go through **Waiting for Marwan** (below). Nothing in M7 depends on it, except that real review
-   numbers (escalation and cache hit rate) need step 3-5 first.
-3. Start **M7 Guardrails & red team** (PROJECT.md section 7): explain it simply, plan, design the
-   eval first (D10). Much of M7 already exists in pieces (dual-model pattern D36/D49, screen D53,
-   rulebook pinning D53, red-team data BIPIA D41); the open M7 items are the MCP tool-schema
-   pinning on the client, the hidden-text PDF red team end to end, the tool policy and approval
-   for exporting a report, PII redaction before provider calls, per-tenant caps (T15) and the
-   kill switch (T16).
+1. **Tonight's gpt-oss-120b batch (D58), only once `date -u` shows 2026-12-01 or later** (the
+   free Neurons reset at 00:00 UTC = 1 a.m. Marwan's time; 2026-11-30 is spent: ~6,100 used):
+   start the probe Worker on port **8790** (port 8787 is held by stale local `workerd`
+   processes; do not kill processes), then
+   `PROVIDER=workers-ai MODEL=@cf/openai/gpt-oss-120b LIMIT=100 PROBE_URL=http://127.0.0.1:8790 npm run check:contractnli -w @lexguard/evals`
+   (about 5,600 Neurons; the shared ledger caps at 9,000), then
+   `npm run m6:contractnli -w @lexguard/evals`, record the 200-pair result in D58 (does the
+   `broken_or_conflicts` interval clear zero?), commit. Do not switch routing on: recommend it
+   to Marwan only if the interval clears zero (setting `ROUTER_LARGE_MODEL` and redeploying is his).
+2. **M7 Guardrails & red team** (PROJECT.md section 7): explain simply in LEARNING_LOG, plan in
+   this file, design the eval first (D10, public data only), build with fakes, measure, CI gate.
+   Much of M7 exists in pieces (dual-model pattern D36/D49, instruction screen D53, rulebook
+   pinning D53, BIPIA D41, hidden-text PDF D22); open items: MCP tool-schema pinning on the
+   client (rug-pull, T8), tool policy and human approval for exporting a report (T7), PII
+   redaction before provider calls (T12), per-tenant daily caps (T15), loop detection and kill
+   switch (T16), output filtering for leaks (T4), audit log (T18), the red-team suite with
+   attack success rate before and after guardrails (PROJECT.md section 6), a real-model run of
+   planted attacks against the checker (D53 open item), the screen's false alarms on list items
+   after "shall not:" (D53).
 
 ## Open items (carried from M5, still open after M6)
 
