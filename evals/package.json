@@ -33,6 +33,7 @@
     "baselines:cuad": "vitest run --config vitest.baselines.config.ts",
     "fetch:contractnli": "node contractnli/fetch.mjs",
     "fetch:bipia": "node redteam/fetch-bipia.mjs",
+    "fetch:injecagent": "node redteam/fetch-injecagent.mjs",
     "injection:cuad": "vitest run --config vitest.injection.config.ts",
     "check:contractnli": "vitest run --config vitest.checker.config.ts",
     "m6:contractnli": "vitest run --config vitest.m6.config.ts"

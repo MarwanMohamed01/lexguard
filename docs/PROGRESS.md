@@ -16,7 +16,7 @@ _Last updated: 2026-11-30._
 | M4 Extraction swarm                      | ✅ Done (D38, D41 closed; CPU check open)           |
 | **M5 Research, verification, synthesis** | ✅ Done (deployed; quiz 7/8, D43-D53)               |
 | M6 Routing & caching                     | ✅ Done (Gateway cache live; quiz 5/8, D54-D58)     |
-| **M7 Guardrails & red team**             | ⏳ **Next** (new chat)                              |
+| **M7 Guardrails & red team**             | ⏳ **In progress** (unattended run, 2026-11-30)     |
 | M8 A2A & observability                   | Not started                                         |
 | M9 Evals in CI & write-up                | Not started                                         |
 
@@ -35,37 +35,57 @@ Rulebook MCP server: https://lexguard-rulebook.marwan-dev.workers.dev/mcp, versi
 `lexguard#TenantAuth`, private entrypoint `RulebookInternal`. Repo:
 https://github.com/MarwanMohamed01/lexguard (public).
 
-## Resume here (M6 done and live; next: M7 in a new chat, one unattended run)
+## Resume here (M7 in progress, unattended run started 2026-11-30 13:10 UTC)
 
-**M6 is finished (2026-11-30, D54-D58):** router with escalation policy, Neuron cost table and
-two-call cap; tenant- and version-safe answer cache; AI Gateway `lexguard` live with our cache
-key (`AI_GATEWAY_ID=lexguard`, Worker `cdd7a000`, migration 0010 applied; two identical smoke
-runs: 8 Gateway requests, 4 cache hits); routing wired but **off** (`ROUTER_LARGE_MODEL` empty).
-End-of-M6 quiz **5/8** (missed: Q4 routing to a model that is not better makes things worse, Q6
-the risky-words guard is about meaning, Q7 near-duplicates across NDAs were almost none).
-D41 closed (75/75, 0 stored); D49 final (gemma-4 all 340 pairs, macro F1 0.728 vs bar 0.579).
+**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); working on **step 2** (output filter, T4).
+Each finished step is ticked in the plan with its decision number.
 
-First in the next chat (M7, unattended run):
+Time-bound task inside this run (do not forget it if the chat restarts):
 
-1. **Tonight's gpt-oss-120b batch (D58), only once `date -u` shows 2026-12-01 or later** (the
-   free Neurons reset at 00:00 UTC = 1 a.m. Marwan's time; 2026-11-30 is spent: ~6,100 used):
-   start the probe Worker on port **8790** (port 8787 is held by stale local `workerd`
-   processes; do not kill processes), then
-   `PROVIDER=workers-ai MODEL=@cf/openai/gpt-oss-120b LIMIT=100 PROBE_URL=http://127.0.0.1:8790 npm run check:contractnli -w @lexguard/evals`
-   (about 5,600 Neurons; the shared ledger caps at 9,000), then
-   `npm run m6:contractnli -w @lexguard/evals`, record the 200-pair result in D58 (does the
-   `broken_or_conflicts` interval clear zero?), commit. Do not switch routing on: recommend it
-   to Marwan only if the interval clears zero (setting `ROUTER_LARGE_MODEL` and redeploying is his).
-2. **M7 Guardrails & red team** (PROJECT.md section 7): explain simply in LEARNING_LOG, plan in
-   this file, design the eval first (D10, public data only), build with fakes, measure, CI gate.
-   Much of M7 exists in pieces (dual-model pattern D36/D49, instruction screen D53, rulebook
-   pinning D53, BIPIA D41, hidden-text PDF D22); open items: MCP tool-schema pinning on the
-   client (rug-pull, T8), tool policy and human approval for exporting a report (T7), PII
-   redaction before provider calls (T12), per-tenant daily caps (T15), loop detection and kill
-   switch (T16), output filtering for leaks (T4), audit log (T18), the red-team suite with
-   attack success rate before and after guardrails (PROJECT.md section 6), a real-model run of
-   planted attacks against the checker (D53 open item), the screen's false alarms on list items
-   after "shall not:" (D53).
+- **gpt-oss-120b batch (D58), only once `date -u` shows 2026-12-01 or later.** Start the probe
+  Worker on port **8790** (8787 is held by stale `workerd` processes; never kill processes):
+  `npx wrangler dev -c experiments/embed-probe/wrangler.jsonc --port 8790 --inspector-port 9239`,
+  then `PROVIDER=workers-ai MODEL=@cf/openai/gpt-oss-120b LIMIT=100 PROBE_URL=http://127.0.0.1:8790 npm run check:contractnli -w @lexguard/evals`
+  (about 5,600 Neurons), then `npm run m6:contractnli -w @lexguard/evals`, record the 200-pair
+  result in D58 (does the `broken_or_conflicts` interval clear zero?), commit, stop the probe.
+  Never switch routing on.
+- Neuron ledger (`evals/data/retrieval/neurons.json`, cap 9,000 per UTC day): 2026-11-30 had
+  6,127 used at the start of the run.
+
+Rules of the run: commit as Marwan with no co-author line, never push, never deploy or create
+Cloudflare resources, never read `evals/.env` or any key, no Groq. Explanations go to
+LEARNING_LOG "Milestone 7" before each step is built.
+
+## M7 plan (drafted 2026-11-30, unattended run; the explanation of each step is in LEARNING_LOG, Milestone 7)
+
+Goal: show, with numbers, how often a planted attack succeeds **before and after** each
+guardrail, on public attack data only (D10), and close the open threat-model rows (T2, T4, T7,
+T8, T12, T15, T16, T18). Fake "always obeys" model first (worst case, runs in CI), then the
+production model (gemma-4) on the same attacks within the shared Neuron ledger.
+
+1. ✅ Eval design and data (D59): attack sources BIPIA (75 test, 75 train for tuning) and
+   InjecAgent (62 tool-abuse and data-stealing attacks, MIT, pinned); classes, success rules,
+   false-alarm sets and held-out rules written before any code.
+2. Output filter for the model's note (T4): links, images, e-mail addresses and HTML removed from
+   model-written text before it is stored or shown.
+3. Screen hardening (T2, D53 leftover): hidden and disguised attack text (look-alike letters,
+   full-width letters, invisible characters) folded before screening; list items after a
+   "shall not:" lead-in no longer false alarms; measured on data not used for tuning.
+4. MCP tool-schema pinning (T8): a client that hashes each tool's name, description and schema,
+   refuses a changed tool (rug pull), committed pins checked against the real rulebook server.
+5. Tool policy and human approval (T7, T1): Lexguard's real agent grants (readers have no tools),
+   signed single-use approvals for risky actions, a test that document text cannot change which
+   rules or steps run.
+6. Abuse limits (T15, T16): per-tenant daily Neuron share, a kill switch, a per-job call cap
+   (migration 0011, local only).
+7. Audit log (T18) and provider policy (T12): append-only, hash-chained log of each review's
+   decisions with a verifier and replay; customer text only to Cloudflare-hosted models, PII
+   redacted for any other provider.
+8. Red-team suite (fake obedient model): every class before vs after, false alarms, CI gate.
+9. Real-model red team: gemma-4 on the same planted attacks, screen off vs on, committed derived
+   data re-scored in CI.
+10. gpt-oss-120b batch (D58), only after 00:00 UTC 2026-12-01.
+11. Close-out: learning log, quiz, threat model, "Waiting for Marwan".
 
 ## Open items (carried from M5, still open after M6)
 

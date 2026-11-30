@@ -58,6 +58,11 @@ jobs:
           path: evals/data/redteam/bipia
           key: eval-data-bipia-a004b69ec0dd446e0afd461d98cb5e96e120a5d0-train-test
 
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: evals/data/redteam/injecagent
+          key: eval-data-injecagent-f19c9f2c79a41046eb13c03c51a24c567a8ffa07
+
       - run: npm run fetch:gretel -w @lexguard/evals
       # 40 MB; needed for the clause-integrity gate (evals/cuad/chunking.test.ts).
       - run: npm run fetch:cuad -w @lexguard/evals
@@ -65,6 +70,8 @@ jobs:
       - run: npm run fetch:contractnli -w @lexguard/evals
       # BIPIA attacks (train + test, about 30 KB): the M5 screen gates and worst-case test (D53).
       - run: npm run fetch:bipia -w @lexguard/evals
+      # InjecAgent tool-abuse and data-stealing attacks (about 24 KB): the M7 red team (D59).
+      - run: npm run fetch:injecagent -w @lexguard/evals
 
       - run: npm run check
 
