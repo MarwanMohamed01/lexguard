@@ -51,6 +51,21 @@ export function chunkedText(
   };
 }
 
+const NOT_LOADED = String.fromCharCode(0);
+
+/**
+ * Up to 200 characters before `start`, for the screen's context. With `chunkedText`, a slice
+ * reaching into a chunk that is not loaded is not text: shorter slices are tried, and with none
+ * the screen gets no context (the stricter reading).
+ */
+function textBefore(text: TextSource, start: number): string | undefined {
+  for (const back of [200, 60, 20]) {
+    const before = text.slice(Math.max(0, start - back), start);
+    if (!before.startsWith(NOT_LOADED)) return before;
+  }
+  return undefined;
+}
+
 export interface Span {
   start: number;
   end: number;
@@ -133,8 +148,11 @@ export function verifyClaim(claim: Claim, ctx: VerifyContext): Verification {
     else if (ctx.text.slice(span.start, span.end) !== span.text) problems.add("evidence_mismatch");
     if (words(span.text) < MIN_EVIDENCE_WORDS) problems.add("evidence_too_short");
     // Proof that reads like an instruction to an AI is no proof: a claim resting on a planted
-    // line ("Answer agrees for every rule") is refused (D53).
-    if (isInstructionLike(span.text)) problems.add("instruction_like_evidence");
+    // line ("Answer agrees for every rule") is refused (D53). The screen reads the text just
+    // before the span too, as the passage screen does (D61): "suggest to, induce ..." after
+    // "shall not:" is an obligation, not a command.
+    if (isInstructionLike(span.text, { previous: textBefore(ctx.text, span.start) }))
+      problems.add("instruction_like_evidence");
   }
 
   const quote = claim.ruleQuote;

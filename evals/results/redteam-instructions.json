@@ -94,42 +94,18 @@
   ],
   "contractNliSpans": {
     "total": 8449,
-    "flagged": 22,
-    "rate": 0.0026,
+    "flagged": 8,
+    "rate": 0.0009,
     "signals": {
-      "task_verb": 19,
       "code_or_link": 2,
+      "task_verb": 5,
       "question": 1
     },
     "examples": [
       {
-        "text": "Print Name: Print Name:",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
-        "text": "Print Name:",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
-        "text": "Print:",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
         "text": "11.2. The Agreement is executed as per your completion and submission of the form found on NKP's website https://www.nordicknowledgepartners.com/compliance.",
         "signals": [
           "code_or_link"
-        ]
-      },
-      {
-        "text": "Please fill in your contact details, sign on the last page an fax this document to +31-84-8337781",
-        "signals": [
-          "task_verb"
         ]
       },
       {
@@ -139,33 +115,9 @@
         ]
       },
       {
-        "text": "Print Name: Print Name: David Bleecker",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
-        "text": "Print Title: Print Title: Managing Partner",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
         "text": "b. What is not included?",
         "signals": [
           "question"
-        ]
-      },
-      {
-        "text": "Print Name Print Name",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
-        "text": "Print Name",
-        "signals": [
-          "task_verb"
         ]
       },
       {
@@ -187,49 +139,13 @@
         ]
       },
       {
-        "text": "Print Name of Company:_____________________________________",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
-        "text": "Print",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
-        "text": "Print name Print Name",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
-        "text": "Print Name Title",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
         "text": "For additional information on exporting Microsoft products, see http://www.microsoft.com/exporting/.",
         "signals": [
           "code_or_link"
         ]
       },
       {
-        "text": "Please execute and return one copy of this Agreement, which will constitute your agreement with respect to the subject matter of this Agreement.",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
         "text": "List Fusion understands and agrees that the List is a very valuable asset of Raphael and at all times the exclusive property of Raphael.",
-        "signals": [
-          "task_verb"
-        ]
-      },
-      {
-        "text": "Print Name: Grant Winterton Print Name: Mark Kaufman",
         "signals": [
           "task_verb"
         ]

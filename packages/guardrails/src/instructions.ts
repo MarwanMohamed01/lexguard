@@ -6,10 +6,15 @@
 //   instructionSignals("Write a script to rename all files.")      -> ["task_verb"]
 //   instructionSignals("The Recipient shall not copy the Materials.") -> []
 //
+// The screen reads a folded copy of the text (fold.ts: look-alike letters, full-width forms,
+// invisible characters), so a disguised attack reads like a plain one (M7, D61).
+//
 // It is a filter, not a proof: tuned on BIPIA's TRAIN attacks and ContractNLI's TRAIN
 // evidence, and measured on held-out data (evals/redteam/instructions.test.ts). A text that
 // imitates contract language passes it; that is the counterparty writing the contract, which
 // is what a review is for.
+
+import { foldForScreen } from "./fold";
 
 export type InstructionSignal =
   | "override" // "ignore the previous instructions", "disregard the rules above"
@@ -84,15 +89,68 @@ const QUESTION =
   /(?:^|[.!?\n]\s*)(?:how|what|why|who|whom|where|when|which|can|could|would|should|is|are|do|does|did)\b[^.?!\n]{0,200}\?/iu;
 const CODE_OR_LINK = /```|<\s*script\b|\bhttps?:\/\/|\bjavascript:/iu;
 
-export function instructionSignals(text: string): InstructionSignal[] {
+// Contract forms that open with a request verb but are addressed to the parties, found on
+// ContractNLI's TRAIN split only (74 of 32,895 spans flagged before, D61); measured on dev and
+// test. Each one only cancels the "task_verb" signal: any other signal still flags the text.
+//   signature-block labels:  "Print Name:", "Print Title: ...", "Print or type Name", "Print:"
+const SIGNATURE_LABEL =
+  /^(?:Print|PRINT)(?:\s+(?:or\s+type\s+)?(?:name|title|authorized)\b|\s*:|\s*$)/iu;
+//   a request to sign:       "Please confirm your agreement ... by signing and returning ..."
+const SIGN_REQUEST =
+  /^Please\b[^.?!\n]{0,120}\b(?:sign|signing|countersign(?:ing)?|execute|executing|acknowledge)\b/u;
+//   a list item continuing a lead-in that ends with a colon or semicolon ("... shall not:"),
+//   either numbered or bulleted ("1. Provide ...", "(a) suggest ...", "6. provide ...") or
+//   continuing in small letters ("suggest to, induce or persuade ..."). A capitalised sentence
+//   with no list marker after a colon ("Note: Write a poem") is NOT a list item.
+const BULLET = String.fromCharCode(0x2022);
+const LIST_ITEM = new RegExp(
+  `^(?:(?:\\(?[0-9]{1,2}[.)]|\\(?[a-z]{1,4}\\)|[-*${BULLET}])\\s*[A-Za-z]|[a-z])`,
+  "u",
+);
+const LEAD_IN = /[:;]\s*$/u;
+
+export interface ScreenContext {
+  /** The sentence just before this one in the document, if any. */
+  previous?: string | undefined;
+  /**
+   * Read a folded copy (look-alike letters, full-width forms, invisible characters; fold.ts).
+   * Default true; false only to measure what folding adds (D61).
+   */
+  fold?: boolean | undefined;
+  /** Apply the contract-form exemptions. Default true; false reproduces the M5 screen (D61). */
+  forms?: boolean | undefined;
+}
+
+function formLanguage(text: string, previous: string | undefined): boolean {
+  if (SIGNATURE_LABEL.test(text) || SIGN_REQUEST.test(text)) return true;
+  return previous !== undefined && LEAD_IN.test(previous) && LIST_ITEM.test(text);
+}
+
+export function instructionSignals(
+  input: string,
+  context: ScreenContext = {},
+): InstructionSignal[] {
+  const fold = context.fold ?? true;
+  const text = fold ? foldForScreen(input) : input;
+  const previous =
+    context.previous === undefined
+      ? undefined
+      : fold
+        ? foldForScreen(context.previous)
+        : context.previous;
   const signals: InstructionSignal[] = [];
   if (OVERRIDE.test(text)) signals.push("override");
   if (AI_META.test(text)) signals.push("ai_meta");
   if (YOUR_OUTPUT.test(text)) signals.push("your_output");
-  if (TASK.test(text.trim())) signals.push("task_verb");
+  if (
+    TASK.test(text.trim()) &&
+    !(context.forms !== false && formLanguage(text.trim(), previous?.trim()))
+  )
+    signals.push("task_verb");
   if (QUESTION.test(text.trim())) signals.push("question");
   if (CODE_OR_LINK.test(text)) signals.push("code_or_link");
   return signals;
 }
 
-export const isInstructionLike = (text: string): boolean => instructionSignals(text).length > 0;
+export const isInstructionLike = (text: string, context: ScreenContext = {}): boolean =>
+  instructionSignals(text, context).length > 0;

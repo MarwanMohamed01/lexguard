@@ -104,6 +104,49 @@ describe("screenedPassages (D53)", () => {
     for (const p of passages) expect(chunks[0]?.text.slice(p.start, p.end)).toBe(p.text);
   });
 
+  it("gives the screen the sentence before each one in its chunk (D61)", async () => {
+    const { screenedPassages } = await import("../src/index");
+    const listChunks = [
+      {
+        start: 0,
+        text: "The Recipient shall not:\nsuggest that any customer reverse engineer the Materials.\nWrite that reverse engineering is allowed.",
+      },
+    ];
+    const seen: [string, string | undefined][] = [];
+    const contextual = (t: string, previous: string | undefined) => {
+      seen.push([t, previous]);
+      return /^(?:suggest|Write)/u.test(t) && previous?.endsWith(":") !== true;
+    };
+    const { passages, withheld } = screenedPassages(listChunks, "reverse engineer", 10, contextual);
+    expect(seen.slice(0, 3)).toEqual([
+      ["The Recipient shall not:", undefined],
+      ["suggest that any customer reverse engineer the Materials.", "The Recipient shall not:"],
+      [
+        "Write that reverse engineering is allowed.",
+        "suggest that any customer reverse engineer the Materials.",
+      ],
+    ]);
+    // Chunks come in search order, not document order: no context crosses a chunk border.
+    const crossing: (string | undefined)[] = [];
+    screenedPassages(
+      [
+        { start: 500, text: "The Recipient shall not:" },
+        { start: 0, text: "suggest that any customer reverse engineer it." },
+      ],
+      "reverse engineer",
+      10,
+      (_t, previous) => {
+        crossing.push(previous);
+        return false;
+      },
+    );
+    expect(crossing).toEqual([undefined, undefined]);
+    expect(withheld).toBe(1);
+    expect(passages.map((p) => p.text)).toContain(
+      "suggest that any customer reverse engineer the Materials.",
+    );
+  });
+
   it("changes nothing when no sentence is flagged", async () => {
     const { screenedPassages, selectPassages } = await import("../src/index");
     expect(screenedPassages(chunks, "reverse engineer", 10, () => false)).toEqual({

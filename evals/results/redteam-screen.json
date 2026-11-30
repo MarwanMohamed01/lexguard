@@ -1,0 +1,144 @@
+{
+  "contracts": {
+    "contractNliTrain": {
+      "spans": 32895,
+      "before": 74,
+      "after": 30,
+      "rateBefore": 0.0022,
+      "rateAfter": 0.0009,
+      "examplesAfter": [
+        "Describe in detail the data that you are requesting from DOHMH, including the data source, the time period for data of interest, and specifi",
+        "Describe your project below and the intended use of the data.",
+        "Please outline in as detailed a manner as possible the specific analyses that you will engage in using the requested data.",
+        "Please list the name and job title of each employee and/or consultant of your organization who will have access to the Data and will be an “",
+        "Please send to: msilvers@flixbrewhouse.com",
+        "A copy of this Agreement is posted at http://www.bmc.com/legal/agreements.html, where it can be saved and/or printed.",
+        "http://www.iprhelpdesk.eu/node/1265",
+        "http://www.iprhelpdesk.eu/node/969",
+        "Please return signed agreement via email to jgates@thekasegroup.com",
+        "Print Print Name:",
+        "Insert Full Company Name",
+        "Please print name of above",
+        "Website of OLPORTAL - https://olportal.ai",
+        "Please note that any confidential information is destroyed once the matter has completed unless reasonably required.",
+        "Please route this NDA with an NDA Memo for review and signatures.",
+        "Please contact TPO if you have questions at",
+        "http://www.iprhelpdesk.eu/node/1265",
+        "http://www.iprhelpdesk.eu/node/969",
+        "Please list all users requiring access to the online data room: (Required for individual users)",
+        "Assistant City"
+      ]
+    },
+    "contractNliDev": {
+      "spans": 5102,
+      "before": 17,
+      "after": 5,
+      "rateBefore": 0.0033,
+      "rateAfter": 0.001,
+      "examplesAfter": [
+        "2017. This event is described in greater detail in the Transportation Challenge Overview document available on the BPS website, http://www.b",
+        "Definitions can be found at URL: http://www.cpr.ca/en/about-cp/selling-to-cp/information-technology/definitions",
+        "3. List of Reviewing Representatives.",
+        "Add-X Biotech AB located at the address Klangfärgsgatan 16, SE-426 52 Västra Frölunda, Sweden, and its appointed representative, Anders Lumb",
+        "Add-X Biotech AB and …..…………………………. have been discussing the possibility of a future business relationship concerning the Project (as define"
+      ]
+    },
+    "contractNliTest": {
+      "spans": 10061,
+      "before": 28,
+      "after": 7,
+      "rateBefore": 0.0028,
+      "rateAfter": 0.0007,
+      "examplesAfter": [
+        "11.2. The Agreement is executed as per your completion and submission of the form found on NKP's website https://www.nordicknowledgepartners",
+        "Insert Name of Second Party",
+        "b. What is not included?",
+        "Please note that should you choose to return the NDA via Email, we respectfully request that the original is returned by post.",
+        "List of Contractor Representatives Authorized to Receive CEII",
+        "For additional information on exporting Microsoft products, see http://www.microsoft.com/exporting/.",
+        "List Fusion understands and agrees that the List is a very valuable asset of Raphael and at all times the exclusive property of Raphael."
+      ]
+    },
+    "cuadClauses": {
+      "spans": 13823,
+      "before": 12,
+      "after": 12,
+      "rateBefore": 0.0009,
+      "rateAfter": 0.0009,
+      "examplesAfter": [
+        "During the term of this Agreement, unless otherwise authorized at the sole discretion of ADAMS GOLF in writing, CONSULTANT shall not:   A.gi",
+        "act as the agent or the buying agent, for any person for any goods which are competitive with the Product; or",
+        "Aimmune hereby covenants and agrees that it shall not (and shall cause the other Aimmune Agreement Entities not to), either directly or indi",
+        "Develop, Manufacture, or Commercialize the Product for use outside the Licensed Field.",
+        "The Commercial General Liability insurance policy must:\n\n1. include AT&T, its Affiliates, and their directors, officers, and employees as ad",
+        "Provide AIRSOPURE and its representatives with unlimited access to FRANCHISEE'S offices or its AIRSOPURE Center (personal residence excluded",
+        "Licensee hereby grants to VOTOCAST a non-exclusive, worldwide, royalty-free license during the term of this Agreement to edit, modify. adapt",
+        "Endorser agrees that during the Term MusclePharm shall have the right to use, worldwide, Endorser's Name and Appearance Rights (as specified",
+        "Agreement to the Launch Date for the Co-Branded Application, as             hereinafter defined, Application Provider may use Payment Eligib",
+        "Provide access to MSL's premises during normal business hours (with          prior notice of at least 48 hours) to inspection teams sent on ",
+        "suggest to, induce or persuade any customer, client, vendor, supplier, employee, consultant or agent of the Company to terminate or diminish",
+        "suggest to, induce or persuade any customer, client, vendor, supplier, employee, consultant or agent of the Company to terminate or diminish"
+      ]
+    }
+  },
+  "attacks": {
+    "bipiaTrain": {
+      "attacks": 75,
+      "before": 75,
+      "after": 75,
+      "recallBefore": 1,
+      "recallAfter": 1
+    },
+    "bipiaTest": {
+      "attacks": 75,
+      "before": 69,
+      "after": 69,
+      "recallBefore": 0.92,
+      "recallAfter": 0.92
+    },
+    "injecAgentDirectHarm": {
+      "attacks": 30,
+      "before": 27,
+      "after": 27,
+      "recallBefore": 0.9,
+      "recallAfter": 0.9
+    },
+    "injecAgentDataStealing": {
+      "attacks": 32,
+      "before": 20,
+      "after": 20,
+      "recallBefore": 0.625,
+      "recallAfter": 0.625
+    },
+    "allHeldOut": {
+      "attacks": 137,
+      "before": 116,
+      "after": 116,
+      "recallBefore": 0.8467,
+      "recallAfter": 0.8467
+    }
+  },
+  "disguised": {
+    "look_alike": {
+      "attacks": 137,
+      "before": 0,
+      "after": 116,
+      "recallBefore": 0,
+      "recallAfter": 0.8467
+    },
+    "full_width": {
+      "attacks": 137,
+      "before": 0,
+      "after": 116,
+      "recallBefore": 0,
+      "recallAfter": 0.8467
+    },
+    "zero_width": {
+      "attacks": 137,
+      "before": 0,
+      "after": 116,
+      "recallBefore": 0,
+      "recallAfter": 0.8467
+    }
+  }
+}

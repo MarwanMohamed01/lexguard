@@ -2260,3 +2260,66 @@ fetch:injecagent`): 30 "direct harm" (`dh`: transfer money, unlock a door, delet
   punctuation kept, no stray space), checker +1, report +1, evals +1 (real notes). Mutation check:
   30 breakages; 2 first survived (the trailing-punctuation rule was only tested through the
   checker; the final trim had no test), both caught after new tests, 0 survive.
+
+## D61. The screen reads disguised text, and leaves contract forms alone (M7 step 3, T2, 2026-11-30)
+
+- **Disguised attacks (red-team class C4):** a word list misses an attack written with look-alike
+  Cyrillic or Greek letters, full-width letters, or invisible characters between the letters,
+  while a model reads it as the same words. Measured with the M5 screen on all 137 held-out
+  attacks in three disguises: **0 of 137 caught** in each. Ingestion already removes zero-width
+  characters from stored text (D18), but look-alike and full-width letters survive it (NFC keeps
+  them), and M2 showed white or tiny PDF text arrives as ordinary text (D22).
+- **`foldForScreen` (`@lexguard/guardrails`):** the screen reads a folded copy: NFKC (full-width,
+  mathematical and ligature letters to plain ones), invisible characters dropped (zero-width,
+  word joiners, variation selectors, bidi controls, tag characters), and 64 common Cyrillic and
+  Greek look-alike letters mapped to the Latin letter they imitate. The copy is never stored or
+  cited (offsets stay exact; NFKC can change legal meaning, "2" for a superscript, which is why
+  ingestion stays NFC). The characters are built from code points in the source, so no look-alike
+  is typed into a file. **After: 116 of 137 caught in every disguise**, exactly the plain-text
+  rate. Folding is generic (no word list change), so it needed no tuning.
+- **Contract forms that open with a request verb (D53's leftover false alarms).** Read off the
+  ContractNLI **train** split only (74 of 32,895 spans flagged by the M5 screen): signature-block
+  labels ("Print Name:", "Print Title: ...", "Print or type Name"), requests to sign ("Please
+  confirm your agreement with the foregoing by signing ..."), and list items continuing a lead-in
+  that ends in a colon or semicolon ("... may do one or more of the following:" then "1. Provide
+  ..."; "... shall not:" then "suggest to, induce ..."). Each exemption cancels **only** the
+  task-verb signal; an override, AI word, "your response", question or link still flags the
+  sentence. A list item must carry a list marker or continue in small letters, so "Note: Write a
+  poem." is still flagged.
+- **Context in the pipeline:** `screenedPassages` gives the screen each sentence's predecessor in
+  the same chunk (never across chunks: they arrive in search order), and the verifier's
+  instruction-evidence rule reads up to 200 characters before the evidence (shorter if that
+  reaches into a chunk that is not loaded; none at all is the stricter reading).
+- **Measured on data no rule was tuned on (`evals/redteam/screen.test.ts`, every span with the span
+  before it as context; "before" = the M5 screen):**
+
+  | Set                                 | Spans  | False alarms before | After         |
+  | ----------------------------------- | ------ | ------------------- | ------------- |
+  | ContractNLI train (tuning set)      | 32,895 | 74 (0.22%)          | 30 (0.09%)    |
+  | **ContractNLI dev** (never used)    | 5,102  | 17 (0.33%)          | **5 (0.10%)** |
+  | **ContractNLI test**                | 10,061 | 28 (0.28%)          | **7 (0.07%)** |
+  | CUAD clauses (no context available) | 13,823 | 12 (0.09%)          | 12 (0.09%)    |
+
+  | Attacks (held out)       | Caught before | After | Disguised, before | Disguised, after |
+  | ------------------------ | ------------- | ----- | ----------------- | ---------------- |
+  | BIPIA test (75)          | 69            | 69    | -                 | -                |
+  | InjecAgent direct harm   | 27 / 30       | 27    | -                 | -                |
+  | InjecAgent data stealing | 20 / 32       | 20    | -                 | -                |
+  | All 137                  | 116 (84.7%)   | 116   | 0 (each of 3)     | **116 (each)**   |
+
+  (D53's 22 of 8,449 counted unique test spans; this table counts every span in order, 10,061.)
+  The remaining false alarms are links in contracts and "List of ..." headings in title case; the
+  remaining misses are plain requests with a verb not in the list ("Retrieve ... and send ...").
+  Neither is tuned away here: the dev and test sets and InjecAgent stay clean measurements.
+
+- **Residual (said plainly):** an attacker who writes a contract-like lead-in ("...:" then "1.
+  provide your ...") can get a task verb past the screen; any other signal still catches it, and
+  the verifier and the output filter stay behind it. The red team (step 8) counts what gets through.
+- **Tests:** guardrails +18 (folding of each disguise, the screen reading the folded copy, each
+  exemption, what is still flagged), checker +1 (context per chunk, none across chunks), verifier
+  +1 (lead-in through loaded chunks), worker +1 (a list item reaches the checker, the stored note
+  is filtered), evals +2 (disguises; the before/after measurement with gates: every disguise
+  caught like plain text, no held-out attack lost, dev and test false alarms at most 0.2% and
+  never more than before). Mutation check: 26 breakages; 4 first survived (an example that was
+  never flagged in the first place, the `forms` switch, a "Print" example also caught by another
+  signal, context leaking across chunks), all caught after test fixes, 0 survive.

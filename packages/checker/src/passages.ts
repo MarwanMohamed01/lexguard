@@ -93,15 +93,26 @@ export function selectPassages(
  * `selectPassages` with a screen in front (D53): sentences the screen flags (text that reads
  * like an instruction to an AI) are never handed to the checker. `withheld` counts the flagged
  * sentences that would otherwise have been among the top k, so the review can report them.
+ * The screen also gets the sentence before each one in its chunk (D61), so a list item that
+ * continues "... shall not:" is read as part of that obligation, not as a command.
  */
 export function screenedPassages(
   chunks: readonly { start: number; text: string }[],
   query: string,
   k: number,
-  flagged: (text: string) => boolean,
+  flagged: (text: string, previous: string | undefined) => boolean,
 ): { passages: Passage[]; withheld: number } {
+  // Every sentence's verdict, keyed by its start offset, with its predecessor in the chunk.
+  const isFlagged = new Map<number, boolean>();
+  for (const c of chunks) {
+    let previous: string | undefined;
+    for (const s of splitSentences(c.text, c.start)) {
+      isFlagged.set(s.start, flagged(s.text, previous));
+      previous = s.text;
+    }
+  }
   const unscreened = selectPassages(chunks, query, k);
-  const withheld = unscreened.filter((p) => flagged(p.text)).length;
+  const withheld = unscreened.filter((p) => isFlagged.get(p.start) === true).length;
   if (withheld === 0) return { passages: unscreened, withheld: 0 };
   // Rank again with the flagged sentences replaced by blanks of the same length, so offsets
   // stay exact and a flagged sentence can never be chosen.
@@ -109,7 +120,7 @@ export function screenedPassages(
     start: c.start,
     text: splitSentences(c.text, c.start).reduce(
       (text, s) =>
-        flagged(s.text)
+        isFlagged.get(s.start) === true
           ? text.slice(0, s.start - c.start) +
             " ".repeat(s.end - s.start) +
             text.slice(s.end - c.start)

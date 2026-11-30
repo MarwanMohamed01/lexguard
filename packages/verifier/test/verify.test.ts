@@ -201,4 +201,37 @@ describe("instruction-like evidence (D53)", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.problems).toEqual(["instruction_like_evidence"]);
   });
+
+  it('reads a list item after a "shall not:" lead-in as an obligation (D61)', async () => {
+    const item = "suggest to, induce or persuade any customer to reverse engineer the Materials.";
+    const claimFor = (text: string) => {
+      const start = text.indexOf(item);
+      return verifyClaim(
+        {
+          ruleId: "nda:11",
+          verdict: "agrees",
+          evidence: [{ start, end: start + item.length, text: item }],
+        },
+        { ...ctx, text },
+      );
+    };
+    expect(claimFor(`${TEXT}\nThe Recipient shall not:\n${item}`).ok).toBe(true);
+    expect(claimFor(`${TEXT}\nThe Recipient agrees.\n${item}`).ok).toBe(false);
+    // Through loaded chunks: the lead-in is in the same chunk, so it is read.
+    const { chunkedText } = await import("../src/index");
+    const full = `${TEXT}\nThe Recipient shall not:\n${item}`;
+    const from = full.indexOf("The Recipient shall not:");
+    const loaded = chunkedText(full.length, [{ start: from, text: full.slice(from) }]);
+    const start = full.indexOf(item);
+    expect(
+      verifyClaim(
+        {
+          ruleId: "nda:11",
+          verdict: "agrees",
+          evidence: [{ start, end: start + item.length, text: item }],
+        },
+        { ...ctx, text: loaded },
+      ).ok,
+    ).toBe(true);
+  });
 });

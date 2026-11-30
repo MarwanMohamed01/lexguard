@@ -27,5 +27,11 @@ export {
   type ParseOptions,
   type ParseResult,
 } from "./validate";
-export { instructionSignals, isInstructionLike, type InstructionSignal } from "./instructions";
+export {
+  instructionSignals,
+  isInstructionLike,
+  type InstructionSignal,
+  type ScreenContext,
+} from "./instructions";
+export { foldForScreen } from "./fold";
 export { filterModelText, pointsOutside, type FilteredKind, type FilterResult } from "./output";

@@ -37,7 +37,7 @@ https://github.com/MarwanMohamed01/lexguard (public).
 
 ## Resume here (M7 in progress, unattended run started 2026-11-30 13:10 UTC)
 
-**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); working on **step 3** (screen hardening, T2).
+**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); step 3 done (D61); working on **step 4** (MCP tool-schema pinning, T8).
 Each finished step is ticked in the plan with its decision number.
 
 Time-bound task inside this run (do not forget it if the chat restarts):
@@ -68,7 +68,7 @@ production model (gemma-4) on the same attacks within the shared Neuron ledger.
    false-alarm sets and held-out rules written before any code.
 2. ✅ Output filter for the model's note (T4, D60: 0 of 638 real notes changed): links, images, e-mail addresses and HTML removed from
    model-written text before it is stored or shown.
-3. Screen hardening (T2, D53 leftover): hidden and disguised attack text (look-alike letters,
+3. ✅ Screen hardening (T2, D53 leftover; D61: disguised attacks 0 -> 116 of 137, dev false alarms 17 -> 5): hidden and disguised attack text (look-alike letters,
    full-width letters, invisible characters) folded before screening; list items after a
    "shall not:" lead-in no longer false alarms; measured on data not used for tuning.
 4. MCP tool-schema pinning (T8): a client that hashes each tool's name, description and schema,

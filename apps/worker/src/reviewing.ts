@@ -220,7 +220,7 @@ export async function runReview(
         rows,
         query,
         PASSAGES_PER_RULE,
-        isInstructionLike,
+        (text, previous) => isInstructionLike(text, { previous }),
       );
 
       let result: CheckResult | null = null;

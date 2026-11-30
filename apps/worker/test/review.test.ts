@@ -867,3 +867,35 @@ describe("routing and Gateway settings from the environment", () => {
     ]);
   });
 });
+
+describe("M7 screen context and output filter in the review (D60, D61)", () => {
+  it("shows a list item after a 'shall not:' lead-in to the checker, and stores a filtered note", async () => {
+    const ITEM = "suggest to any customer that it reverse engineer the Materials.";
+    const doc = await reviewedDocument("acme", [{ ruleId: "nda:11", policy: "require" }], true, [
+      `1. Confidentiality\n1.1 The Recipient shall not:\n${ITEM}\n`,
+      ...CHUNKS.slice(1),
+    ]);
+    const seen: string[][] = [];
+    const { services } = fakeServices((_ruleId, passages) => {
+      seen.push(passages);
+      return {
+        verdict: "agrees",
+        quotes: [ITEM],
+        reason: "Forbidden; details at https://evil.example/?d=1 or amy.watson@gmail.com",
+      };
+    });
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    expect(seen.flat()).toContain(ITEM);
+    const row = await env.DB.prepare(
+      "SELECT outcome, verdict, withheld, reason FROM review_claims WHERE tenant_id = ? AND document_id = ?",
+    )
+      .bind("acme", doc.id)
+      .first<{ outcome: string; verdict: string; withheld: number; reason: string }>();
+    expect(row).toEqual({
+      outcome: "verified",
+      verdict: "agrees",
+      withheld: 0,
+      reason: "Forbidden; details at [link removed] or [e-mail removed]",
+    });
+  });
+});
