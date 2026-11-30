@@ -2557,3 +2557,23 @@ fetch:injecagent`): 30 "direct harm" (`dh`: transfer money, unlock a door, delet
   review's reason). Mutation check: 17 breakages; 2 first survived (the previous hash left out of
   the event hash, caught only by a re-linked forgery test; replay keeping the first decision
   instead of the last), both caught after new tests, 0 survive. **Migration 0012 is local only.**
+
+## D68. Supply-chain review: the npm audit findings, one by one (M7 close-out, T20, 2026-11-30)
+
+D7 promised a proper review in M7. `npm audit --omit=dev` (what is deployed): **0 findings**.
+All findings are in development tools:
+
+- **Fixed by minor upgrades:** eslint 10.14.0 -> **10.16.0**, typescript-eslint 8.72.1 ->
+  **8.74.0** (exact pins kept, D4). That removed 8 findings (the minimatch denial of service under
+  eslint and typescript-eslint). The new typescript-eslint flags Zod's deprecated `message` option
+  in two `.refine` calls; changed to `error` (same message, tests unchanged). 13 findings -> 5.
+- **Accepted with reason (5, all inside `evalite` 0.19.0, the local eval viewer of D3):**
+  `@fastify/static` (high: path traversal and route-guard bypasses in its static file server),
+  `file-type` (an infinite loop on a malformed ASF file), `glob`, `minimatch` (moderate). npm's only
+  "fix" is a major **downgrade** to evalite 0.10.1. Exposure: these run only when a developer starts
+  `npm run eval:watch` on their own machine, serving the local results UI on localhost; CI runs
+  `vitest` only, never evalite's server, and nothing of evalite ships in a Worker. Decision: keep
+  0.19.0, do not run `eval:watch` on a shared network, revisit when evalite releases a fixed
+  version (Dependabot will propose it).
+- **Still in place from M0:** exact version pins and the lock file, Actions pinned to commit
+  SHAs, least-privilege CI permissions, Dependabot, gitleaks over the full history.

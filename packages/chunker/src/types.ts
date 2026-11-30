@@ -44,6 +44,6 @@ export const ChunkOptionsSchema = z
     targetChars: z.number().int().min(200).max(50_000).default(2_000),
     maxChars: z.number().int().min(200).max(100_000).default(4_000),
   })
-  .refine((o) => o.maxChars >= o.targetChars, { message: "maxChars must be >= targetChars" });
+  .refine((o) => o.maxChars >= o.targetChars, { error: "maxChars must be >= targetChars" });
 
 export type ChunkOptions = z.input<typeof ChunkOptionsSchema>;

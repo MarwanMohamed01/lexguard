@@ -24,5 +24,5 @@ export const Span = z
     error: z.string().nullable(),
     attributes: z.record(z.string(), AttributeValue),
   })
-  .refine((span) => span.endMs >= span.startMs, { message: "endMs must be >= startMs" });
+  .refine((span) => span.endMs >= span.startMs, { error: "endMs must be >= startMs" });
 export type Span = z.infer<typeof Span>;
