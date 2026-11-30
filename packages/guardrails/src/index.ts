@@ -63,3 +63,10 @@ export {
   type ApprovalSettings,
   type GateDecision,
 } from "./gate";
+export {
+  mayReadCustomerText,
+  textForProvider,
+  type Provider,
+  type ProviderText,
+  type TextClass,
+} from "./providers";

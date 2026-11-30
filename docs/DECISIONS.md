@@ -2516,3 +2516,44 @@ fetch:injecagent`): 30 "direct harm" (`dh`: transfer money, unlock a door, delet
   review's settings wiring, the tenant row's settlement in extraction), all caught after new
   tests, 0 survive. **Migration 0011 is local only:** applying it remotely and deploying are
   Marwan's (Waiting for Marwan).
+
+## D67. Audit log as a hash chain, with replay; where customer text may go (M7 step 7, T18, T12, 2026-11-30)
+
+- **Chain (`@lexguard/trace` `audit.ts`):** each event = sequence number, time, actor, action,
+  subject (an ID), small details, the previous event's hash, and its own SHA-256 over the canonical
+  JSON of all of those. `verifyChain` names the first event that does not fit: `sequence_gap`
+  (deleted or reordered), `broken_link`, `hash_mismatch` (edited, or re-linked after an edit: the
+  next event's own hash covers its link, so a forger must rewrite everything after the edit).
+  Details are capped (24 fields, 200-character strings) and scrubbed for secrets, so the log
+  cannot become a leak (A7).
+- **Storage (migration `0012_audit_log.sql`, `apps/worker/src/audit.ts`):** one chain per tenant,
+  primary key (tenant, seq); **append-only** by triggers that refuse UPDATE and DELETE. Two jobs of
+  one tenant appending at once collide on the key; the loser reads the new tail and retries (up to
+  20 times, short random wait), so the chain never forks (tested with 8 racing writers).
+- **What a review logs (no contract text, tested):** `review.started` (job, rule count and IDs),
+  one `rule.checked` per stored claim (outcome, verdict, the model's claimed verdict, evidence
+  count, verifier problems, passages, withheld, note items filtered, Neurons), and
+  `review.finished` (counts) or `review.stopped` (code: `daily_budget`, `tenant_budget`,
+  `kill_switch`).
+- **Replay (`replayReview`):** the last `rule.checked` per rule (a retried Workflow step logs
+  again) gives each rule's outcome and verdict; a test runs a real review and checks the replay
+  equals the stored claims and the chain verifies.
+- **Residual, said plainly:** someone with write access to D1 who drops the triggers can rewrite
+  the whole chain from the edit onward. Detecting that needs the newest hash kept somewhere else
+  (printed in the report, or exported daily); left for M8's trace viewer. The log is not shown by
+  any endpoint yet (M8).
+- **Provider policy (`textForProvider`, `@lexguard/guardrails`):** D34 as code. Customer text goes
+  unchanged only to `workers-ai` (inside Cloudflare, which already stores the document) or
+  `ollama-local`; to `groq` or `gemini` only after PII redaction (e-mail, phone, IBAN, card; the
+  mapping stays with us to restore the answer); public eval text (CUAD, ContractNLI) to any known
+  provider; an unknown provider name is refused, even for public text. The Worker today has one
+  provider path (the Workers AI binding), so the policy guards any provider added later. How much
+  PII redaction catches is the M1 measurement, gated in CI: precision 0.966, recall 0.750 on
+  Gretel (D10/D11), so with another provider about a quarter of those values would still pass:
+  one more reason customer text stays on Workers AI.
+- **Tests:** trace +8 (chain, each kind of tampering, every field covered, details capped and
+  scrubbed), guardrails +5 (provider policy), worker +7 (D1 chain per tenant, racing writers,
+  append-only triggers, a forged row, replay last-wins, a review's events and replay, a stopped
+  review's reason). Mutation check: 17 breakages; 2 first survived (the previous hash left out of
+  the event hash, caught only by a re-linked forgery test; replay keeping the first decision
+  instead of the last), both caught after new tests, 0 survive. **Migration 0012 is local only.**

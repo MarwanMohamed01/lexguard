@@ -1013,3 +1013,51 @@ describe("abuse limits in the review (T15, T16, D66)", () => {
       expect(calls.filter((c) => c.ruleId === ruleId)).toHaveLength(2);
   });
 });
+
+describe("the review's audit trail (T18, D67)", () => {
+  it("logs the request, each rule's decision and the end; the chain verifies and replays to the stored claims", async () => {
+    const { readAudit, replayReview, verifyAudit } = await import("../src/audit");
+    const doc = await reviewedDocument("globex", SCOPE);
+    const { services } = fakeServices(honest);
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    const events = (await readAudit(env.DB, "globex")).filter(
+      (e) => e.subject === doc.id || e.subject.startsWith(`${doc.id}/`),
+    );
+    expect(events.map((e) => e.action)).toEqual([
+      "review.started",
+      ...SCOPE.map(() => "rule.checked"),
+      "review.finished",
+    ]);
+    expect(events[0]?.details).toMatchObject({ rules: SCOPE.length });
+    expect(await verifyAudit(env.DB, "globex")).toMatchObject({ ok: true });
+    // Replay: the log tells the same story as the stored claims.
+    const stored = await env.DB.prepare(
+      "SELECT rule_id, outcome, verdict FROM review_claims WHERE tenant_id = ? AND document_id = ?",
+    )
+      .bind("globex", doc.id)
+      .all<{ rule_id: string; outcome: string; verdict: string | null }>();
+    const replayed = replayReview(events, doc.id);
+    expect(replayed.size).toBe(stored.results.length);
+    for (const row of stored.results)
+      expect(replayed.get(row.rule_id)).toEqual({ outcome: row.outcome, verdict: row.verdict });
+    // No contract text in the log.
+    const logged = JSON.stringify(events);
+    for (const chunk of CHUNKS)
+      for (const sentence of chunk.split(/(?<=\.)\s+/u).filter((s) => s.length > 30))
+        expect(logged).not.toContain(sentence.trim());
+  });
+
+  it("logs a stopped review with its reason", async () => {
+    const { readAudit } = await import("../src/audit");
+    const doc = await reviewedDocument("globex", SCOPE);
+    const { services } = fakeServices(honest);
+    await runReview(
+      env.DB,
+      { ...services, limits: { total: 6_000, perTenant: 3_000, killSwitch: true } },
+      doc.params,
+      directSteps().step,
+    );
+    const last = (await readAudit(env.DB, "globex")).filter((e) => e.subject === doc.id).at(-1);
+    expect(last).toMatchObject({ action: "review.stopped", details: { code: "kill_switch" } });
+  });
+});

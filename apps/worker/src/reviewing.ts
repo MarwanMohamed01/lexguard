@@ -37,6 +37,7 @@ import { chunkedText, verifyClaim, type Claim } from "@lexguard/verifier";
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
 import { z } from "zod";
+import { appendAudit } from "./audit";
 import {
   DEFAULT_LIMITS,
   limitsFrom,
@@ -195,6 +196,13 @@ export async function runReview(
         .prepare(`DELETE FROM review_claims WHERE tenant_id = ? AND document_id = ? AND ${OWNS}`)
         .bind(tenantId, documentId, ...owner)
         .run();
+      // Audit (T18, D67): what was asked, decided by the request, not by any model.
+      await appendAudit(db, tenantId, {
+        actor: "review-workflow",
+        action: "review.started",
+        subject: documentId,
+        details: { job: jobId, rules: scope.length, ruleIds: scope.map((r) => r.ruleId).join(" ") },
+      });
       return { rules: scope.map((r) => r.ruleId), chars: doc.chars, chunks: doc.chunks };
     });
     if (loaded === null) return { skipped: true };
@@ -406,7 +414,7 @@ export async function runReview(
         }));
       }
 
-      await db
+      const written = await db
         .prepare(
           `INSERT OR REPLACE INTO review_claims (tenant_id, document_id, rule_id, outcome, verdict,
              claimed, evidence, rule_quote, reason, refs, problems, passages, neurons, withheld, route)
@@ -433,6 +441,25 @@ export async function runReview(
           ...owner,
         )
         .run();
+      // Audit (T18, D67): the decision for this rule, as stored. No contract text.
+      if (written.meta.changes === 1)
+        await appendAudit(db, tenantId, {
+          actor: "review-workflow",
+          action: "rule.checked",
+          subject: `${documentId}/${ruleId}`,
+          details: {
+            job: jobId,
+            outcome,
+            verdict: claim?.verdict ?? null,
+            claimed: checked?.claimed ?? null,
+            evidence: evidence.length,
+            problems: problems.join(" "),
+            passages: passages.length,
+            withheld,
+            noteFiltered: checked?.noteFiltered ?? 0,
+            neurons: Math.round(neurons * 100) / 100,
+          },
+        });
       return { budget: false, outcome, neurons };
     };
 
@@ -496,7 +523,17 @@ export async function runReview(
     }
     if (outOfBudget !== null) {
       const code = outOfBudget;
-      const marked = await step.do("mark budget", STEP, () => markReviewFailed(db, owner, code));
+      const marked = await step.do("mark budget", STEP, async () => {
+        const ok = await markReviewFailed(db, owner, code);
+        if (ok)
+          await appendAudit(db, tenantId, {
+            actor: "review-workflow",
+            action: "review.stopped",
+            subject: documentId,
+            details: { job: jobId, code },
+          });
+        return ok;
+      });
       return marked ? { failed: code } : { superseded: true };
     }
 
@@ -510,6 +547,19 @@ export async function runReview(
         .bind(REVIEW_VERSION, ...owner)
         .run();
       if (result.meta.changes !== 1) throw superseded();
+      await appendAudit(db, tenantId, {
+        actor: "review-workflow",
+        action: "review.finished",
+        subject: documentId,
+        details: {
+          job: jobId,
+          version: REVIEW_VERSION,
+          verified: totals.verified,
+          rejected: totals.rejected,
+          failedAnswers: totals.failedAnswers,
+          neurons: Math.round(totals.neurons * 100) / 100,
+        },
+      });
       return true;
     });
     return { rules: loaded.rules.length, ...totals };

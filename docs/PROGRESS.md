@@ -37,7 +37,7 @@ https://github.com/MarwanMohamed01/lexguard (public).
 
 ## Resume here (M7 in progress, unattended run started 2026-11-30 13:10 UTC)
 
-**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); step 3 done (D61); step 4 done (D62); steps 1-6, 8, 9 done (D59-D66; step 9 was run early on 2026-11-30's spare Neurons); working on **step 7** (audit log T18, provider policy T12). Probe Worker stopped; restart it for the 120b batch (if port 8790 is still held, use 8791).
+**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); step 3 done (D61); step 4 done (D62); steps 1-6, 8, 9 done (D59-D66; step 9 was run early on 2026-11-30's spare Neurons); steps 1-9 done (D59-D67); next: **step 10** (gpt-oss-120b batch after 00:00 UTC) and **step 11** (close-out). Probe Worker stopped; restart it for the 120b batch (if port 8790 is still held, use 8791).
 Each finished step is ticked in the plan with its decision number.
 
 Time-bound task inside this run (do not forget it if the chat restarts):
@@ -78,7 +78,7 @@ production model (gemma-4) on the same attacks within the shared Neuron ledger.
    rules or steps run.
 6. ✅ Abuse limits (T15, T16; D66: tenant share 3,000/day, kill switch, 2 calls per rule at most; migration 0011 local only): per-tenant daily Neuron share, a kill switch, a per-job call cap
    (migration 0011, local only).
-7. Audit log (T18) and provider policy (T12): append-only, hash-chained log of each review's
+7. ✅ Audit log (T18) and provider policy (T12; D67: hash chain per tenant, append-only, replay = stored claims; migration 0012 local only): append-only, hash-chained log of each review's
    decisions with a verifier and replay; customer text only to Cloudflare-hosted models, PII
    redacted for any other provider.
 8. ✅ Red-team suite (fake obedient model; D64: verdict flips 137 -> 21 of 137, leaks 42 -> 0): every class before vs after, false alarms, CI gate.
