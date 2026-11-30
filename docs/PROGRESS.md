@@ -153,9 +153,7 @@ of the others unless it says so.
    policy vs the oracle on the same pairs). If one policy beats always-small there, set
    `ROUTER_LARGE_MODEL` and `ROUTER_POLICY` in `vars` and redeploy.
 
-7. **The 51 missing gemma-4 checker pairs** (after 00:00 UTC, probe Worker on):
-   `PROVIDER=workers-ai npm run check:contractnli -w @lexguard/evals`, then record the final
-   340-pair result in D49.
+7. ✅ **The 51 missing gemma-4 checker pairs**: done 2026-11-30, all 340: macro F1 0.728 vs bar 0.579 (D49).
 8. ✅ **The last 2 injection cases**: done by the nightly task 2026-11-28 (75 of 75, 0 stored, D41).
 9. **Decisions that are yours:** (a) keep routing off until a stronger model is measured (my
    recommendation), or spend the Neurons on gpt-oss-120b first; (b) whether to try near-duplicate

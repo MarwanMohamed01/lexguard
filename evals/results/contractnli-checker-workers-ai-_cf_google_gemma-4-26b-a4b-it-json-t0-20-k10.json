@@ -4,7 +4,7 @@
   "subset": {
     "ndas": 20,
     "pairs": 340,
-    "answered": 289,
+    "answered": 340,
     "ids": [
       606,
       83,
@@ -30,124 +30,124 @@
     "topK": 10
   },
   "failed": 0,
-  "downgraded": 1,
-  "quotesNotFound": 0,
+  "downgraded": 2,
+  "quotesNotFound": 1,
   "quotesTooShort": 0,
-  "labelsStripped": 4,
-  "ruleQuoteFound": 289,
-  "inputTokens": 272691,
-  "outputTokens": 25542,
-  "ms": 918712,
-  "secondsPerPair": 3.1789342560553635,
+  "labelsStripped": 6,
+  "ruleQuoteFound": 340,
+  "inputTokens": 319752,
+  "outputTokens": 29894,
+  "ms": 1110015,
+  "secondsPerPair": 3.2647500000000003,
   "tokensPerPair": {
-    "input": 943.5674740484429,
-    "output": 88.38062283737024
+    "input": 940.4470588235295,
+    "output": 87.9235294117647
   },
   "checker": {
     "labels": {
-      "cases": 289,
-      "accuracy": 0.7923875432525952,
+      "cases": 340,
+      "accuracy": 0.7941176470588235,
       "perClass": {
         "Entailment": {
-          "tp": 118,
-          "fp": 15,
-          "fn": 25,
-          "precision": 0.8872180451127819,
-          "recall": 0.8251748251748252,
-          "f1": 0.8550724637681159
+          "tp": 134,
+          "fp": 17,
+          "fn": 31,
+          "precision": 0.8874172185430463,
+          "recall": 0.8121212121212121,
+          "f1": 0.8481012658227848
         },
         "Contradiction": {
-          "tp": 15,
-          "fp": 23,
+          "tp": 20,
+          "fp": 25,
           "fn": 10,
-          "precision": 0.39473684210526316,
-          "recall": 0.6,
-          "f1": 0.47619047619047616
+          "precision": 0.4444444444444444,
+          "recall": 0.6666666666666666,
+          "f1": 0.5333333333333333
         },
         "NotMentioned": {
-          "tp": 96,
-          "fp": 22,
-          "fn": 25,
-          "precision": 0.8135593220338984,
-          "recall": 0.7933884297520661,
-          "f1": 0.8033472803347281
+          "tp": 116,
+          "fp": 28,
+          "fn": 29,
+          "precision": 0.8055555555555556,
+          "recall": 0.8,
+          "f1": 0.8027681660899654
         }
       },
-      "macroF1": 0.7115367400977733,
+      "macroF1": 0.7280675884153611,
       "confusion": {
         "Entailment": {
-          "Entailment": 118,
+          "Entailment": 134,
           "Contradiction": 7,
-          "NotMentioned": 18
+          "NotMentioned": 24
         },
         "Contradiction": {
           "Entailment": 6,
-          "Contradiction": 15,
+          "Contradiction": 20,
           "NotMentioned": 4
         },
         "NotMentioned": {
-          "Entailment": 9,
-          "Contradiction": 16,
-          "NotMentioned": 96
+          "Entailment": 11,
+          "Contradiction": 18,
+          "NotMentioned": 116
         }
       }
     },
     "evidence": {
-      "tp": 144,
-      "fp": 9,
-      "fn": 192,
-      "precision": 0.9411764705882353,
-      "recall": 0.42857142857142855,
-      "f1": 0.5889570552147239,
-      "pairs": 168,
-      "hit": 0.8214285714285714
+      "tp": 168,
+      "fp": 12,
+      "fn": 225,
+      "precision": 0.9333333333333333,
+      "recall": 0.42748091603053434,
+      "f1": 0.5863874345549738,
+      "pairs": 195,
+      "hit": 0.8102564102564103
     }
   },
   "barPerHypothesisSamePairs": {
-    "cases": 289,
-    "accuracy": 0.6470588235294118,
+    "cases": 340,
+    "accuracy": 0.638235294117647,
     "perClass": {
       "Entailment": {
-        "tp": 108,
-        "fp": 45,
-        "fn": 35,
-        "precision": 0.7058823529411765,
-        "recall": 0.7552447552447552,
-        "f1": 0.7297297297297297
+        "tp": 124,
+        "fp": 56,
+        "fn": 41,
+        "precision": 0.6888888888888889,
+        "recall": 0.7515151515151515,
+        "f1": 0.7188405797101449
       },
       "Contradiction": {
-        "tp": 12,
-        "fp": 22,
-        "fn": 13,
-        "precision": 0.35294117647058826,
-        "recall": 0.48,
-        "f1": 0.4067796610169491
+        "tp": 15,
+        "fp": 25,
+        "fn": 15,
+        "precision": 0.375,
+        "recall": 0.5,
+        "f1": 0.42857142857142855
       },
       "NotMentioned": {
-        "tp": 67,
-        "fp": 35,
-        "fn": 54,
-        "precision": 0.6568627450980392,
-        "recall": 0.5537190082644629,
-        "f1": 0.6008968609865472
+        "tp": 78,
+        "fp": 42,
+        "fn": 67,
+        "precision": 0.65,
+        "recall": 0.5379310344827586,
+        "f1": 0.5886792452830187
       }
     },
-    "macroF1": 0.5791354172444086,
+    "macroF1": 0.5786970845215308,
     "confusion": {
       "Entailment": {
-        "Entailment": 108,
-        "Contradiction": 7,
-        "NotMentioned": 28
+        "Entailment": 124,
+        "Contradiction": 8,
+        "NotMentioned": 33
       },
       "Contradiction": {
         "Entailment": 6,
-        "Contradiction": 12,
-        "NotMentioned": 7
+        "Contradiction": 15,
+        "NotMentioned": 9
       },
       "NotMentioned": {
-        "Entailment": 39,
-        "Contradiction": 15,
-        "NotMentioned": 67
+        "Entailment": 50,
+        "Contradiction": 17,
+        "NotMentioned": 78
       }
     }
   }

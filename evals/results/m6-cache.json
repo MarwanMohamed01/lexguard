@@ -1,7 +1,7 @@
 {
  "exactOneTenant": {
   "name": "exact, 1 tenant, 20 NDAs",
-  "asked": 289,
+  "asked": 340,
   "hits": 0,
   "hitRate": 0,
   "wrongHits": 0,
@@ -12,7 +12,7 @@
  },
  "exactTwoTenants": {
   "name": "exact, 2 tenants",
-  "asked": 578,
+  "asked": 680,
   "hits": 0,
   "hitRate": 0,
   "wrongHits": 0,
@@ -23,19 +23,19 @@
  },
  "exactRerun": {
   "name": "exact, the same review twice",
-  "asked": 578,
-  "hits": 289,
+  "asked": 680,
+  "hits": 340,
   "hitRate": 0.5,
   "wrongHits": 0,
   "wrongHitRate": 0,
   "wrongKinds": {},
-  "neuronsSaved": 3175.640847000003,
-  "secondsSaved": 918.712
+  "neuronsSaved": 3722.1644940000037,
+  "secondsSaved": 1110.015
  },
  "near": [
   {
    "name": "near 0.95 without guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -46,7 +46,7 @@
   },
   {
    "name": "near 0.9 without guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -57,7 +57,7 @@
   },
   {
    "name": "near 0.8 without guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -68,7 +68,7 @@
   },
   {
    "name": "near 0.7 without guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -79,7 +79,7 @@
   },
   {
    "name": "near 0.6 without guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -90,7 +90,7 @@
   },
   {
    "name": "near 0.5 without guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -101,7 +101,7 @@
   },
   {
    "name": "near 0.95 with guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -112,7 +112,7 @@
   },
   {
    "name": "near 0.9 with guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -123,7 +123,7 @@
   },
   {
    "name": "near 0.8 with guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -134,7 +134,7 @@
   },
   {
    "name": "near 0.7 with guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -145,7 +145,7 @@
   },
   {
    "name": "near 0.6 with guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,
@@ -156,7 +156,7 @@
   },
   {
    "name": "near 0.5 with guard",
-   "asked": 289,
+   "asked": 340,
    "hits": 0,
    "hitRate": 0,
    "wrongHits": 0,

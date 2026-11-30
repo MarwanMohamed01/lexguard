@@ -175,7 +175,8 @@ export function neuronsFor(model: string, inputTokens: number, outputTokens: num
  */
 export function workersAiChat(
   model = "@cf/google/gemma-4-26b-a4b-it",
-  url = "http://127.0.0.1:8787",
+  // PROBE_URL: another port when 8787 is taken (a stale local workerd held it, 2026-11-30).
+  url = process.env.PROBE_URL ?? "http://127.0.0.1:8787",
 ): ChatModel {
   if (WORKERS_AI_PRICES[model] === undefined) throw new Error(`no Workers AI price for ${model}`);
   return {

@@ -8445,7 +8445,16 @@
      88
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 864,
+    "outputTokens": 58,
+    "ms": 35550
+   },
    "large": null
   },
   {
@@ -8458,7 +8467,18 @@
      88
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     77
+    ],
+    "inputTokens": 891,
+    "outputTokens": 128,
+    "ms": 3191
+   },
    "large": null
   },
   {
@@ -8468,7 +8488,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 920,
+    "outputTokens": 50,
+    "ms": 1975
+   },
    "large": null
   },
   {
@@ -8478,7 +8507,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 858,
+    "outputTokens": 78,
+    "ms": 3636
+   },
    "large": null
   },
   {
@@ -8488,7 +8526,18 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     76
+    ],
+    "inputTokens": 931,
+    "outputTokens": 112,
+    "ms": 3757
+   },
    "large": null
   },
   {
@@ -8501,7 +8550,18 @@
      79
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     79
+    ],
+    "inputTokens": 921,
+    "outputTokens": 116,
+    "ms": 4132
+   },
    "large": null
   },
   {
@@ -8511,7 +8571,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 919,
+    "outputTokens": 79,
+    "ms": 3948
+   },
    "large": null
   },
   {
@@ -8521,7 +8590,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 871,
+    "outputTokens": 71,
+    "ms": 1377
+   },
    "large": null
   },
   {
@@ -8531,7 +8609,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 819,
+    "outputTokens": 62,
+    "ms": 1576
+   },
    "large": null
   },
   {
@@ -8541,7 +8628,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 903,
+    "outputTokens": 56,
+    "ms": 1753
+   },
    "large": null
   },
   {
@@ -8551,7 +8647,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 912,
+    "outputTokens": 56,
+    "ms": 2933
+   },
    "large": null
   },
   {
@@ -8561,7 +8666,18 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     76
+    ],
+    "inputTokens": 962,
+    "outputTokens": 106,
+    "ms": 3554
+   },
    "large": null
   },
   {
@@ -8571,7 +8687,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 874,
+    "outputTokens": 61,
+    "ms": 5036
+   },
    "large": null
   },
   {
@@ -8581,7 +8706,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 835,
+    "outputTokens": 57,
+    "ms": 3715
+   },
    "large": null
   },
   {
@@ -8599,7 +8733,16 @@
      87
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 736,
+    "outputTokens": 62,
+    "ms": 2008
+   },
    "large": null
   },
   {
@@ -8609,7 +8752,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 712,
+    "outputTokens": 48,
+    "ms": 5148
+   },
    "large": null
   },
   {
@@ -8619,7 +8771,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 844,
+    "outputTokens": 66,
+    "ms": 2430
+   },
    "large": null
   },
   {
@@ -8631,7 +8792,18 @@
      7
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 1075,
+    "outputTokens": 94,
+    "ms": 1502
+   },
    "large": null
   },
   {
@@ -8643,7 +8815,18 @@
      7
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 1029,
+    "outputTokens": 152,
+    "ms": 19555
+   },
    "large": null
   },
   {
@@ -8655,7 +8838,18 @@
      7
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     7
+    ],
+    "inputTokens": 960,
+    "outputTokens": 69,
+    "ms": 1794
+   },
    "large": null
   },
   {
@@ -8670,7 +8864,19 @@
      18
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     16,
+     18
+    ],
+    "inputTokens": 1110,
+    "outputTokens": 89,
+    "ms": 2110
+   },
    "large": null
   },
   {
@@ -8683,7 +8889,18 @@
      13
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 870,
+    "outputTokens": 104,
+    "ms": 1645
+   },
    "large": null
   },
   {
@@ -8696,7 +8913,18 @@
      13
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 1134,
+    "outputTokens": 110,
+    "ms": 2626
+   },
    "large": null
   },
   {
@@ -8709,7 +8937,19 @@
      26
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25,
+     26
+    ],
+    "inputTokens": 1131,
+    "outputTokens": 149,
+    "ms": 11883
+   },
    "large": null
   },
   {
@@ -8723,7 +8963,18 @@
      50
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     13
+    ],
+    "inputTokens": 985,
+    "outputTokens": 99,
+    "ms": 2690
+   },
    "large": null
   },
   {
@@ -8733,7 +8984,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 997,
+    "outputTokens": 68,
+    "ms": 1929
+   },
    "large": null
   },
   {
@@ -8746,7 +9006,18 @@
      24
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     24
+    ],
+    "inputTokens": 983,
+    "outputTokens": 74,
+    "ms": 1449
+   },
    "large": null
   },
   {
@@ -8759,7 +9030,18 @@
      23
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     23
+    ],
+    "inputTokens": 989,
+    "outputTokens": 93,
+    "ms": 4554
+   },
    "large": null
   },
   {
@@ -8769,7 +9051,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 997,
+    "outputTokens": 66,
+    "ms": 2240
+   },
    "large": null
   },
   {
@@ -8779,7 +9070,18 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     15
+    ],
+    "inputTokens": 1025,
+    "outputTokens": 94,
+    "ms": 3870
+   },
    "large": null
   },
   {
@@ -8789,7 +9091,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 988,
+    "outputTokens": 69,
+    "ms": 1230
+   },
    "large": null
   },
   {
@@ -8799,7 +9110,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 911,
+    "outputTokens": 65,
+    "ms": 2708
+   },
    "large": null
   },
   {
@@ -8809,7 +9129,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 760,
+    "outputTokens": 56,
+    "ms": 1437
+   },
    "large": null
   },
   {
@@ -8819,7 +9148,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 993,
+    "outputTokens": 71,
+    "ms": 1377
+   },
    "large": null
   },
   {
@@ -8831,7 +9169,18 @@
      25
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     34
+    ],
+    "inputTokens": 872,
+    "outputTokens": 85,
+    "ms": 1679
+   },
    "large": null
   },
   {
@@ -8844,7 +9193,18 @@
      32
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "conflicts",
+    "downgraded": false,
+    "choice": "Contradiction",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 989,
+    "outputTokens": 92,
+    "ms": 1872
+   },
    "large": null
   },
   {
@@ -8854,7 +9214,18 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     25
+    ],
+    "inputTokens": 1028,
+    "outputTokens": 66,
+    "ms": 1485
+   },
    "large": null
   },
   {
@@ -8869,7 +9240,19 @@
      53
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     44,
+     53
+    ],
+    "inputTokens": 923,
+    "outputTokens": 133,
+    "ms": 6012
+   },
    "large": null
   },
   {
@@ -8883,7 +9266,16 @@
      55
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": true,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 846,
+    "outputTokens": 108,
+    "ms": 2342
+   },
    "large": null
   },
   {
@@ -8896,7 +9288,18 @@
      38
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     38
+    ],
+    "inputTokens": 926,
+    "outputTokens": 107,
+    "ms": 3222
+   },
    "large": null
   },
   {
@@ -8908,7 +9311,18 @@
      71
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     71
+    ],
+    "inputTokens": 867,
+    "outputTokens": 112,
+    "ms": 2610
+   },
    "large": null
   },
   {
@@ -8918,7 +9332,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 791,
+    "outputTokens": 66,
+    "ms": 2160
+   },
    "large": null
   },
   {
@@ -8928,7 +9351,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 895,
+    "outputTokens": 50,
+    "ms": 1036
+   },
    "large": null
   },
   {
@@ -8941,7 +9373,16 @@
      67
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 922,
+    "outputTokens": 52,
+    "ms": 1356
+   },
    "large": null
   },
   {
@@ -8954,7 +9395,16 @@
      66
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 908,
+    "outputTokens": 70,
+    "ms": 1733
+   },
    "large": null
   },
   {
@@ -8966,7 +9416,18 @@
      45
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     45
+    ],
+    "inputTokens": 924,
+    "outputTokens": 77,
+    "ms": 1693
+   },
    "large": null
   },
   {
@@ -8980,7 +9441,20 @@
      86
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     84,
+     86,
+     88
+    ],
+    "inputTokens": 977,
+    "outputTokens": 243,
+    "ms": 5209
+   },
    "large": null
   },
   {
@@ -8992,7 +9466,19 @@
      60
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     59,
+     60
+    ],
+    "inputTokens": 944,
+    "outputTokens": 105,
+    "ms": 3192
+   },
    "large": null
   },
   {
@@ -9002,7 +9488,16 @@
     "choice": "NotMentioned",
     "evidence": []
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 873,
+    "outputTokens": 59,
+    "ms": 1805
+   },
    "large": null
   },
   {
@@ -9014,7 +9509,16 @@
      76
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "silent",
+    "downgraded": false,
+    "choice": "NotMentioned",
+    "evidence": [],
+    "inputTokens": 724,
+    "outputTokens": 48,
+    "ms": 1500
+   },
    "large": null
   },
   {
@@ -9026,7 +9530,18 @@
      60
     ]
    },
-   "small": null,
+   "small": {
+    "ok": true,
+    "verdict": "agrees",
+    "downgraded": false,
+    "choice": "Entailment",
+    "evidence": [
+     60
+    ],
+    "inputTokens": 943,
+    "outputTokens": 91,
+    "ms": 2079
+   },
    "large": null
   }
  ]

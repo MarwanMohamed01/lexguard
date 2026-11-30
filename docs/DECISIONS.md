@@ -1696,6 +1696,18 @@ herein..."`), copied despite the prompt. **Fix in code, not the prompt:** a lead
   gemma-4 is a good default "cheap" checker; a stronger model is worth paying for mainly on
   pairs where the verdict is a contradiction.
 
+- **Final, all 340 pairs (2026-11-30, the last 51 run on a fresh UTC day, 547 Neurons):**
+  accuracy **0.794**, macro F1 **0.728** vs the per-rule bar **0.579** on the same 340 pairs;
+  per class Entailment 0.85, Not mentioned 0.80, Contradiction **0.53**; evidence precision
+  0.93 / recall 0.43; 0 broken forms, 2 claims downgraded for a missing quote; 3.3 s and about
+  940 input + 88 output tokens per pair. The oracle ceiling at top-10 passages is about 0.925
+  (full test split), so most of the remaining gap is the checker's, mainly on contradictions.
+  k stays 10. M6 data refreshed with the 51 new answers: the routing table (200 pairs both
+  models answered) is unchanged; a rerun of all 340 checks would now be 340 of 680 hits, 0
+  wrong, 3,722 Neurons and 1,110 s saved; still 0 near-duplicate hits (D56).
+- **Note (2026-11-30):** port 8787 was held by stale local `workerd` processes, so the probe
+  Worker hung; `PROBE_URL` (e.g. `http://127.0.0.1:8790`) now points the eval at another port.
+
 ## D50. The verifier and section cross-references (M5 step 6, 2026-11-26)
 
 - **What it checks (`packages/verifier`, plain code, no model):** a finished claim (rule ID,
