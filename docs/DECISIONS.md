@@ -2132,3 +2132,35 @@ cacheKey, cacheTtl, collectLog: false } })`. Our `cacheKey` is passed as the Gat
   redundant empty-string check, now removed; the affordability check, tested by counting the
   calls made; the settling of each reservation, tested against the day's total; the Workflow's
   service wiring, now a function with a test): closed, 0 survive.
+
+## D58. A stronger model measured: gpt-oss-120b makes routing pay, but 100 pairs cannot prove it yet (M6 follow-up, 2026-11-30)
+
+- **Run:** `@cf/openai/gpt-oss-120b` on Workers AI through the probe Worker, the same prompt
+  (`check/1`), the first 100 of the 340 pinned ContractNLI pairs (6 NDAs; gold: 52 entailment,
+  38 not mentioned, 10 contradiction). 3 pairs first to check the request shape: valid forms.
+  It writes longer answers than expected (about 380 output tokens, ~7 s), so a call costs about
+  **56 Neurons** (gemma-4: ~10). The 100 pairs used 5,580 Neurons.
+- **Same 100 pairs, `npm run m6:contractnli`, `evals/results/m6-routing-gpt-oss-120b.json`:**
+
+  | Route                       | Escalated | Accuracy | Macro F1  | Contradiction F1 | Evidence P | Neurons / 100 | Random at same rate | vs always small [95% over NDAs] |
+  | --------------------------- | --------- | -------- | --------- | ---------------- | ---------- | ------------- | ------------------- | ------------------------------- |
+  | always small (gemma-4)      | 0%        | 0.77     | 0.703     | 0.50             | 0.93       | 1,045         | -                   | -                               |
+  | always large (gpt-oss-120b) | 100%      | 0.75     | 0.695     | 0.52             | 0.75       | 6,625         | -                   | -                               |
+  | `broken_or_silent`          | 39%       | 0.78     | 0.715     | 0.50             | 0.88       | 2,911         | 0.699               | +0.014 [-0.015, +0.076]         |
+  | **`broken_or_conflicts`**   | 14%       | 0.80     | **0.735** | 0.56             | 0.89       | **1,896**     | 0.703               | +0.034 [-0.016, +0.083]         |
+  | `broken_or_nonagree`        | 53%       | 0.81     | 0.745     | 0.55             | 0.85       | 3,761         | 0.698               | +0.045 [-0.003, +0.106]         |
+  | oracle ceiling              | 7%        | 0.84     | 0.797     | 0.67             | 0.91       | 1,475         | -                   | -                               |
+
+- **What it shows:** unlike gpt-oss-20b (D56), the 120b model is **right where gemma-4 is shaky**:
+  on the pairs gemma-4 calls "conflicts" gemma-4 is right 43% of the time, the 120b model 64%.
+  Alone it is no better than gemma-4 (0.695) and much dearer, so "always large" is out. Routing
+  now beats random routing at the same rate by 0.03-0.05, and the mean gain over always-small is
+  positive for every policy. **But** the intervals still include zero (6 NDAs, 10 contradictions):
+  promising, not proven.
+- **Decision:** routing stays **off** in production for now. The candidate is
+  `broken_or_conflicts` with gpt-oss-120b: +0.034 macro F1 for 1.8x the Neurons (about 19 vs 10
+  per check). To decide, run the next 100-240 pairs on later UTC days (about 5,600 Neurons per
+  100, so one batch a day) and re-run the measurement; enable it (`ROUTER_LARGE_MODEL`,
+  `ROUTER_POLICY=broken_or_conflicts`) only if the interval clears zero.
+- **Cost note:** at about 19 Neurons per check, a 17-rule NDA review is about 320 Neurons
+  instead of 170; the daily cap of 6,000 for reviews and extraction then covers about 18 reviews.

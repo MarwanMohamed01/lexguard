@@ -130,28 +130,11 @@ of the others unless it says so.
    rerun is about half of all calls and about 11 Neurons saved per check. Our Neuron budget still
    counts a cache hit at full price (the binding does not say whether it was a hit), so the
    budget is conservative; the Gateway analytics show the real savings.
-6. **Measure a stronger model for routing (optional, after 00:00 UTC; today's Neurons are
-   spent).** The measured "large" model (gpt-oss-20b) is not stronger than gemma-4 (D56), so
-   routing stays off until a real candidate is measured. The probe Worker and the price table
-   now allow `@cf/openai/gpt-oss-120b` (about 39 Neurons per check; its request shape is not
-   verified, so start with 3 pairs):
-
-   ```powershell
-   cd C:\Users\lenovo\Desktop\Projects\lexguard
-   npx wrangler dev -c experiments/embed-probe/wrangler.jsonc --port 8787
-   ```
-
-   In a second terminal:
-
-   ```powershell
-   $env:PROVIDER = "workers-ai"; $env:MODEL = "@cf/openai/gpt-oss-120b"; $env:LIMIT = "3"; npm run check:contractnli -w @lexguard/evals
-   ```
-
-   If the three answers look sane (valid JSON with verdict and quotes), run it with `LIMIT=100`
-   (about 3,900 Neurons, the first 100 pairs), then `npm run m6:contractnli -w @lexguard/evals`;
-   it writes `evals/results/m6-routing-gpt-oss-120b.json` (always small vs always large vs each
-   policy vs the oracle on the same pairs). If one policy beats always-small there, set
-   `ROUTER_LARGE_MODEL` and `ROUTER_POLICY` in `vars` and redeploy.
+6. ✅ **Measure a stronger model for routing**: gpt-oss-120b on 100 pairs, 2026-11-30 (D58): routing on
+   `broken_or_conflicts` gives +0.034 macro F1 at 1.8x Neurons, interval still includes zero. Next:
+   100 more pairs per UTC day (about 5,600 Neurons; probe on port 8790 with
+   `PROBE_URL=http://127.0.0.1:8790`, `PROVIDER=workers-ai MODEL=@cf/openai/gpt-oss-120b LIMIT=100`),
+   then `npm run m6:contractnli -w @lexguard/evals`; enable routing only if the interval clears zero.
 
 7. ✅ **The 51 missing gemma-4 checker pairs**: done 2026-11-30, all 340: macro F1 0.728 vs bar 0.579 (D49).
 8. ✅ **The last 2 injection cases**: done by the nightly task 2026-11-28 (75 of 75, 0 stored, D41).

@@ -16,6 +16,7 @@ import { toPrediction } from "./checker";
 import { loadContractNli } from "./load";
 import {
   bootstrapDifference,
+  mulberry32,
   LARGE_MODEL,
   neuronsOf,
   oracleDecision,
@@ -189,10 +190,23 @@ it("scores routing and caching on the saved answers", async () => {
       ...policies.map((p) => scoreRouting(p.name, strongRecords, policyDecision(p), options)),
       scoreRouting("oracle ceiling", strongRecords, oracleDecision, options),
     ];
+    // The same honesty checks as for the 20b model: random routing at the same rate, and the
+    // difference to always-small with an interval over NDAs (scored at the 120b price).
+    const checks120 = policies.map((p) => {
+      const row = scoreRouting(p.name, strongRecords, policyDecision(p), options);
+      const rand = mulberry32(11);
+      const draws = Array.from({ length: 200 }, () =>
+        scoreRouting("random", strongRecords, () => rand() < row.escalationRate, options),
+      );
+      return {
+        policy: p.name,
+        randomMacroF1: draws.reduce((s, d) => s + d.macroF1, 0) / draws.length,
+        versusSmall: bootstrapDifference(strongRecords, policyDecision(p)),
+      };
+    });
     writeFileSync(
       new URL("m6-routing-gpt-oss-120b.json", RESULTS),
-      `${JSON.stringify({ pairs: strongRecords.length, rows: rows120 }, null, 1)}
-`,
+      `${JSON.stringify({ pairs: strongRecords.length, rows: rows120, checks: checks120 }, null, 1)}\n`,
     );
     console.table(
       rows120.map((r) => ({

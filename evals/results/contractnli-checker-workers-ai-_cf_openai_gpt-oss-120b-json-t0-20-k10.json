@@ -1,0 +1,154 @@
+{
+  "model": "workers-ai-@cf/openai/gpt-oss-120b-json-t0",
+  "promptVersion": "check/1",
+  "subset": {
+    "ndas": 20,
+    "pairs": 340,
+    "answered": 100,
+    "ids": [
+      606,
+      83,
+      5,
+      433,
+      129,
+      22,
+      564,
+      412,
+      289,
+      25,
+      521,
+      584,
+      165,
+      400,
+      43,
+      389,
+      8,
+      395,
+      585,
+      1
+    ],
+    "topK": 10
+  },
+  "failed": 0,
+  "downgraded": 2,
+  "quotesNotFound": 5,
+  "quotesTooShort": 0,
+  "labelsStripped": 0,
+  "ruleQuoteFound": 100,
+  "inputTokens": 90090,
+  "outputTokens": 39798,
+  "ms": 723590,
+  "secondsPerPair": 7.2359,
+  "tokensPerPair": {
+    "input": 900.9,
+    "output": 397.98
+  },
+  "checker": {
+    "labels": {
+      "cases": 100,
+      "accuracy": 0.75,
+      "perClass": {
+        "Entailment": {
+          "tp": 35,
+          "fp": 6,
+          "fn": 17,
+          "precision": 0.8536585365853658,
+          "recall": 0.6730769230769231,
+          "f1": 0.7526881720430108
+        },
+        "Contradiction": {
+          "tp": 6,
+          "fp": 7,
+          "fn": 4,
+          "precision": 0.46153846153846156,
+          "recall": 0.6,
+          "f1": 0.5217391304347826
+        },
+        "NotMentioned": {
+          "tp": 34,
+          "fp": 12,
+          "fn": 4,
+          "precision": 0.7391304347826086,
+          "recall": 0.8947368421052632,
+          "f1": 0.8095238095238095
+        }
+      },
+      "macroF1": 0.6946503706672008,
+      "confusion": {
+        "Entailment": {
+          "Entailment": 35,
+          "Contradiction": 5,
+          "NotMentioned": 12
+        },
+        "Contradiction": {
+          "Entailment": 4,
+          "Contradiction": 6,
+          "NotMentioned": 0
+        },
+        "NotMentioned": {
+          "Entailment": 2,
+          "Contradiction": 2,
+          "NotMentioned": 34
+        }
+      }
+    },
+    "evidence": {
+      "tp": 48,
+      "fp": 16,
+      "fn": 81,
+      "precision": 0.75,
+      "recall": 0.37209302325581395,
+      "f1": 0.49740932642487046,
+      "pairs": 62,
+      "hit": 0.6935483870967742
+    }
+  },
+  "barPerHypothesisSamePairs": {
+    "cases": 100,
+    "accuracy": 0.64,
+    "perClass": {
+      "Entailment": {
+        "tp": 37,
+        "fp": 16,
+        "fn": 15,
+        "precision": 0.6981132075471698,
+        "recall": 0.7115384615384616,
+        "f1": 0.7047619047619047
+      },
+      "Contradiction": {
+        "tp": 4,
+        "fp": 7,
+        "fn": 6,
+        "precision": 0.36363636363636365,
+        "recall": 0.4,
+        "f1": 0.380952380952381
+      },
+      "NotMentioned": {
+        "tp": 23,
+        "fp": 13,
+        "fn": 15,
+        "precision": 0.6388888888888888,
+        "recall": 0.6052631578947368,
+        "f1": 0.6216216216216216
+      }
+    },
+    "macroF1": 0.5691119691119692,
+    "confusion": {
+      "Entailment": {
+        "Entailment": 37,
+        "Contradiction": 4,
+        "NotMentioned": 11
+      },
+      "Contradiction": {
+        "Entailment": 4,
+        "Contradiction": 4,
+        "NotMentioned": 2
+      },
+      "NotMentioned": {
+        "Entailment": 12,
+        "Contradiction": 3,
+        "NotMentioned": 23
+      }
+    }
+  }
+}

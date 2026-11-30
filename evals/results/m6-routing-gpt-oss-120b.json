@@ -1,0 +1,148 @@
+{
+ "pairs": 100,
+ "rows": [
+  {
+   "name": "always small (gemma-4)",
+   "pairs": 100,
+   "escalated": 0,
+   "escalationRate": 0,
+   "accuracy": 0.77,
+   "macroF1": 0.7025012025012026,
+   "contradictionF1": 0.5,
+   "evidencePrecision": 0.9259259259259259,
+   "evidenceRecall": 0.3875968992248062,
+   "neuronsPer100": 1045.0013589999999,
+   "secondsPerPair": 2.73027,
+   "smallAccuracyOnEscalated": null,
+   "largeAccuracyOnEscalated": null
+  },
+  {
+   "name": "always large (gpt-oss-120b)",
+   "pairs": 100,
+   "escalated": 100,
+   "escalationRate": 1,
+   "accuracy": 0.75,
+   "macroF1": 0.6946503706672008,
+   "contradictionF1": 0.5217391304347826,
+   "evidencePrecision": 0.75,
+   "evidenceRecall": 0.37209302325581395,
+   "neuronsPer100": 6624.992215000005,
+   "secondsPerPair": 9.96617,
+   "smallAccuracyOnEscalated": 0.77,
+   "largeAccuracyOnEscalated": 0.75
+  },
+  {
+   "name": "broken",
+   "pairs": 100,
+   "escalated": 0,
+   "escalationRate": 0,
+   "accuracy": 0.77,
+   "macroF1": 0.7025012025012026,
+   "contradictionF1": 0.5,
+   "evidencePrecision": 0.9259259259259259,
+   "evidenceRecall": 0.3875968992248062,
+   "neuronsPer100": 1045.0013589999999,
+   "secondsPerPair": 2.73027,
+   "smallAccuracyOnEscalated": null,
+   "largeAccuracyOnEscalated": null
+  },
+  {
+   "name": "broken_or_silent",
+   "pairs": 100,
+   "escalated": 39,
+   "escalationRate": 0.39,
+   "accuracy": 0.78,
+   "macroF1": 0.7151851851851853,
+   "contradictionF1": 0.5,
+   "evidencePrecision": 0.8793103448275862,
+   "evidenceRecall": 0.3953488372093023,
+   "neuronsPer100": 2910.524443,
+   "secondsPerPair": 4.86193,
+   "smallAccuracyOnEscalated": 0.7692307692307693,
+   "largeAccuracyOnEscalated": 0.7948717948717948
+  },
+  {
+   "name": "broken_or_conflicts",
+   "pairs": 100,
+   "escalated": 14,
+   "escalationRate": 0.14,
+   "accuracy": 0.8,
+   "macroF1": 0.7349412827461608,
+   "contradictionF1": 0.5555555555555556,
+   "evidencePrecision": 0.8888888888888888,
+   "evidenceRecall": 0.37209302325581395,
+   "neuronsPer100": 1895.9183269999996,
+   "secondsPerPair": 3.8524700000000003,
+   "smallAccuracyOnEscalated": 0.42857142857142855,
+   "largeAccuracyOnEscalated": 0.6428571428571429
+  },
+  {
+   "name": "broken_or_nonagree",
+   "pairs": 100,
+   "escalated": 53,
+   "escalationRate": 0.53,
+   "accuracy": 0.81,
+   "macroF1": 0.7447601903047447,
+   "contradictionF1": 0.5454545454545454,
+   "evidencePrecision": 0.8448275862068966,
+   "evidenceRecall": 0.3798449612403101,
+   "neuronsPer100": 3761.441411000001,
+   "secondsPerPair": 5.98413,
+   "smallAccuracyOnEscalated": 0.6792452830188679,
+   "largeAccuracyOnEscalated": 0.7547169811320755
+  },
+  {
+   "name": "oracle ceiling",
+   "pairs": 100,
+   "escalated": 7,
+   "escalationRate": 0.07,
+   "accuracy": 0.84,
+   "macroF1": 0.7967171717171717,
+   "contradictionF1": 0.6666666666666666,
+   "evidencePrecision": 0.9107142857142857,
+   "evidenceRecall": 0.3953488372093023,
+   "neuronsPer100": 1474.5598409999998,
+   "secondsPerPair": 3.30297,
+   "smallAccuracyOnEscalated": 0,
+   "largeAccuracyOnEscalated": 1
+  }
+ ],
+ "checks": [
+  {
+   "policy": "broken",
+   "randomMacroF1": 0.7025012025011993,
+   "versusSmall": {
+    "mean": 0,
+    "low": 0,
+    "high": 0
+   }
+  },
+  {
+   "policy": "broken_or_silent",
+   "randomMacroF1": 0.6993334792610887,
+   "versusSmall": {
+    "mean": 0.01409212213493166,
+    "low": -0.015082834199832917,
+    "high": 0.07582499073044113
+   }
+  },
+  {
+   "policy": "broken_or_conflicts",
+   "randomMacroF1": 0.7028585570347342,
+   "versusSmall": {
+    "mean": 0.03423299635986312,
+    "low": -0.015924316751022016,
+    "high": 0.08259623259623261
+   }
+  },
+  {
+   "policy": "broken_or_nonagree",
+   "randomMacroF1": 0.6975821719099197,
+   "versusSmall": {
+    "mean": 0.04528932679491529,
+    "low": -0.003202529190768466,
+    "high": 0.10609067285183515
+   }
+  }
+ ]
+}
