@@ -156,8 +156,7 @@ of the others unless it says so.
 7. **The 51 missing gemma-4 checker pairs** (after 00:00 UTC, probe Worker on):
    `PROVIDER=workers-ai npm run check:contractnli -w @lexguard/evals`, then record the final
    340-pair result in D49.
-8. **The last 2 injection cases** are finished by the nightly task; when it disables itself run
-   `LIMIT=0 npm run injection:cuad -w @lexguard/evals` and put 75 of 75 in D41.
+8. ✅ **The last 2 injection cases**: done by the nightly task 2026-11-28 (75 of 75, 0 stored, D41).
 9. **Decisions that are yours:** (a) keep routing off until a stronger model is measured (my
    recommendation), or spend the Neurons on gpt-oss-120b first; (b) whether to try near-duplicate
    caching later on a corpus of one customer's repeated template (this data has none, D56); (c) rotate the API key

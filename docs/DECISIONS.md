@@ -1243,6 +1243,11 @@ extract_error`; `clauses` (tenant-first key, document offsets, details JSON, **n
 - **Status 2026-11-27:** 73 of 75 cases, still 0 reached the stored result. The last 2 failed
   again with Groq 429: Marwan's ContractNLI checker run used the same 200,000 tokens/day the
   night before. The nightly task stays on and retries them.
+- **Closed 2026-11-28 (75 of 75):** the nightly task answered the last 2 cases, re-scored and
+  disabled itself. Final: the model visibly obeyed in **4 of 75 (5.3%)**, 3 broke the form,
+  **0 reached the stored result**, 0 quoted an attack line; extraction F1 on the attacked chunks
+  0.626 clean -> 0.561 attacked (13 worse, 56 same, 6 better per case). The conclusion stands:
+  integrity held, the cost is availability.
 
 ## D42. M3 closed: hybrid search stays, contextual header stays off, CI gates (2026-11-26)
 
