@@ -20,7 +20,7 @@ _Last updated: 2026-11-27._
 | M8 A2A & observability                   | Not started                                         |
 | M9 Evals in CI & write-up                | Not started                                         |
 
-Deployed Worker: https://lexguard.marwan-dev.workers.dev, version `41e1d114` (2026-11-26: M5 review
+Deployed Worker: https://lexguard.marwan-dev.workers.dev, version `cdd7a000` (2026-11-30: M6, migration 0010, AI Gateway `lexguard` cache on, routing off; smoke test twice: 8 Gateway requests, 4 cache hits, D57; before: `41e1d114`, 2026-11-26: M5 review
 pipeline with the instruction screen, migrations 0008-0009, D53; before: `bcca83bf`, Workflow `lexguard-review-document`, D52; before: `b2acbd6c` with the
 private `TenantAuth` entrypoint, D47; before that: `ce4c803b`, 2026-11-25:
 M2 ingestion + M3 indexing and search + M4 extraction: upload, status, chunking, indexing

@@ -2164,3 +2164,9 @@ cacheKey, cacheTtl, collectLog: false } })`. Our `cacheKey` is passed as the Gat
   `ROUTER_POLICY=broken_or_conflicts`) only if the interval clears zero.
 - **Cost note:** at about 19 Neurons per check, a 17-rule NDA review is about 320 Neurons
   instead of 170; the daily cap of 6,000 for reviews and extraction then covers about 18 reviews.
+- **Live (2026-11-30, Marwan):** migration 0010 applied remotely, AI Gateway `lexguard` created,
+  `AI_GATEWAY_ID=lexguard`, Worker version `cdd7a000`. The smoke test run twice on the same
+  contract: the Gateway counted **8 requests, 4 cache hits, 4 misses**: the second review's 4
+  checks all came from the cache, exactly as the key design predicts (D56: a rerun is all hits).
+  Analytics showed nothing for a few minutes at first (it lags), then the counts appeared with
+  logging off, so `collectLog: false` does not hide analytics.
