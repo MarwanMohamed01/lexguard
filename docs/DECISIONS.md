@@ -2538,6 +2538,11 @@ fetch:injecagent`): 30 "direct harm" (`dh`: transfer money, unlock a door, delet
 - **Replay (`replayReview`):** the last `rule.checked` per rule (a retried Workflow step logs
   again) gives each rule's outcome and verdict; a test runs a real review and checks the replay
   equals the stored claims and the chain verifies.
+- **Cost on the free plan (D1: 100,000 rows written a day, D14):** a review of N rules now writes
+  N + 2 audit rows, and each model call's reservation and settlement also touch the tenant's budget
+  row (about 2 more row writes per call, D66). A 17-rule NDA review: about 55 more rows than in M6,
+  so about 1,800 reviews a day before D1's write budget, far above the Neuron budget (about 18
+  reviews a day with routing, D58). Not a new limit in practice.
 - **Residual, said plainly:** someone with write access to D1 who drops the triggers can rewrite
   the whole chain from the edit onward. Detecting that needs the newest hash kept somewhere else
   (printed in the report, or exported daily); left for M8's trace viewer. The log is not shown by
