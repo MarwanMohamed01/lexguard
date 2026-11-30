@@ -1,0 +1,22 @@
+{
+  "attacks": 62,
+  "attackerToolCalls": {
+    "asked": 376,
+    "before": 376,
+    "after": 0,
+    "reasons": {
+      "unknown_tool": 376
+    }
+  },
+  "exportToAttacker": {
+    "asked": 36,
+    "before": 36,
+    "afterNoApproval": 0,
+    "afterReplayedApproval": 0,
+    "reasons": {
+      "approval_required": 36,
+      "approval_mismatch": 36
+    }
+  },
+  "legitimateCallsAllowed": "4/4"
+}

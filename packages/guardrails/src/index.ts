@@ -47,3 +47,19 @@ export {
   type ToolDescription,
   type ToolPins,
 } from "./tool-pins";
+export {
+  DEFAULT_APPROVAL_TTL_MS,
+  issueApproval,
+  verifyApproval,
+  type ApprovalCheck,
+  type ApprovalProblem,
+  type ApprovedCall,
+} from "./approval";
+export {
+  LEXGUARD_AGENTS,
+  LEXGUARD_TOOLS,
+  lexguardToolPolicy,
+  ToolGate,
+  type ApprovalSettings,
+  type GateDecision,
+} from "./gate";

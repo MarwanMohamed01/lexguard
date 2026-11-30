@@ -37,7 +37,7 @@ https://github.com/MarwanMohamed01/lexguard (public).
 
 ## Resume here (M7 in progress, unattended run started 2026-11-30 13:10 UTC)
 
-**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); step 3 done (D61); step 4 done (D62); working on **step 5** (tool policy and approvals, T7).
+**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); step 3 done (D61); step 4 done (D62); step 5 done (D63); working on **step 6** (abuse limits, T15/T16).
 Each finished step is ticked in the plan with its decision number.
 
 Time-bound task inside this run (do not forget it if the chat restarts):
@@ -73,7 +73,7 @@ production model (gemma-4) on the same attacks within the shared Neuron ledger.
    "shall not:" lead-in no longer false alarms; measured on data not used for tuning.
 4. ✅ MCP tool-schema pinning (T8, D62: 417 poisoned listings, 417 calls before, 0 after): a client that hashes each tool's name, description and schema,
    refuses a changed tool (rug pull), committed pins checked against the real rulebook server.
-5. Tool policy and human approval (T7, T1): Lexguard's real agent grants (readers have no tools),
+5. ✅ Tool policy and human approval (T7, T1; D63: 376 attacker-tool calls and 36 exports, 0 through the gate): Lexguard's real agent grants (readers have no tools),
    signed single-use approvals for risky actions, a test that document text cannot change which
    rules or steps run.
 6. Abuse limits (T15, T16): per-tenant daily Neuron share, a kill switch, a per-job call cap
