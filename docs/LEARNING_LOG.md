@@ -765,4 +765,11 @@ was worth it.**
 
 ### Quiz score
 
-- End of M6: _not taken yet_ (questions in `docs/QUIZ_M6.md`; record the score here).
+- End of M6 (2026-11-30): **5/8**. Right: why the Gateway default key never hits (nonce), what is in
+  our key, objective routing signals, the oracle ceiling, re-checking a cached answer. Missed:
+  - **Routing to gpt-oss-20b did not just match always-small, it was worse** (0.649-0.680 vs
+    0.692): the second model was no better, so its re-reads replaced some right answers too.
+  - **The risky-words guard is about meaning, not speed**: shall vs shall not, two vs five years
+    look 95% alike to word overlap.
+  - **Near-duplicates across NDAs were almost non-existent** (0 hits at every threshold, best
+    similarity 0.11); the cache pays off on reruns, not across contracts.
