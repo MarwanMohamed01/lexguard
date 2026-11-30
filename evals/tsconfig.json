@@ -17,6 +17,7 @@
     "vitest.baselines.config.ts",
     "vitest.injection.config.ts",
     "vitest.checker.config.ts",
-    "vitest.m6.config.ts"
+    "vitest.m6.config.ts",
+    "vitest.redteam.config.ts"
   ]
 }

@@ -38,8 +38,16 @@ import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloud
 import { NonRetryableError } from "cloudflare:workflows";
 import { z } from "zod";
 import {
+  DEFAULT_LIMITS,
+  limitsFrom,
+  remainingNeurons,
+  reserveNeurons,
+  settleStatements,
+  type BudgetLimits,
+  type BudgetRefusal,
+} from "./budget";
+import {
   actualNeurons,
-  DAILY_EXTRACT_NEURONS,
   estimateNeurons,
   EXTRACT_MODEL,
   MAX_OUTPUT_TOKENS,
@@ -102,6 +110,8 @@ export interface ReviewServices {
   today(): string;
   /** Embeddings and Vectorize for hybrid search; without them, keyword search only. */
   search?: SearchServices | undefined;
+  /** Daily caps and the kill switch (D66); default: the built-in caps, switch off. */
+  limits?: BudgetLimits | undefined;
 }
 
 const OWNS = `EXISTS (SELECT 1 FROM documents
@@ -112,7 +122,7 @@ const superseded = () => new NonRetryableError("a newer review job owns this doc
 export type ReviewOutcome =
   | { skipped: true }
   | { superseded: true }
-  | { failed: "daily_budget" }
+  | { failed: BudgetRefusal }
   | { rules: number; verified: number; rejected: number; failedAnswers: number; neurons: number };
 
 async function markReviewFailed(db: D1Database, owner: readonly string[], code: string) {
@@ -158,7 +168,7 @@ export function sectionsFromChunks(
   return opened;
 }
 
-type RuleResult = { budget: true } | { budget: false; outcome: string; neurons: number };
+type RuleResult = { budget: BudgetRefusal } | { budget: false; outcome: string; neurons: number };
 
 export async function runReview(
   db: D1Database,
@@ -243,30 +253,22 @@ export async function runReview(
           );
         const day = services.today();
         // One atomic reservation per model call, settled with the real cost afterwards.
+        // The account's and this tenant's day both have to cover each call (D66).
+        const limits = services.limits ?? DEFAULT_LIMITS;
+        // An object, so the type checker sees the change made inside reserve().
+        const refusal: { reason: BudgetRefusal | null } = { reason: null };
         const reserve = async (estimate: number) => {
-          const [, reserved] = await db.batch([
-            db
-              .prepare("INSERT OR IGNORE INTO neuron_budget (day, neurons) VALUES (?, 0)")
-              .bind(day),
-            db
-              .prepare(
-                "UPDATE neuron_budget SET neurons = neurons + ? WHERE day = ? AND neurons + ? <= ?",
-              )
-              .bind(estimate, day, estimate, DAILY_EXTRACT_NEURONS),
-          ]);
-          return reserved?.meta.changes === 1;
+          refusal.reason = await reserveNeurons(db, tenantId, day, estimate, limits);
+          return refusal.reason === null;
         };
         const settle = (estimate: number, actual: number) =>
-          db
-            .prepare("UPDATE neuron_budget SET neurons = max(0, neurons + ?) WHERE day = ?")
-            .bind(actual - estimate, day)
-            .run();
+          db.batch(settleStatements(db, tenantId, day, actual - estimate));
 
         const routing = services.routing;
         if (routing === undefined) {
           const nonce = services.nonce();
           const estimate = estimateNeurons(buildCheckPrompt(rulePrompt, texts, nonce));
-          if (!(await reserve(estimate))) return { budget: true };
+          if (!(await reserve(estimate))) return { budget: refusal.reason ?? "daily_budget" };
           const call: { completion: Completion | null } = { completion: null };
           result = await checkRule(
             rulePrompt,
@@ -321,16 +323,11 @@ export async function runReview(
             nonce: () => services.nonce(),
             // The atomic reservation inside the call is the real guard; this only avoids
             // asking for a call that cannot be paid for.
-            canAfford: async (_tier, worst) => {
-              const row = await db
-                .prepare("SELECT neurons FROM neuron_budget WHERE day = ?")
-                .bind(day)
-                .first<{ neurons: number }>();
-              return (row?.neurons ?? 0) + worst <= DAILY_EXTRACT_NEURONS;
-            },
+            canAfford: async (_tier, worst) =>
+              worst <= (await remainingNeurons(db, tenantId, day, limits)),
           });
           if (!routed.result.ok) {
-            if (budget.refused) return { budget: true };
+            if (budget.refused) return { budget: refusal.reason ?? "daily_budget" };
             // Every call threw (provider down): let the Workflow step retry, as one model does.
             const first = routed.calls[0]?.error;
             if (first != null && routed.calls.every((c) => c.error !== null)) {
@@ -459,11 +456,17 @@ export async function runReview(
             })),
             loaded.chars,
           );
-          const counts = { budget: false, verified: 0, rejected: 0, failed: 0, neurons: 0 };
+          const counts = {
+            budget: null as BudgetRefusal | null,
+            verified: 0,
+            rejected: 0,
+            failed: 0,
+            neurons: 0,
+          };
           for (const ruleId of rules) {
             const r = await checkOne(ruleId, sections);
-            if (r.budget) {
-              counts.budget = true;
+            if (r.budget !== false) {
+              counts.budget = r.budget;
               break;
             }
             counts.neurons += r.neurons;
@@ -479,23 +482,22 @@ export async function runReview(
     for (let i = 0; i < loaded.rules.length; i += RULES_PER_STEP)
       groups.push(loaded.rules.slice(i, i + RULES_PER_STEP));
     const totals = { verified: 0, rejected: 0, failedAnswers: 0, neurons: 0 };
-    let outOfBudget = false;
-    for (let g = 0; g < groups.length && !outOfBudget; g += REVIEW_PARALLEL) {
+    let outOfBudget: BudgetRefusal | null = null;
+    for (let g = 0; g < groups.length && outOfBudget === null; g += REVIEW_PARALLEL) {
       const batch = groups.slice(g, g + REVIEW_PARALLEL);
       const results = await Promise.all(batch.map((rules, k) => groupStep(rules, g + k)));
       for (const r of results) {
-        if (r.budget) outOfBudget = true;
+        if (r.budget !== null) outOfBudget = r.budget;
         totals.verified += r.verified;
         totals.rejected += r.rejected;
         totals.failedAnswers += r.failed;
         totals.neurons += r.neurons;
       }
     }
-    if (outOfBudget) {
-      const marked = await step.do("mark budget", STEP, () =>
-        markReviewFailed(db, owner, "daily_budget"),
-      );
-      return marked ? { failed: "daily_budget" } : { superseded: true };
+    if (outOfBudget !== null) {
+      const code = outOfBudget;
+      const marked = await step.do("mark budget", STEP, () => markReviewFailed(db, owner, code));
+      return marked ? { failed: code } : { superseded: true };
     }
 
     await step.do("finish", STEP, async () => {
@@ -551,6 +553,7 @@ export function reviewServices(env: Env): ReviewServices {
     nonce: () => crypto.randomUUID().replaceAll("-", ""),
     today: () => new Date().toISOString().slice(0, 10),
     search: { embed: workersAiEmbedder(env.AI), vectors: vectorIndex(env) },
+    limits: limitsFrom(env),
   };
 }
 

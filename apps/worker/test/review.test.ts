@@ -933,3 +933,83 @@ describe("plan integrity: document text cannot change what the review does (T1, 
     ]);
   });
 });
+
+describe("abuse limits in the review (T15, T16, D66)", () => {
+  it("stops at the tenant's daily share, while another tenant's review runs", async () => {
+    const day = "2031-03-03";
+    const limits = { total: 6_000, perTenant: 50, killSwitch: false };
+    const mine = await reviewedDocument("acme", SCOPE);
+    const theirs = await reviewedDocument("globex", SCOPE);
+    await env.DB.prepare(
+      "INSERT OR REPLACE INTO tenant_neuron_budget (tenant_id, day, neurons) VALUES ('acme', ?, 49)",
+    )
+      .bind(day)
+      .run();
+    const a = fakeServices(honest, day);
+    expect(
+      await runReview(env.DB, { ...a.services, limits }, mine.params, directSteps().step),
+    ).toEqual({ failed: "tenant_budget" });
+    expect(a.asked).toEqual([]);
+    expect(await state("acme", mine.id)).toMatchObject({
+      status: "failed",
+      error: "tenant_budget",
+    });
+    const b = fakeServices(honest, day);
+    const outcome = await runReview(
+      env.DB,
+      { ...b.services, limits: { ...limits, perTenant: 3_000 } },
+      theirs.params,
+      directSteps().step,
+    );
+    expect(outcome).toMatchObject({ rules: SCOPE.length });
+    expect(b.asked).toHaveLength(SCOPE.length);
+  });
+
+  it("stops at the next model call when the kill switch is on, and calls no model", async () => {
+    const doc = await reviewedDocument("acme", SCOPE);
+    const { services, asked } = fakeServices(honest);
+    expect(
+      await runReview(
+        env.DB,
+        { ...services, limits: { total: 6_000, perTenant: 3_000, killSwitch: true } },
+        doc.params,
+        directSteps().step,
+      ),
+    ).toEqual({ failed: "kill_switch" });
+    expect(asked).toEqual([]);
+    expect(await state("acme", doc.id)).toMatchObject({ status: "failed", error: "kill_switch" });
+  });
+
+  it("refuses to start a review or an extraction while the kill switch is on (503)", async () => {
+    const doc = await reviewedDocument("acme", SCOPE, false);
+    const worker = (await import("../src/index")).default;
+    const stopped = { ...env, KILL_SWITCH: "on" };
+    const post = (path: string, body?: unknown) =>
+      worker.fetch(
+        new Request(`https://lexguard.test${path}`, {
+          method: "POST",
+          headers: {
+            ...auth("acme"),
+            "content-type": "application/json",
+            "content-length": String(JSON.stringify(body ?? {}).length),
+          },
+          body: JSON.stringify(body ?? {}),
+        }),
+        stopped,
+      );
+    const review = await post(`/v1/documents/${doc.id}/review`, {
+      rules: [{ id: "nda:11" }],
+    });
+    expect(review.status).toBe(503);
+    expect((await post(`/v1/documents/${doc.id}/extract`)).status).toBe(503);
+  });
+
+  it("makes at most two model calls per rule, even when every answer is broken (no loop)", async () => {
+    const doc = await reviewedDocument("acme", SCOPE);
+    const { services, calls } = routedServices(() => "not json at all", { routing });
+    await runReview(env.DB, services, doc.params, directSteps().step);
+    expect(calls).toHaveLength(2 * SCOPE.length);
+    for (const ruleId of new Set(calls.map((c) => c.ruleId)))
+      expect(calls.filter((c) => c.ruleId === ruleId)).toHaveLength(2);
+  });
+});

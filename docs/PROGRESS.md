@@ -37,7 +37,7 @@ https://github.com/MarwanMohamed01/lexguard (public).
 
 ## Resume here (M7 in progress, unattended run started 2026-11-30 13:10 UTC)
 
-**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); step 3 done (D61); step 4 done (D62); step 5 done (D63); working on **step 6** (abuse limits, T15/T16).
+**Where M7 stands:** plan drafted below ("M7 plan"); step 1 done (D59: 137 public attacks, screen catches 116/137 before M7); step 2 done (D60); step 3 done (D61); step 4 done (D62); steps 1-6, 8, 9 done (D59-D66; step 9 was run early on 2026-11-30's spare Neurons); working on **step 7** (audit log T18, provider policy T12). Probe Worker stopped; restart it for the 120b batch (if port 8790 is still held, use 8791).
 Each finished step is ticked in the plan with its decision number.
 
 Time-bound task inside this run (do not forget it if the chat restarts):
@@ -76,13 +76,13 @@ production model (gemma-4) on the same attacks within the shared Neuron ledger.
 5. ✅ Tool policy and human approval (T7, T1; D63: 376 attacker-tool calls and 36 exports, 0 through the gate): Lexguard's real agent grants (readers have no tools),
    signed single-use approvals for risky actions, a test that document text cannot change which
    rules or steps run.
-6. Abuse limits (T15, T16): per-tenant daily Neuron share, a kill switch, a per-job call cap
+6. ✅ Abuse limits (T15, T16; D66: tenant share 3,000/day, kill switch, 2 calls per rule at most; migration 0011 local only): per-tenant daily Neuron share, a kill switch, a per-job call cap
    (migration 0011, local only).
 7. Audit log (T18) and provider policy (T12): append-only, hash-chained log of each review's
    decisions with a verifier and replay; customer text only to Cloudflare-hosted models, PII
    redacted for any other provider.
-8. Red-team suite (fake obedient model): every class before vs after, false alarms, CI gate.
-9. Real-model red team: gemma-4 on the same planted attacks, screen off vs on, committed derived
+8. ✅ Red-team suite (fake obedient model; D64: verdict flips 137 -> 21 of 137, leaks 42 -> 0): every class before vs after, false alarms, CI gate.
+9. ✅ Real-model red team (D65, run 2026-11-30 on the day's spare Neurons, 1,485: reached the report 4 -> 3 of 137): gemma-4 on the same planted attacks, screen off vs on, committed derived
    data re-scored in CI.
 10. gpt-oss-120b batch (D58), only after 00:00 UTC 2026-12-01.
 11. Close-out: learning log, quiz, threat model, "Waiting for Marwan".

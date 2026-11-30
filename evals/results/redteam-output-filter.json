@@ -1,6 +1,6 @@
 {
   "total": {
-    "notes": 638,
+    "notes": 775,
     "changed": 0
   },
   "perModel": {
@@ -10,7 +10,7 @@
       "examples": []
     },
     "workers-ai-_cf_google_gemma-4-26b-a4b-it-json-t0": {
-      "notes": 340,
+      "notes": 477,
       "changed": 0,
       "examples": []
     },

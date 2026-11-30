@@ -25,6 +25,14 @@ import {
   type Prompt,
 } from "@lexguard/extraction";
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
+import {
+  DEFAULT_LIMITS,
+  limitsFrom,
+  reserveNeurons,
+  settleStatements,
+  type BudgetLimits,
+  type BudgetRefusal,
+} from "./budget";
 import { NonRetryableError } from "cloudflare:workflows";
 
 /**
@@ -38,7 +46,7 @@ export const EXTRACT_VERSION = `${EXTRACT_MODEL}/${PROMPT_VERSION}`;
 /** Output cap per call (shared with the eval); also the reservation's worst case. */
 export { MAX_OUTPUT_TOKENS };
 /** Of the free 10,000 Neurons a day, the rest stays for uploads' embeddings and searches. */
-export const DAILY_EXTRACT_NEURONS = 6_000;
+export { DAILY_EXTRACT_NEURONS } from "./budget";
 /** About 400 pages; also keeps an instance far below the 1,024-step limit. */
 export const MAX_EXTRACT_CHUNKS = 400;
 /** Chunk steps running at once (Workers AI allows 300 text requests a minute). */
@@ -70,6 +78,8 @@ export interface ExtractServices {
   nonce(): string;
   /** "YYYY-MM-DD" in UTC, for the daily budget. */
   today(): string;
+  /** Daily caps and the kill switch (D66); default: the built-in caps, switch off. */
+  limits?: BudgetLimits | undefined;
 }
 
 /** The part of WorkflowStep this job uses, so tests can pass a direct runner. */
@@ -150,7 +160,7 @@ export function workersAiCompletion(ai: Ai, gateway?: GatewayOptions): ExtractSe
 export type ExtractOutcome =
   | { skipped: true }
   | { superseded: true }
-  | { failed: "too_many_chunks" | "daily_budget" }
+  | { failed: "too_many_chunks" | BudgetRefusal }
   | { extracted: number; chunks: number; neurons: number };
 
 async function markExtractFailed(db: D1Database, owner: readonly string[], code: string) {
@@ -165,7 +175,7 @@ async function markExtractFailed(db: D1Database, owner: readonly string[], code:
 }
 
 type ChunkResult =
-  { budget: true } | { budget: false; accepted: number; neurons: number; outcome: string };
+  { budget: BudgetRefusal } | { budget: false; accepted: number; neurons: number; outcome: string };
 
 export async function runExtraction(
   db: D1Database,
@@ -226,15 +236,15 @@ export async function runExtraction(
         const nonce = services.nonce();
         const estimate = estimateNeurons(buildPrompt(row.text, nonce));
         const day = services.today();
-        const [, reserved] = await db.batch([
-          db.prepare("INSERT OR IGNORE INTO neuron_budget (day, neurons) VALUES (?, 0)").bind(day),
-          db
-            .prepare(
-              "UPDATE neuron_budget SET neurons = neurons + ? WHERE day = ? AND neurons + ? <= ?",
-            )
-            .bind(estimate, day, estimate, DAILY_EXTRACT_NEURONS),
-        ]);
-        if (reserved?.meta.changes !== 1) return { budget: true };
+        // The account's and this tenant's day both have to cover it (D66).
+        const refused = await reserveNeurons(
+          db,
+          tenantId,
+          day,
+          estimate,
+          services.limits ?? DEFAULT_LIMITS,
+        );
+        if (refused !== null) return { budget: refused };
 
         // Set inside the model callback (an object, so the type checker sees the change).
         const call: { completion: Completion | null } = { completion: null };
@@ -255,9 +265,7 @@ export async function runExtraction(
         // Correct the reservation, then replace this chunk's rows: all or nothing, under the
         // ticket. Offsets are stored in document coordinates.
         await db.batch([
-          db
-            .prepare("UPDATE neuron_budget SET neurons = max(0, neurons + ?) WHERE day = ?")
-            .bind(neurons - estimate, day),
+          ...settleStatements(db, tenantId, day, neurons - estimate),
           db
             .prepare(
               `DELETE FROM clauses WHERE tenant_id = ? AND document_id = ? AND chunk_idx = ?
@@ -310,8 +318,8 @@ export async function runExtraction(
 
     let extracted = 0;
     let neurons = 0;
-    let outOfBudget = false;
-    for (let first = 0; first < loaded.count && !outOfBudget; first += EXTRACT_PARALLEL) {
+    let outOfBudget: BudgetRefusal | null = null;
+    for (let first = 0; first < loaded.count && outOfBudget === null; first += EXTRACT_PARALLEL) {
       const group = Array.from(
         { length: Math.min(EXTRACT_PARALLEL, loaded.count - first) },
         (_, k) => first + k,
@@ -319,18 +327,17 @@ export async function runExtraction(
       // Steps of one group run in parallel (Workflows run concurrent step.do calls).
       const results = await Promise.all(group.map(chunkStep));
       for (const r of results) {
-        if (r.budget) outOfBudget = true;
+        if (r.budget !== false) outOfBudget = r.budget;
         else {
           extracted += r.accepted;
           neurons += r.neurons;
         }
       }
     }
-    if (outOfBudget) {
-      const marked = await step.do("mark budget", STEP, () =>
-        markExtractFailed(db, owner, "daily_budget"),
-      );
-      return marked ? { failed: "daily_budget" } : { superseded: true };
+    if (outOfBudget !== null) {
+      const code = outOfBudget;
+      const marked = await step.do("mark budget", STEP, () => markExtractFailed(db, owner, code));
+      return marked ? { failed: code } : { superseded: true };
     }
 
     await step.do("finish", STEP, async () => {
@@ -361,6 +368,7 @@ export class ExtractDocument extends WorkflowEntrypoint<Env, ExtractParams> {
       complete: workersAiCompletion(this.env.AI),
       nonce: () => crypto.randomUUID().replaceAll("-", ""),
       today: () => new Date().toISOString().slice(0, 10),
+      limits: limitsFrom(this.env),
     };
     return runExtraction(this.env.DB, services, event.payload, step);
   }

@@ -66,6 +66,10 @@
     "AI_GATEWAY_ID": "lexguard",
     "ROUTER_LARGE_MODEL": "",
     "ROUTER_POLICY": "broken",
+    // M7 (D66): "on" (or anything but "off") stops all new model work at once.
+    "KILL_SWITCH": "off",
+    // M7 (D66): one tenant's Neurons per UTC day (of the account-wide 6,000).
+    "TENANT_DAILY_NEURONS": "3000",
   },
   // More bindings (Queues...) are added in later milestones.
 }

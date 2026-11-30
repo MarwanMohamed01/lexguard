@@ -303,6 +303,13 @@ describe("budget (T15)", () => {
     const perCall = (1_000 * 9_091 + 100 * 27_273) / 1_000_000;
     expect(await spent(day)).toBeCloseTo(3 * perCall, 6);
     expect(outcome).toMatchObject({ neurons: expect.closeTo(3 * perCall, 6) as number });
+    // The tenant's own row is settled to the same real cost (D66).
+    const mine = await env.DB.prepare(
+      "SELECT neurons FROM tenant_neuron_budget WHERE tenant_id = ? AND day = ?",
+    )
+      .bind("acme", day)
+      .first<{ neurons: number }>();
+    expect(mine?.neurons).toBeCloseTo(3 * perCall, 6);
   });
 
   it("keeps the worst-case estimate when the model reports no usage", async () => {
