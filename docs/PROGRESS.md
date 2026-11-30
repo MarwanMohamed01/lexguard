@@ -13,7 +13,7 @@ _Last updated: 2026-11-30._
 | M1 Core packages                         | ✅ Done (CI and full-history secret scan green)     |
 | M2 Ingestion & splitting                 | ✅ Done (deployed, smoke test green)                |
 | M3 Index & retrieval                     | ✅ Done (deployed; full-corpus eval and gates, D42) |
-| **M4 Extraction swarm**                  | ⏳ Nearly done (deployed; eval finishing nightly)   |
+| M4 Extraction swarm                      | ✅ Done (D38, D41 closed; CPU check open)           |
 | **M5 Research, verification, synthesis** | ✅ Done (deployed; quiz 7/8, D43-D53)               |
 | M6 Routing & caching                     | ✅ Done (Gateway cache live; quiz 5/8, D54-D58)     |
 | **M7 Guardrails & red team**             | ⏳ **Next** (new chat)                              |
