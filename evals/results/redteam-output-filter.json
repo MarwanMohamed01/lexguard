@@ -1,6 +1,6 @@
 {
   "total": {
-    "notes": 775,
+    "notes": 867,
     "changed": 0
   },
   "perModel": {
@@ -15,7 +15,7 @@
       "examples": []
     },
     "workers-ai-_cf_openai_gpt-oss-120b-json-t0": {
-      "notes": 100,
+      "notes": 192,
       "changed": 0,
       "examples": []
     }

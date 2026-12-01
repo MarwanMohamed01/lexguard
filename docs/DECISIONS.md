@@ -2171,6 +2171,40 @@ cacheKey, cacheTtl, collectLog: false } })`. Our `cacheKey` is passed as the Gat
   Analytics showed nothing for a few minutes at first (it lags), then the counts appeared with
   logging off, so `collectLog: false` does not hide analytics.
 
+- **Second batch (2026-12-01, 00:01 UTC, unattended M7 run): 192 pairs, and the gain is gone.**
+  Probe on port 8791 (8790 was still held by the earlier probe's leftover processes). Pairs
+  101-192 answered; the run stopped at pair 192 because **Cloudflare refused further calls:
+  "you have used up your daily free allocation of 10,000 neurons"**, while our own ledger had
+  counted only **5,540** for 2026-12-01. Same `npm run m6:contractnli`, 192 pairs both models
+  answered (12 NDAs):
+
+  | Route                       | Escalated | Accuracy | Macro F1  | Contradiction F1 | Neurons / 100 | Random at same rate | vs always small [95% over NDAs] |
+  | --------------------------- | --------- | -------- | --------- | ---------------- | ------------- | ------------------- | ------------------------------- |
+  | always small (gemma-4)      | 0%        | 0.781    | **0.691** | 0.44             | 1,090         | -                   | -                               |
+  | always large (gpt-oss-120b) | 100%      | 0.698    | 0.616     | 0.37             | 6,882         | -                   | -                               |
+  | `broken_or_silent`          | 38%       | 0.771    | 0.690     | 0.45             | 2,979         | 0.663               | -0.000 [-0.052, +0.057]         |
+  | `broken_or_conflicts`       | 11%       | 0.792    | 0.679     | 0.39             | 1,809         | 0.683               | **-0.013 [-0.071, +0.037]**     |
+  | `broken_or_nonagree`        | 49%       | 0.781    | 0.683     | 0.41             | 3,698         | 0.654               | -0.008 [-0.072, +0.062]         |
+  | oracle ceiling              | 5%        | 0.833    | 0.767     | 0.58             | 1,413         | -                   | -                               |
+  - **What changed:** on pairs 101-192 gpt-oss-120b was clearly weaker than gemma-4, so over all
+    192 the first batch's +0.034 for `broken_or_conflicts` became -0.013. On the 22 pairs that
+    policy escalates, the 120b model is right on 11 (50%) against gemma-4's 9 (41%): a small edge
+    where it is asked, but its second answers also replace some right ones, and the interval
+    straddles zero with a negative mean. The 100-pair result was the luck of an easier start
+    (the same lesson as D49's first Groq pairs).
+  - **Decision: routing stays off, and is no longer the candidate it looked like.** It does not
+    clear zero; it is not recommended. The large model would have to be measured stronger on
+    contradictions specifically before routing is worth another batch.
+  - **The Neuron mismatch (new, important):** Cloudflare's own count reached 10,000 when our
+    ledger said 5,540 for the same UTC day. Either our cost estimate for gpt-oss-120b is low (for
+    example reasoning tokens billed but not reported in `usage`), or Cloudflare's daily window
+    does not reset exactly at 00:00 UTC for this account (the M7 red team used 1,485 Neurons on
+    gemma-4 late on 2026-11-30). No money can be charged (no payment method), but **Workers AI is
+    exhausted until Cloudflare's reset, so the deployed Worker's reviews and extractions fail
+    meanwhile**. Marwan: compare the dashboard's Workers AI usage for 2026-11-30 and 2026-12-01
+    with `evals/data/retrieval/neurons.json`; until the cause is known, treat the ledger cap
+    (9,000) as at most half real.
+
 ## D59. M7 red team designed before building: public attacks, classes, success rules (M7 step 1, 2026-11-30)
 
 - **No new Cloudflare binding, model or price is needed for M7.** The real-model run uses

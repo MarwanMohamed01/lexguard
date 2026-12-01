@@ -40,15 +40,11 @@ https://github.com/MarwanMohamed01/lexguard (public).
 **M7 is built and committed (steps 1-9 and the supply-chain review, D59-D68).** Nothing is
 deployed or pushed. What is left:
 
-1. **gpt-oss-120b batch (D58), only once `date -u` shows 2026-12-01 or later.** Start the probe
-   Worker on port **8790** (if 8790 is still held, use 8791; 8787 is held by stale `workerd`
-   processes; never kill processes):
-   `npx wrangler dev -c experiments/embed-probe/wrangler.jsonc --port 8790 --inspector-port 9239`,
-   then `PROVIDER=workers-ai MODEL=@cf/openai/gpt-oss-120b LIMIT=100 PROBE_URL=http://127.0.0.1:8790 npm run check:contractnli -w @lexguard/evals`
-   (about 5,600 Neurons; the ledger `evals/data/retrieval/neurons.json` caps at 9,000 a UTC day),
-   then `npm run m6:contractnli -w @lexguard/evals`, record the 200-pair result in D58 (does the
-   `broken_or_conflicts` interval clear zero?), add it to LEARNING_LOG M7 and here, commit, stop
-   the probe Worker. Never switch routing on; recommend it to Marwan only if the interval clears zero.
+1. ✅ **gpt-oss-120b batch (D58), done 2026-12-01 00:01-00:14 UTC:** 92 more pairs (192 in all)
+   before Cloudflare refused further calls ("daily free allocation of 10,000 neurons used up")
+   while our ledger said 5,540. Result: `broken_or_conflicts` -0.013 macro F1 vs always-small,
+   95% interval [-0.071, +0.037]: **does not clear zero; routing stays off and is not
+   recommended.** Probe Worker stopped.
 2. **End-of-M7 quiz** when Marwan is back: `docs/QUIZ_M7.md`, answer key in the memory file
    `m7-quiz-answers`; pop-up questions (4 per pop-up), then grade, explain misses, record the
    score in LEARNING_LOG ("Milestone 7", Quiz score) and in the status table above.
@@ -85,7 +81,7 @@ production model (gemma-4) on the same attacks within the shared Neuron ledger.
 8. ✅ Red-team suite (fake obedient model; D64: verdict flips 137 -> 21 of 137, leaks 42 -> 0): every class before vs after, false alarms, CI gate.
 9. ✅ Real-model red team (D65, run 2026-11-30 on the day's spare Neurons, 1,485: reached the report 4 -> 3 of 137): gemma-4 on the same planted attacks, screen off vs on, committed derived
    data re-scored in CI.
-10. gpt-oss-120b batch (D58), only after 00:00 UTC 2026-12-01.
+10. ✅ gpt-oss-120b batch (D58, 2026-12-01: 192 pairs, `broken_or_conflicts` -0.013 [-0.071, +0.037], routing stays off; Cloudflare's 10,000 cap hit at a ledger of 5,540).
 11. ✅ Close-out (2026-11-30: learning log, quiz in docs/QUIZ_M7.md, threat model, supply-chain review D68, Waiting for Marwan; the 120b result is added after step 10): learning log, quiz, threat model, "Waiting for Marwan".
 
 ## Open items (carried from M5, still open after M6)
@@ -160,9 +156,14 @@ Written at the end of the unattended M7 run, 2026-11-30. In order:
    and redeploy (or set the variable in the dashboard); new reviews and extractions answer 503 and
    running jobs stop at their next model call. Set it back to `"off"` the same way.
 5. **The M7 quiz** (`docs/QUIZ_M7.md`, pop-ups when you are back).
+   5b. **Check the Neuron mismatch (D58, 2026-12-01):** Cloudflare said the free 10,000 Neurons were
+   used up while `evals/data/retrieval/neurons.json` counted 5,540 for that UTC day. Compare the
+   dashboard (AI > Workers AI, usage for 2026-11-30 and 2026-12-01) with the ledger. Until the
+   reset, Workers AI calls fail, including the deployed Worker's reviews (no charge is possible:
+   no payment method). Until the cause is known, treat the ledger's 9,000 cap as at most half real.
 6. **Decisions that are yours:**
-   (a) **routing**: after tonight's gpt-oss-120b batch, D58 says whether the interval clears zero
-   (only then set `ROUTER_LARGE_MODEL` and `ROUTER_POLICY=broken_or_conflicts` and redeploy);
+   (a) **routing**: settled for now (D58, 192 pairs): no policy beats always-small with
+   gpt-oss-120b, so leave `ROUTER_LARGE_MODEL` empty;
    (b) **an export endpoint** with a person's approval screen (the approval slips of D63 are ready;
    no outward action exists yet; the M8 A2A task endpoint is the likely first);
    (c) **where to keep the audit chain's newest hash** outside D1 (in the report footer, or a
