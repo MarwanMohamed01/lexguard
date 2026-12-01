@@ -16,17 +16,18 @@ _Last updated: 2026-11-30._
 | M4 Extraction swarm                      | ✅ Done (D38, D41 closed; CPU check open)           |
 | **M5 Research, verification, synthesis** | ✅ Done (deployed; quiz 7/8, D43-D53)               |
 | M6 Routing & caching                     | ✅ Done (Gateway cache live; quiz 5/8, D54-D58)     |
-| **M7 Guardrails & red team**             | ✅ Built (D59-D68; not deployed; quiz pending)      |
-| M8 A2A & observability                   | Not started                                         |
+| M7 Guardrails & red team                 | ✅ Done (deployed; quiz 4/8, D59-D68)               |
+| **M8 A2A & observability**               | ⏳ **Next** (new chat)                              |
 | M9 Evals in CI & write-up                | Not started                                         |
 
-Deployed Worker: https://lexguard.marwan-dev.workers.dev, version `cdd7a000` (2026-11-30: M6, migration 0010, AI Gateway `lexguard` cache on, routing off; smoke test twice: 8 Gateway requests, 4 cache hits, D57; before: `41e1d114`, 2026-11-26: M5 review
+Deployed Worker: https://lexguard.marwan-dev.workers.dev, version `4b436c9d` (2026-12-01: M7, migrations
+0011-0012, per-tenant share 3,000, kill switch off, audit log; before: `cdd7a000`, 2026-11-30: M6, migration 0010, AI Gateway `lexguard` cache on, routing off; smoke test twice: 8 Gateway requests, 4 cache hits, D57; before: `41e1d114`, 2026-11-26: M5 review
 pipeline with the instruction screen, migrations 0008-0009, D53; before: `bcca83bf`, Workflow `lexguard-review-document`, D52; before: `b2acbd6c` with the
 private `TenantAuth` entrypoint, D47; before that: `ce4c803b`, 2026-11-25:
 M2 ingestion + M3 indexing and search + M4 extraction: upload, status, chunking, indexing
 and extraction Workflows, `POST /v1/documents/:id/search`, `POST .../extract`,
 `GET .../clauses`; smoke test `scripts/smoke.mjs`, D23/D32/D41). Cloudflare resources: D1
-`lexguard` (migrations 0001-0009 applied remotely), Vectorize index `lexguard-chunks` (1,024
+`lexguard` (migrations 0001-0012 applied remotely), Vectorize index `lexguard-chunks` (1,024
 dims, cosine, metadata index `doc`), Workers AI, Workflows `lexguard-chunk-document`,
 `lexguard-index-document` and `lexguard-extract-document`, secret `TENANT_KEYS`.
 
@@ -35,21 +36,28 @@ Rulebook MCP server: https://lexguard-rulebook.marwan-dev.workers.dev/mcp, versi
 `lexguard#TenantAuth`, private entrypoint `RulebookInternal`. Repo:
 https://github.com/MarwanMohamed01/lexguard (public).
 
-## Resume here (M7 built 2026-11-30; one time-bound task and the quiz left)
+## Resume here (M7 done 2026-12-01; next: M8 in a new chat)
 
-**M7 is built and committed (steps 1-9 and the supply-chain review, D59-D68).** Nothing is
-deployed or pushed. What is left:
+**M7 is finished:** built and measured (D59-D68), pushed, CI green (run 46648397265: tests, every
+M7 gate, gitleaks), migrations 0011-0012 applied remotely, Worker `4b436c9d` deployed
+2026-12-01 12:39 UTC (`/health` 200; review 401 and rulebook `/mcp` 401 without credentials),
+end-of-M7 quiz **4/8** (missed: output filter vs evidence rule, approval slip mismatch, why the
+per-tenant share, why the previous hash is inside each hash).
 
-1. ✅ **gpt-oss-120b batch (D58), done 2026-12-01 00:01-00:14 UTC:** 92 more pairs (192 in all)
-   before Cloudflare refused further calls ("daily free allocation of 10,000 neurons used up")
-   while our ledger said 5,540. Result: `broken_or_conflicts` -0.013 macro F1 vs always-small,
-   95% interval [-0.071, +0.037]: **does not clear zero; routing stays off and is not
-   recommended.** Probe Worker stopped. The dashboard later confirmed our ledger (5.54k that day):
-   the refusal is Cloudflare's enforcement, not our count (D58).
-2. **End-of-M7 quiz** when Marwan is back: `docs/QUIZ_M7.md`, answer key in the memory file
-   `m7-quiz-answers`; pop-up questions (4 per pop-up), then grade, explain misses, record the
-   score in LEARNING_LOG ("Milestone 7", Quiz score) and in the status table above.
-3. Then "Waiting for Marwan" below, and M8 (A2A & observability) in a new chat.
+Next, in order:
+
+1. **Smoke test after 00:00 UTC (01:00 Marwan's time)**, when Workers AI answers again: Marwan runs
+   `scripts/smoke.mjs` with his key as before (upload, index, extract, review a small contract,
+   check every answer). New for M7: afterwards the audit log should hold a `review.started`, one
+   `rule.checked` per rule and a `review.finished`:
+   `npx wrangler d1 execute lexguard --remote --command "SELECT seq, action, subject FROM audit_log ORDER BY seq DESC LIMIT 10"`
+   (from `apps/worker`). If a review fails with Workers AI error 4006, that is Cloudflare's daily
+   limit (D58), not the new code: wait for the next UTC day.
+2. **M8 A2A & observability** (PROJECT.md section 7): explain simply in LEARNING_LOG, plan here,
+   verify limits, design evals first. Carried in: the export endpoint with a person's approval
+   (D63 slips ready), the audit chain's newest hash kept outside D1 and shown in a trace viewer
+   (D67), the A2A task text treated like document text (T5), the rulebook server's daily
+   registration cap (D48/D66).
 
 Rules of the unattended runs: commit as Marwan with no co-author line, never push, never deploy or
 create Cloudflare resources, never read `evals/.env` or any key, no Groq.
@@ -124,8 +132,8 @@ production model (gemma-4) on the same attacks within the shared Neuron ledger.
 
 Written at the end of the unattended M7 run, 2026-11-30. In order:
 
-1. **Push** the local commits (M6 follow-ups and M7): `git push`.
-2. **Apply migrations 0011 and 0012** to the remote D1 (0011: each tenant's daily Neuron share;
+1. ✅ (2026-12-01) **Push** the local commits (M6 follow-ups and M7): `git push`.
+2. ✅ (2026-12-01) **Apply migrations 0011 and 0012** to the remote D1 (0011: each tenant's daily Neuron share;
    0012: the append-only audit log). The new Worker code needs both, so apply them before the
    deploy:
 
@@ -134,7 +142,7 @@ Written at the end of the unattended M7 run, 2026-11-30. In order:
    npx wrangler d1 migrations apply lexguard --remote
    ```
 
-3. **Deploy the Worker** (M7: output filter, folded screen with context, per-tenant share of
+3. ✅ (2026-12-01, version `4b436c9d`) **Deploy the Worker** (M7: output filter, folded screen with context, per-tenant share of
    3,000 Neurons a day, kill switch off, audit log; new vars `KILL_SWITCH` = `off` and
    `TENANT_DAILY_NEURONS` = `3000` come from `wrangler.jsonc`):
 
@@ -156,7 +164,7 @@ Written at the end of the unattended M7 run, 2026-11-30. In order:
 4. **Kill switch, when you need it:** set `"KILL_SWITCH": "on"` in `apps/worker/wrangler.jsonc`
    and redeploy (or set the variable in the dashboard); new reviews and extractions answer 503 and
    running jobs stop at their next model call. Set it back to `"off"` the same way.
-5. **The M7 quiz** (`docs/QUIZ_M7.md`, pop-ups when you are back).
+5. ✅ **The M7 quiz**: 4/8 (2026-12-01).
    5b. ✅ **Neuron mismatch checked (2026-12-01):** the dashboard shows exactly our ledger (5.54k for
    12-01), so our counting is right; Cloudflare's limit enforcement refused calls anyway (still at
    12:20 UTC, D58). Expect Workers AI, including the deployed Worker, to work again from the next

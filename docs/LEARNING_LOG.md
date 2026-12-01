@@ -977,3 +977,23 @@ InjecAgent 62 = 137, none used for tuning):
   fine until a test forged an edit and re-linked the next event.
 - **Closures hide changes from the type checker.** A flag set inside a callback looked "always
   false" to TypeScript; holding it in an object (or reading it through a function) fixed the lint.
+
+### Quiz score
+
+- End of M7 (2026-12-01): **4/8**. Right: why a fake always-obedient model (it tests the locks), why
+  InjecAgent was not used for tuning (held-out data), strict tool pinning (any change refuses every
+  call), what the real gemma-4 did (no obedience, 4 distracted verdicts, no leak). Missed:
+  - **Q2, the output filter, not the evidence rule, stopped every address in the note (42 -> 0).**
+    The evidence rule judges the QUOTES a claim rests on; the address sits in the model's NOTE, a
+    different field, which only the output filter reads. Alone, the evidence rule left 12 of 42.
+  - **Q5, the approval slip is refused as a mismatch.** The slip is signed over tenant, tool and a
+    hash of the exact arguments; a different recipient is a different hash, so it never matches.
+    The output filter only cleans the model's note in a report; it plays no part in whether a tool
+    call is allowed.
+  - **Q6, the per-tenant share protects the other tenants.** The free Neurons are one pot per
+    account per day; without a share, one tenant or one stolen key could empty it and stop
+    everyone (T15). It has nothing to do with caching.
+  - **Q7, the previous hash must be inside each event's hash** because otherwise a forger can edit
+    event 2, re-hash it, change event 3's "previous" field to the new hash, and event 3's own hash
+    would still check out. With the link inside the hash, changing event 3's link breaks event 3,
+    then 4, and so on. (Tenants are kept apart by having one chain each, not by the hash.)
