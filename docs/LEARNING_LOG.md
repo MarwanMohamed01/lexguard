@@ -942,7 +942,9 @@ InjecAgent 62 = 137, none used for tuning):
 - **gpt-oss-120b routing, 192 pairs (D58, run 2026-12-01):** the hopeful +0.034 from the first
   100 pairs became -0.013 (interval [-0.071, +0.037]). **Failed** to clear zero: routing stays off.
   On the way Cloudflare stopped the run at its 10,000-Neuron daily cap while our own ledger said
-  5,540: our cost count for that model, or our idea of when Cloudflare's day starts, is wrong.
+  5,540. The dashboard then showed exactly 5.54k for that day: **our count is right**; Cloudflare's
+  limit check simply does not follow the day its own dashboard shows (a tiny call was still refused
+  at 12:20 UTC).
 - **Supply chain:** deployed dependencies 0 audit findings; dev findings 13 -> 5 (two minor
   upgrades); the 5 left are in the local eval viewer, accepted with reason (D68).
 - **Tests:** 864 -> **999** (guardrails 88 -> 168, worker 195 -> 218, evals 173 -> 187, trace 24 ->

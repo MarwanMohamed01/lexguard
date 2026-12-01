@@ -44,7 +44,8 @@ deployed or pushed. What is left:
    before Cloudflare refused further calls ("daily free allocation of 10,000 neurons used up")
    while our ledger said 5,540. Result: `broken_or_conflicts` -0.013 macro F1 vs always-small,
    95% interval [-0.071, +0.037]: **does not clear zero; routing stays off and is not
-   recommended.** Probe Worker stopped.
+   recommended.** Probe Worker stopped. The dashboard later confirmed our ledger (5.54k that day):
+   the refusal is Cloudflare's enforcement, not our count (D58).
 2. **End-of-M7 quiz** when Marwan is back: `docs/QUIZ_M7.md`, answer key in the memory file
    `m7-quiz-answers`; pop-up questions (4 per pop-up), then grade, explain misses, record the
    score in LEARNING_LOG ("Milestone 7", Quiz score) and in the status table above.
@@ -156,11 +157,10 @@ Written at the end of the unattended M7 run, 2026-11-30. In order:
    and redeploy (or set the variable in the dashboard); new reviews and extractions answer 503 and
    running jobs stop at their next model call. Set it back to `"off"` the same way.
 5. **The M7 quiz** (`docs/QUIZ_M7.md`, pop-ups when you are back).
-   5b. **Check the Neuron mismatch (D58, 2026-12-01):** Cloudflare said the free 10,000 Neurons were
-   used up while `evals/data/retrieval/neurons.json` counted 5,540 for that UTC day. Compare the
-   dashboard (AI > Workers AI, usage for 2026-11-30 and 2026-12-01) with the ledger. Until the
-   reset, Workers AI calls fail, including the deployed Worker's reviews (no charge is possible:
-   no payment method). Until the cause is known, treat the ledger's 9,000 cap as at most half real.
+   5b. ✅ **Neuron mismatch checked (2026-12-01):** the dashboard shows exactly our ledger (5.54k for
+   12-01), so our counting is right; Cloudflare's limit enforcement refused calls anyway (still at
+   12:20 UTC, D58). Expect Workers AI, including the deployed Worker, to work again from the next
+   UTC day; run the smoke test then.
 6. **Decisions that are yours:**
    (a) **routing**: settled for now (D58, 192 pairs): no policy beats always-small with
    gpt-oss-120b, so leave `ROUTER_LARGE_MODEL` empty;

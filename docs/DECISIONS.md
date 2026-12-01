@@ -2205,6 +2205,18 @@ cacheKey, cacheTtl, collectLog: false } })`. Our `cacheKey` is passed as the Gat
     with `evals/data/retrieval/neurons.json`; until the cause is known, treat the ledger cap
     (9,000) as at most half real.
 
+- **Checked against the dashboard (Marwan, 2026-12-01 ~12:15 UTC): our ledger is right.** Workers
+  AI usage per hour (local time UTC+1): 30/11 13:00 gemma-4 593 and gpt-oss-120b 6k (our 547 and
+  5,580), 30/11 15:00 gemma-4 1k (our red team, 1,485), and **2026-12-01 in total 5.54k of 10k**,
+  exactly our 5,540. So the cost formula is correct and the 9,000 cap is real (the "at most half
+  real" warning above is withdrawn). **The refusal comes from Cloudflare's enforcement, not from
+  our count:** a 20-token gemma-4 test call at 12:20 UTC was still refused with error 4006 while
+  the dashboard showed 4.46k left. Its window does not follow the UTC day the dashboard shows,
+  and the numbers do not fit a plain rolling 24 hours either (that would have refused much
+  earlier). Working rule until Cloudflare's behaviour is clear: after a heavy day, do not start a
+  large run soon after 00:00 UTC; if a call is refused with 4006, wait for the next UTC day rather
+  than retry. No code change.
+
 ## D59. M7 red team designed before building: public attacks, classes, success rules (M7 step 1, 2026-11-30)
 
 - **No new Cloudflare binding, model or price is needed for M7.** The real-model run uses
