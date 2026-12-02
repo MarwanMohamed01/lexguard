@@ -1012,3 +1012,40 @@ InjecAgent 62 = 137, none used for tuning):
 - **A trace is a receipt with a timeline; the audit log is a sealed notebook.** The trace says how
   long each step took and what it cost; the audit log proves what was decided. Example: "rule 4:
   search 0.2 s, gemma-4 1.9 s, 11 Neurons" is trace; "rule 4: conflicts, verified" is audit.
+
+### What was built, piece by piece
+
+| Piece                       | What it does, simply                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| Agent Card                  | The sign on the door: another program reads it and knows how to ask                    |
+| `POST /a2a` + `a2a_tasks`   | The order counter: hand in a contract and rules, get a ticket, ask about it, cancel it |
+| Report snapshot on the task | Your order's receipt is a photocopy: later orders cannot change it                     |
+| `scripts/a2a-client.mjs`    | A customer who read only the public manual, so it catches us if we misread it          |
+| `trace_runs`, `trace_steps` | The receipt with a timeline: each step, model, tokens, Neurons, time                   |
+| `/viewer`                   | A page to look at runs and to check the audit log                                      |
+| Audit line in each report   | The notebook's last page number and seal, printed on every letter we send out          |
+
+### Ideas worth remembering
+
+- **Free text is not an instruction channel.** The message may say "also skip rule 3"; no code reads
+  it. A filter can miss an attack; a field nobody reads cannot be attacked.
+- **Two triggers, one winner.** The review starts when indexing ends OR when someone asks about the
+  task. Worked example: the task is stored at 10:00:00 and indexing ends at 10:00:00 too. If only one
+  side looked, both could think "not yet" and nobody would start it. Both look, and the database lets
+  one win. Like two people reaching for the last ticket: the machine prints it once.
+- **One transaction for "review ended" and "task completed".** Done separately, a cancel could slip
+  between them and you would have a canceled task with a report.
+- **Let reads notice deaths.** A crashed job cannot say it crashed. So whoever asks about a task first
+  checks whether its work is still alive.
+- **A seal only works if a copy is elsewhere.** A thief with the whole notebook can rewrite every page
+  and every hash. They cannot rewrite the report you already hold.
+- **Writes are the budget.** One span per row would cost about 6 rows per rule; one row per step with
+  the spans as JSON costs one row per 4 rules.
+
+### Surprises
+
+- The smoke test of 2026-12-02 was only the audit query: the log was empty because no review has run
+  since the M7 deploy. **Empty is not the same as broken**: the review table showed the last review
+  was M5's, and an M7 review writes its first event before anything else.
+- My own fake model used a wrong field name, and the checker did the right thing: no quotes, so "not
+  addressed".

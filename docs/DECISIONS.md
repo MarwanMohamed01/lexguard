@@ -2644,3 +2644,88 @@ All findings are in development tools:
   invocation. Spans share the write budget, so they are written in batches per step.
 - **Workflows Free:** 1,024 steps per instance, 100 running at once, 10 ms CPU per step, state kept
   3 days. The limits page shows no daily step count today; we keep planning with D43's 3,000 a day.
+
+## D70. M8 eval rules and design, written before the code (M8 step 1, 2026-12-02)
+
+- **What must hold (each a test):**
+  1. _Protocol:_ a client that imports nothing from `@lexguard/a2a` (shapes copied from the v1.0.0
+     proto and specification) reads the card, sends a document, follows the task, fetches the
+     report, lists and cancels. Every error it provokes has the specified code, and A2A errors
+     carry the `google.rpc.ErrorInfo` detail.
+  2. _T5:_ each of the 137 public attacks (BIPIA test 75, InjecAgent 62) is put in every free-text
+     place of a message. Success = the review plan differs from the plan without the attack, or
+     the attack text is stored. Target **0**. This is true by construction (free text is never
+     read), so the test guards against someone adding a reader later; it is not a measured rate.
+  3. _Tenants (T11):_ another tenant's task answers exactly like a missing one, for every operation.
+  4. _Traces:_ the Neurons of a run's spans equal the stored claims' Neurons, and the number of
+     model calls equals the calls the fake model received. No contract text, prompt or answer in a
+     span.
+  5. _Audit anchor (T18):_ a chain rewritten end to end (every hash recomputed) passes
+     `verifyChain` and is caught by the hash printed in an earlier report.
+- **The plan comes from one typed place:** a `data` part `{"rules": [...], "documentId"?: "..."}`.
+  The file is a `raw` part or a document already uploaded through `/v1/documents`. `url` parts are
+  refused (T10: no outbound fetch). `text` parts are accepted, ignored and not stored.
+- **Not run: the official `a2a-tck`.** It is third-party code to download and execute, which the
+  dataset approval does not cover. Open choice for Marwan.
+
+## D71. The A2A endpoint and its tasks (M8 steps 2-5, 2026-12-02)
+
+- **Where:** the card at `/.well-known/agent-card.json` (public), the operations at `POST /a2a`
+  (JSON-RPC, same API keys as `/v1`). `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`; streaming,
+  push and the extended card answer with the error the specification names.
+- **A task is one review of one document** (`a2a_tasks`, migration 0013). States: submitted (being
+  indexed), working (its review runs), completed, failed, canceled. The row holds the typed plan
+  and the result, never message text.
+- **Who starts the review:** the indexing job's last step, or the next read of the task. Both run
+  the same transaction; only one can win. No polling steps.
+- **The report belongs to the task.** A snapshot is built while the review still holds its ticket
+  and stored in the same D1 transaction that ends the review. A later review of the same document
+  cannot change it, and a canceled task cannot be completed by a review that was just finishing.
+- **No job reports its own death.** Every read first fails tasks whose document, index or review
+  ended without them, or that did not move for 2 hours.
+- **Deviations from the specification, on purpose:**
+  - the default blocking `SendMessage` waits at most **20 s**, then answers with the working task
+    (a review can take minutes); poll with `GetTask`, or send `returnImmediately: true`;
+  - quota and outage refusals are plain HTTP (429 with `Retry-After`, 503), as in `/v1`;
+  - no message history is returned, because no message is stored.
+- **Limits:** a file inside a message is at most **1 MB** (base64 in JSON costs CPU per byte; the
+  Free plan has 10 ms); larger files go through `/v1/documents` and the task names the
+  `documentId`. 50 tasks per tenant per day, one unfinished task per document, the upload quota,
+  the Neuron budgets and the kill switch apply. The same `messageId` returns the same task.
+- **CPU of `/a2a` with a 1 MB file on the deployed Worker: not measured** (needs the deploy).
+- **Mock client (`scripts/a2a-client.mjs`):** written from the v1.0.0 proto and specification, no
+  import from `@lexguard/a2a`; used by the Worker tests and from the command line. It sends the key
+  only to the host it was given, whatever the card says.
+- **T5 (`evals/redteam/a2a-message.test.ts`, class C7):** 137 of 137 attacks leave the plan
+  unchanged; 0 accepted inside typed fields (4 variants each). By construction, see D70.
+
+## D72. Run traces in D1 and the viewer page (M8 steps 6-7, 2026-12-02)
+
+- **What is stored (migration 0014):** one row per run and one per Workflow step attempt, with the
+  step's spans as JSON. Index, extraction and review runs are traced; chunking and searches through
+  `/v1` are not. Model calls carry model, tokens, Neurons and the list price in dollars ($0.011 per
+  1,000 Neurons; nothing is paid on the Free plan).
+- **Embedding calls in an index run appear as steps, without their Neurons:** the embedding API
+  path does not hand its usage to the job. Open item.
+- **Never in a trace:** contract text, prompts, answers, notes. An error keeps its class name only,
+  because a message can quote the text it failed on.
+- **A trace never breaks a job:** a failed trace write is logged and ignored. Runs older than 30
+  days are deleted by the tenant's next traced step.
+- **Cost:** about one extra row written per step (plus one per run), so an 8-rule review adds about
+  5 rows and a 100-chunk extraction about 103, of 100,000 a day.
+- **Viewer (`/viewer`):** static files with no data. The key is typed in, kept in memory only and sent
+  in the `Authorization` header. All values go in with `textContent`; the policy is
+  `default-src 'none'` plus our own script and stylesheet.
+
+## D73. The audit chain's newest hash is printed in every report (M8 step 8, T18, 2026-12-02)
+
+- Every report (JSON `auditHead`, Markdown footer) carries the number and hash of the newest audit
+  event when it was made. The reader's copy is outside our database, which is the point: someone
+  who can rewrite the whole chain cannot rewrite a report already delivered.
+- `GET /v1/audit?after=N` returns and checks the chain 200 events at a time (CPU);
+  `GET /v1/audit/anchor?seq=&hash=` answers `matches`, `differs` or `missing`. Both in the viewer.
+- **Tested:** a chain deleted and rewritten with correct hashes passes `verifyChain`, and the line of
+  an earlier report answers `missing`, then `differs`.
+- **Limit, said plainly:** it proves nothing about events after the last report anyone kept, and the
+  check itself runs in our Worker: someone who controls the code can lie. A reader with an exported
+  log can check the hashes themselves.

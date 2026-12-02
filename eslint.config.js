@@ -10,6 +10,8 @@ export default defineConfig(
       "**/dist/",
       "**/worker-configuration.d.ts",
       "evals/.evalite/",
+      // Types of a plain .mjs script; checked by the Worker's tsc, which imports it.
+      "scripts/*.d.mts",
     ],
   },
   js.configs.recommended,
@@ -42,6 +44,9 @@ export default defineConfig(
         URL: "readonly",
         fetch: "readonly",
         Buffer: "readonly",
+        TextEncoder: "readonly",
+        crypto: "readonly",
+        setTimeout: "readonly",
       },
     },
   },

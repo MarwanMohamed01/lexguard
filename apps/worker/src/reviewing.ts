@@ -34,9 +34,11 @@ import {
   type TierModel,
 } from "@lexguard/router";
 import { chunkedText, verifyClaim, type Claim } from "@lexguard/verifier";
+import type { SpanHandle } from "@lexguard/trace";
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
 import { z } from "zod";
+import { completeTaskStatement, taskOfReview } from "./a2a-tasks";
 import { appendAudit } from "./audit";
 import {
   DEFAULT_LIMITS,
@@ -59,7 +61,9 @@ import {
   type GatewayOptions,
   type StepRunner,
 } from "./extraction";
+import { storedReport, type ReviewedDocument } from "./report-store";
 import { hybridTopChunks, type SearchServices } from "./search";
+import { tracedCall, tracedStep, type RunInfo } from "./traces";
 import { vectorIndex, workersAiEmbedder } from "./indexing";
 
 export const REVIEW_MODEL = EXTRACT_MODEL;
@@ -179,9 +183,13 @@ export async function runReview(
 ): Promise<ReviewOutcome> {
   const { tenantId, documentId, jobId } = params;
   const owner = [tenantId, documentId, jobId] as const;
+  const run: RunInfo = { tenantId, jobId, documentId, kind: "review" };
+  /** A Workflow step whose work is recorded as a trace step (D72). */
+  const traced = <T>(name: string, work: (span: SpanHandle) => Promise<T>) =>
+    step.do(name, STEP, () => tracedStep(db, run, name, work));
 
   try {
-    const loaded = await step.do("load", STEP, async () => {
+    const loaded = await traced("load", async () => {
       const doc = await db
         .prepare(
           `SELECT review_scope AS scope, chars, indexed_chunks AS chunks FROM documents
@@ -207,7 +215,28 @@ export async function runReview(
     });
     if (loaded === null) return { skipped: true };
 
-    const checkOne = async (ruleId: string, sections: Section[]): Promise<RuleResult> => {
+    const checkOne = async (
+      ruleId: string,
+      sections: Section[],
+      span: SpanHandle,
+    ): Promise<RuleResult> => {
+      // Every model call of this rule, recorded with its real tokens and Neurons.
+      const complete: ReviewServices["complete"] = (prompt, hint) =>
+        tracedCall(span, "model_call", "check", async (call) => {
+          const model = hint?.model ?? REVIEW_MODEL;
+          const price = NEURON_PRICES[model] ?? MODEL_PRICE_FALLBACK;
+          call.set("rule", ruleId);
+          call.set("model", model);
+          const answer = await services.complete(prompt, hint);
+          if (answer.inputTokens !== null && answer.outputTokens !== null)
+            call.recordModelUsage({
+              model,
+              inputTokens: answer.inputTokens,
+              outputTokens: answer.outputTokens,
+            });
+          call.set("neurons", actualNeurons(answer, estimateNeurons(prompt, price), price));
+          return answer;
+        });
       const book = RULEBOOKS.get(ruleId.slice(0, ruleId.indexOf(":")));
       const rule = book === undefined ? undefined : getRule(book, ruleId);
       if (book === undefined || rule === undefined)
@@ -215,15 +244,18 @@ export async function runReview(
       const rulePrompt = { id: ruleId, text: ruleText(book, rule) };
       const query = `${rule.title} ${rulePrompt.text}`;
 
-      const { top } = await hybridTopChunks(
-        db,
-        services.search,
-        tenantId,
-        documentId,
-        loaded.chunks,
-        query,
-        CHUNKS_PER_RULE,
-      );
+      const { top } = await tracedCall(span, "tool_call", "search", (call) => {
+        call.set("rule", ruleId);
+        return hybridTopChunks(
+          db,
+          services.search,
+          tenantId,
+          documentId,
+          loaded.chunks,
+          query,
+          CHUNKS_PER_RULE,
+        );
+      });
       const { results: rows } = await db
         .prepare(
           `SELECT idx, start_offset AS start, text FROM chunks
@@ -282,7 +314,7 @@ export async function runReview(
             rulePrompt,
             texts,
             async (prompt) => {
-              call.completion = await services.complete(prompt, {
+              call.completion = await complete(prompt, {
                 cacheKey: await keyFor(REVIEW_MODEL),
               });
               return call.completion.text;
@@ -306,7 +338,7 @@ export async function runReview(
                 budget.refused = true;
                 throw new Error("daily_budget");
               }
-              const completion = await services.complete(prompt, {
+              const completion = await complete(prompt, {
                 model,
                 cacheKey: await keyFor(model),
               });
@@ -460,14 +492,22 @@ export async function runReview(
             neurons: Math.round(neurons * 100) / 100,
           },
         });
+      span
+        .child("decision", "rule checked", {
+          rule: ruleId,
+          outcome,
+          verdict: claim?.verdict ?? null,
+          passages: passages.length,
+          withheld,
+        })
+        .end();
       return { budget: false, outcome, neurons };
     };
 
     const groupStep = (rules: string[], index: number) =>
-      step.do(
+      traced(
         `rules ${String(index * RULES_PER_STEP + 1)}-${String(index * RULES_PER_STEP + rules.length)}`,
-        STEP,
-        async () => {
+        async (span) => {
           // Headings of every chunk (no text), to resolve section references.
           const { results: heads } = await db
             .prepare(
@@ -491,7 +531,7 @@ export async function runReview(
             neurons: 0,
           };
           for (const ruleId of rules) {
-            const r = await checkOne(ruleId, sections);
+            const r = await checkOne(ruleId, sections, span);
             if (r.budget !== false) {
               counts.budget = r.budget;
               break;
@@ -523,7 +563,7 @@ export async function runReview(
     }
     if (outOfBudget !== null) {
       const code = outOfBudget;
-      const marked = await step.do("mark budget", STEP, async () => {
+      const marked = await traced("mark budget", async () => {
         const ok = await markReviewFailed(db, owner, code);
         if (ok)
           await appendAudit(db, tenantId, {
@@ -537,16 +577,26 @@ export async function runReview(
       return marked ? { failed: code } : { superseded: true };
     }
 
-    await step.do("finish", STEP, async () => {
-      const result = await db
+    await traced("finish", async () => {
+      // An A2A task waiting for this review keeps its own copy of the report, made while this job
+      // still holds the ticket, and is completed in the transaction that ends the review (D71).
+      const report = (await taskOfReview(db, tenantId, documentId, jobId))
+        ? await reportSnapshot(db, owner)
+        : null;
+      const end = db
         .prepare(
           `UPDATE documents SET review_status = 'reviewed', review_job = NULL,
              review_version = ?, review_error = NULL
            WHERE tenant_id = ? AND id = ? AND review_job = ? AND review_status = 'reviewing'`,
         )
-        .bind(REVIEW_VERSION, ...owner)
-        .run();
-      if (result.meta.changes !== 1) throw superseded();
+        .bind(REVIEW_VERSION, ...owner);
+      const now = new Date().toISOString();
+      const [result] = await db.batch(
+        report === null
+          ? [end]
+          : [end, completeTaskStatement(db, tenantId, jobId, documentId, report, now)],
+      );
+      if (result?.meta.changes !== 1) throw superseded();
       await appendAudit(db, tenantId, {
         actor: "review-workflow",
         action: "review.finished",
@@ -570,6 +620,23 @@ export async function runReview(
     if (!failed) return { superseded: true };
     throw error;
   }
+}
+
+async function reportSnapshot(
+  db: D1Database,
+  owner: readonly [string, string, string],
+): Promise<string> {
+  const [tenantId, documentId] = owner;
+  const doc = await db
+    .prepare(
+      `SELECT filename, chars, page_starts AS pageStarts, review_scope AS scope FROM documents
+       WHERE tenant_id = ? AND id = ? AND review_job = ? AND review_status = 'reviewing'`,
+    )
+    .bind(...owner)
+    .first<Omit<ReviewedDocument, "version">>();
+  if (doc === null) throw superseded();
+  const version = REVIEW_VERSION;
+  return JSON.stringify((await storedReport(db, tenantId, documentId, { ...doc, version })).report);
 }
 
 /** A saved answer holds contract-derived text: keep it a day, no longer. */

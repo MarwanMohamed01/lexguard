@@ -37,6 +37,9 @@ import {
 } from "@lexguard/retrieval";
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
+import { startWaitingTask } from "./a2a-tasks";
+import { limitsFrom } from "./budget";
+import { tracedStep, type RunInfo } from "./traces";
 import { z } from "zod";
 
 export const EMBEDDING_MODEL = "@cf/baai/bge-m3";
@@ -146,8 +149,12 @@ export async function runIndexing(
   const owner = [tenantId, documentId, jobId] as const;
   const scope = ftsScopeMatch({ tenant: ftsScopeToken(tenantId), doc: ftsScopeToken(documentId) });
 
+  const run: RunInfo = { tenantId, jobId, documentId, kind: "index" };
+  const traced = <T>(name: string, work: () => Promise<T>) =>
+    step.do(name, STEP, () => tracedStep(db, run, name, work));
+
   try {
-    const loaded = await step.do("load", STEP, async () => {
+    const loaded = await traced("load", async () => {
       const doc = await db
         .prepare(
           `SELECT indexed_chunks AS previous,
@@ -225,7 +232,7 @@ export async function runIndexing(
     }
 
     for (const [i, batch] of loaded.batches.entries()) {
-      await step.do(`embed ${String(i + 1)}`, STEP, async () => {
+      await traced(`embed ${String(i + 1)}`, async () => {
         const { results } = await db
           .prepare(
             `SELECT idx, text FROM chunks
@@ -251,7 +258,7 @@ export async function runIndexing(
       });
     }
 
-    await step.do("keywords", STEP, async () => {
+    await traced("keywords", async () => {
       // Delete-then-insert in one batch (one transaction), so a retry never duplicates rows.
       // Not checked through meta.changes: FTS5 counts its shadow tables there (D28); the
       // finish step's ticket check catches a job that lost its ticket.
@@ -277,7 +284,7 @@ export async function runIndexing(
     if (lastBatch?.[0] !== undefined) {
       const probe = vectorId(documentId, lastBatch[0]);
       for (let attempt = 1; !searchable && attempt <= SEARCHABLE_CHECKS; attempt++) {
-        searchable = await step.do(`searchable ${String(attempt)}`, STEP, async () => {
+        searchable = await traced(`searchable ${String(attempt)}`, async () => {
           try {
             const { matches } = await services.vectors.queryById(probe, {
               topK: 1,
@@ -297,7 +304,7 @@ export async function runIndexing(
       }
     }
 
-    await step.do("finish", STEP, async () => {
+    await traced("finish", async () => {
       // Not confirmed after 5 minutes: indexed anyway (keyword search works, and the vectors
       // will arrive), but the delay is recorded rather than hidden.
       const result = await db
@@ -329,6 +336,25 @@ export class IndexDocument extends WorkflowEntrypoint<Env, IndexParams> {
       embed: workersAiEmbedder(this.env.AI),
       vectors: vectorIndex(this.env),
     };
-    return runIndexing(this.env.DB, services, event.payload, step);
+    const outcome = await runIndexing(this.env.DB, services, event.payload, step);
+    // An A2A task may be waiting for this document (D71). Its review starts here; if this step
+    // fails for good, the next poll of the task starts it instead.
+    if ("indexed" in outcome) {
+      const { tenantId, documentId } = event.payload;
+      await step.do("start a2a task", STEP, () =>
+        startWaitingTask(
+          this.env.DB,
+          tenantId,
+          documentId,
+          limitsFrom(this.env).killSwitch
+            ? undefined
+            : async (params) => {
+                await this.env.REVIEW_DOCUMENT.create({ id: params.jobId, params });
+              },
+          new Date().toISOString(),
+        ),
+      );
+    }
+    return outcome;
   }
 }

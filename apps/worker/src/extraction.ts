@@ -24,6 +24,7 @@ import {
   workersAiChatInput,
   type Prompt,
 } from "@lexguard/extraction";
+import type { SpanHandle } from "@lexguard/trace";
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import {
   DEFAULT_LIMITS,
@@ -33,6 +34,7 @@ import {
   type BudgetLimits,
   type BudgetRefusal,
 } from "./budget";
+import { tracedCall, tracedStep, type RunInfo } from "./traces";
 import { NonRetryableError } from "cloudflare:workflows";
 
 /**
@@ -185,9 +187,12 @@ export async function runExtraction(
 ): Promise<ExtractOutcome> {
   const { tenantId, documentId, jobId } = params;
   const owner = [tenantId, documentId, jobId] as const;
+  const run: RunInfo = { tenantId, jobId, documentId, kind: "extract" };
+  const traced = <T>(name: string, work: (span: SpanHandle) => Promise<T>) =>
+    step.do(name, STEP, () => tracedStep(db, run, name, work));
 
   try {
-    const loaded = await step.do("load", STEP, async () => {
+    const loaded = await traced("load", async () => {
       const doc = await db
         .prepare(
           `SELECT (SELECT COUNT(*) FROM chunks c
@@ -221,7 +226,7 @@ export async function runExtraction(
     }
 
     const chunkStep = (idx: number) =>
-      step.do(`chunk ${String(idx)}`, STEP, async (): Promise<ChunkResult> => {
+      traced(`chunk ${String(idx)}`, async (span): Promise<ChunkResult> => {
         const row = await db
           .prepare(
             `SELECT start_offset AS start, text FROM chunks
@@ -251,8 +256,20 @@ export async function runExtraction(
         const result = await extractClauses(
           row.text,
           async (prompt) => {
-            call.completion = await services.complete(prompt);
-            return call.completion.text;
+            const answer = await tracedCall(span, "model_call", "extract", async (model) => {
+              model.set("model", EXTRACT_MODEL);
+              const completion = await services.complete(prompt);
+              if (completion.inputTokens !== null && completion.outputTokens !== null)
+                model.recordModelUsage({
+                  model: EXTRACT_MODEL,
+                  inputTokens: completion.inputTokens,
+                  outputTokens: completion.outputTokens,
+                });
+              model.set("neurons", actualNeurons(completion, estimate));
+              return completion;
+            });
+            call.completion = answer;
+            return answer.text;
           },
           { nonce },
         );
@@ -340,7 +357,7 @@ export async function runExtraction(
       return marked ? { failed: code } : { superseded: true };
     }
 
-    await step.do("finish", STEP, async () => {
+    await traced("finish", async () => {
       const result = await db
         .prepare(
           `UPDATE documents SET extract_status = 'extracted', extract_job = NULL,

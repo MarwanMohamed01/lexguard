@@ -92,3 +92,44 @@ export function replayReview(
   }
   return out;
 }
+
+/** The newest event's number and hash: what a report prints (T18, D73). */
+export const auditHead = (db: D1Database, tenantId: string) =>
+  db
+    .prepare("SELECT seq, hash FROM audit_log WHERE tenant_id = ? ORDER BY seq DESC LIMIT 1")
+    .bind(tenantId)
+    .first<{ seq: number; hash: string }>();
+
+/** Events per page: about 200 hashes fit in the 10 ms of CPU a request has. */
+export const AUDIT_PAGE = 200;
+
+/**
+ * One page of the chain after event `after`, checked against the event before it. Checking every
+ * page in turn checks the whole chain: each page starts from the hash the previous one verified.
+ */
+export async function auditPage(db: D1Database, tenantId: string, after: number) {
+  const { results } = await db
+    .prepare(
+      `SELECT seq, at, actor, action, subject, details, prev, hash FROM audit_log
+       WHERE tenant_id = ? AND seq >= ? ORDER BY seq LIMIT ?`,
+    )
+    .bind(tenantId, after, AUDIT_PAGE + 1)
+    .all<Omit<AuditEvent, "details"> & { details: string }>();
+  const rows = results.map((r) => ({
+    ...r,
+    details: JSON.parse(r.details) as Record<string, AuditValue>,
+  }));
+  const previous = after === 0 ? undefined : rows[0];
+  if (after > 0 && previous?.seq !== after) return null; // no such event to continue from
+  const events = (after === 0 ? rows : rows.slice(1)).slice(0, AUDIT_PAGE);
+  return { events, check: await verifyChain(events, previous) };
+}
+
+/** Whether event `seq` still has the hash a report printed. */
+export async function checkAnchor(db: D1Database, tenantId: string, seq: number, hash: string) {
+  const row = await db
+    .prepare("SELECT hash FROM audit_log WHERE tenant_id = ? AND seq = ?")
+    .bind(tenantId, seq)
+    .first<{ hash: string }>();
+  return row === null ? "missing" : row.hash === hash ? "matches" : "differs";
+}

@@ -7,24 +7,12 @@
 // The request carries the scope and the policy per rule because what is good depends on the
 // side the reviewer represents (D51): a discloser forbids "only technical information".
 // Reviews are started on request: they spend the shared daily Neurons (T15).
-import { buildReport, renderMarkdown } from "@lexguard/report";
-import { getRule, ruleText } from "@lexguard/rulebook";
-import {
-  chunkedText,
-  type Claim,
-  type Problem,
-  type ResolvedReference,
-  type VerifiedClaim,
-} from "@lexguard/verifier";
+import { renderMarkdown } from "@lexguard/report";
+import { getRule } from "@lexguard/rulebook";
 import { z } from "zod";
 import { getDocument } from "./documents";
-import {
-  MAX_REVIEW_RULES,
-  RULEBOOKS,
-  REVIEW_VERSION,
-  type ReviewParams,
-  type Scope,
-} from "./reviewing";
+import { storedReport } from "./report-store";
+import { MAX_REVIEW_RULES, RULEBOOKS, type ReviewParams, type Scope } from "./reviewing";
 import { MAX_BODY_BYTES } from "./search";
 import { readExactly } from "./upload";
 
@@ -48,6 +36,27 @@ const ruleExists = (id: string) => {
   const book = RULEBOOKS.get(id.slice(0, id.indexOf(":")));
   return book !== undefined && getRule(book, id) !== undefined;
 };
+
+/** Known, distinct rules only. Shared by the review endpoint and A2A tasks. */
+export function checkScope(
+  rules: readonly { id: string; policy: "require" | "forbid" }[],
+):
+  | { ok: true; scope: Scope }
+  | { ok: false; error: "unknown_rules"; rules: string[] }
+  | { ok: false; error: "duplicate_rules" } {
+  const ids = rules.map((r) => r.id);
+  const unknown = ids.filter((r) => !ruleExists(r));
+  if (unknown.length > 0) {
+    // Rule IDs are not echoed back verbatim beyond the known pattern: only valid-looking ones.
+    return {
+      ok: false,
+      error: "unknown_rules",
+      rules: unknown.filter((r) => /^[a-z]+:[0-9()a-z/-]{1,30}$/.test(r)),
+    };
+  }
+  if (new Set(ids).size !== ids.length) return { ok: false, error: "duplicate_rules" };
+  return { ok: true, scope: rules.map((r) => ({ ruleId: r.id, policy: r.policy })) };
+}
 
 export async function handleReview(
   request: Request,
@@ -73,21 +82,16 @@ export async function handleReview(
   }
   const parsed = ReviewRequest.safeParse(body);
   if (!parsed.success) return Response.json({ error: "invalid_request" }, { status: 400 });
-  const ids = parsed.data.rules.map((r) => r.id);
-  const unknown = ids.filter((r) => !ruleExists(r));
-  // Rule IDs are not echoed back verbatim beyond the known pattern: only valid-looking ones.
-  if (unknown.length > 0) {
+  const checked = checkScope(parsed.data.rules);
+  if (!checked.ok) {
     return Response.json(
-      {
-        error: "unknown_rules",
-        rules: unknown.filter((r) => /^[a-z]+:[0-9()a-z/-]{1,30}$/.test(r)),
-      },
+      checked.error === "unknown_rules"
+        ? { error: checked.error, rules: checked.rules }
+        : { error: checked.error },
       { status: 400 },
     );
   }
-  if (new Set(ids).size !== ids.length)
-    return Response.json({ error: "duplicate_rules" }, { status: 400 });
-  const scope: Scope = parsed.data.rules.map((r) => ({ ruleId: r.id, policy: r.policy }));
+  const { scope } = checked;
 
   const document = await getDocument(db, tenantId, id);
   if (document === null) return notFound();
@@ -142,22 +146,6 @@ async function reviewState(db: D1Database, tenantId: string, id: string) {
     .first<{ status: string | null; version: string | null; error: string | null }>();
 }
 
-const Offsets = z.object({ start: z.number().int(), end: z.number().int() });
-const EvidenceList = z.array(Offsets.extend({ chunk: z.number().int() }));
-
-interface ClaimRow {
-  rule_id: string;
-  outcome: string;
-  verdict: "agrees" | "conflicts" | "silent" | null;
-  evidence: string;
-  rule_quote: string | null;
-  reason: string | null;
-  refs: string;
-  problems: string;
-  neurons: number;
-  withheld: number;
-}
-
 export async function handleReport(
   db: D1Database,
   tenantId: string,
@@ -191,88 +179,9 @@ export async function handleReport(
       { status: 409 },
     );
   }
-  const scope = z
-    .array(z.object({ ruleId: z.string(), policy: z.enum(["require", "forbid"]) }))
-    .parse(JSON.parse(doc.scope));
-  const { results: rows } = await db
-    .prepare(
-      `SELECT rule_id, outcome, verdict, evidence, rule_quote, reason, refs, problems, neurons,
-         withheld
-       FROM review_claims WHERE tenant_id = ? AND document_id = ?`,
-    )
-    .bind(tenantId, id)
-    .all<ClaimRow>();
-
-  // Evidence text is read from the chunks it points into (stored offsets only, 0008).
-  const evidenceOf = new Map(
-    rows.map((r) => [r.rule_id, EvidenceList.parse(JSON.parse(r.evidence))]),
-  );
-  const chunkIds = [...new Set([...evidenceOf.values()].flat().map((e) => e.chunk))];
-  const { results: chunks } = await db
-    .prepare(
-      `SELECT idx, start_offset AS start, text FROM chunks
-       WHERE tenant_id = ? AND document_id = ? AND idx IN (SELECT value FROM json_each(?))`,
-    )
-    .bind(tenantId, id, JSON.stringify(chunkIds))
-    .all<{ idx: number; start: number; text: string }>();
-  const byIdx = new Map(chunks.map((c) => [c.idx, c]));
-  const textAt = (e: { chunk: number; start: number; end: number }) => {
-    const c = byIdx.get(e.chunk);
-    return c === undefined ? "" : c.text.slice(e.start - c.start, e.end - c.start);
-  };
-
-  const verified: VerifiedClaim[] = [];
-  const rejected: { claim: Claim; problems: Problem[] }[] = [];
-  let failedAnswers = 0;
-  let neurons = 0;
-  let withheld = 0;
-  for (const r of rows) {
-    neurons += r.neurons;
-    withheld += r.withheld;
-    if (r.outcome !== "verified" && r.outcome !== "rejected") {
-      failedAnswers++;
-      continue;
-    }
-    const book = RULEBOOKS.get(r.rule_id.slice(0, r.rule_id.indexOf(":")));
-    const rule = book === undefined ? undefined : getRule(book, r.rule_id);
-    const quote = r.rule_quote === null ? null : Offsets.parse(JSON.parse(r.rule_quote));
-    const claim: Claim = {
-      ruleId: r.rule_id,
-      verdict: r.verdict ?? "silent",
-      evidence: (evidenceOf.get(r.rule_id) ?? []).map((e) => ({
-        start: e.start,
-        end: e.end,
-        text: textAt(e),
-      })),
-      ruleQuote:
-        quote === null || book === undefined || rule === undefined
-          ? null
-          : { ...quote, text: ruleText(book, rule).slice(quote.start, quote.end) },
-      reason: r.reason ?? "",
-    };
-    if (r.outcome === "verified") {
-      verified.push({ ...claim, references: JSON.parse(r.refs) as ResolvedReference[] });
-    } else {
-      rejected.push({ claim, problems: JSON.parse(r.problems) as Problem[] });
-    }
-  }
-
-  const pageStarts = z
-    .array(z.number().int())
-    .nullable()
-    .catch(null)
-    .parse(doc.pageStarts === null ? null : JSON.parse(doc.pageStarts));
-  const report = buildReport({
-    document: { id, title: doc.filename },
-    // Only the length and the references' slices are read: the loaded chunks hold them.
-    text: chunkedText(doc.chars, chunks),
-    ...(pageStarts === null ? {} : { pageStarts }),
-    rulebooks: RULEBOOKS,
-    scope,
-    verified,
-    rejected,
-    versions: { review: doc.version ?? REVIEW_VERSION },
-    generatedAt: new Date().toISOString(),
+  const { report, failedAnswers, neurons, withheld } = await storedReport(db, tenantId, id, {
+    ...doc,
+    scope: doc.scope,
   });
   if (format === "markdown") {
     return new Response(renderMarkdown(report), {
