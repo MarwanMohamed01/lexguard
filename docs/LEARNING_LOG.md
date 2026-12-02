@@ -1049,3 +1049,6 @@ InjecAgent 62 = 137, none used for tuning):
   was M5's, and an M7 review writes its first event before anything else.
 - My own fake model used a wrong field name, and the checker did the right thing: no quotes, so "not
   addressed".
+- Breaking the code on purpose (22 small breakages) found 5 holes in my own tests, among them the
+  upload quota on `/a2a`: the code was right, but nothing would have noticed if it went away.
+  **A guard without a test is a guard that can be deleted by accident.**

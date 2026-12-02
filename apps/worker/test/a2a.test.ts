@@ -12,7 +12,7 @@ import { handle, type AppDeps } from "../src/app";
 import { appendAudit, auditPage, checkAnchor, readAudit } from "../src/audit";
 import type { StepRunner } from "../src/extraction";
 import { runReview, type ReviewParams, type ReviewServices } from "../src/reviewing";
-import { listRuns, readRun, tracedStep, TRACE_DAYS } from "../src/traces";
+import { listRuns, readRun, tracedCall, tracedStep, TRACE_DAYS } from "../src/traces";
 import { makePdf } from "./files";
 import { TEST_KEYS } from "./fixtures";
 
@@ -206,6 +206,50 @@ describe("a task from message to report", () => {
     const b = await client.send([{ data: { ...PLAN, documentId } }], { messageId });
     expect(b.id).toBe(a.id);
     expect(started).toHaveLength(1);
+  });
+
+  it("a resent file message uploads nothing; a new one is held to the upload quota (T15)", async () => {
+    const raw = btoa(String.fromCharCode(...makePdf()));
+    const messageId = crypto.randomUUID();
+    const first = await setup("acme").client.send([{ data: PLAN }, { raw }], { messageId });
+    // The day's uploads are used up: the resend must still answer, because it uploads nothing.
+    const full = setup("acme", { uploadsPerDay: 0 });
+    const again = await full.client.send([{ data: PLAN }, { raw }], { messageId });
+    expect(again.id).toBe(first.id);
+    const fresh = await full.client.post({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "SendMessage",
+      params: {
+        message: {
+          messageId: crypto.randomUUID(),
+          role: "ROLE_USER",
+          parts: [{ data: PLAN }, { raw }],
+        },
+      },
+    });
+    expect(fresh.status).toBe(429);
+    expect(Number(fresh.headers.get("Retry-After"))).toBeGreaterThan(0);
+  });
+
+  it("a waiting task does not take a document whose /v1 review is running", async () => {
+    const { client, started, deps } = setup("acme");
+    const documentId = await addDocument("acme", false);
+    const task = await client.send([{ data: { ...PLAN, documentId } }]);
+    expect(task.status.state).toBe("TASK_STATE_SUBMITTED");
+    await env.DB.prepare(
+      `UPDATE documents SET index_status = 'indexed', review_status = 'reviewing',
+         review_job = 'v1-job' WHERE id = ?`,
+    )
+      .bind(documentId)
+      .run();
+    const at = new Date().toISOString();
+    expect(await startWaitingTask(env.DB, "acme", documentId, deps.startReview, at)).toBe(false);
+    expect(started).toEqual([]);
+    const doc = await env.DB.prepare("SELECT review_job AS job FROM documents WHERE id = ?")
+      .bind(documentId)
+      .first();
+    expect(doc).toEqual({ job: "v1-job" });
   });
 
   it("waits by default until the task ends, but not forever", async () => {
@@ -529,6 +573,19 @@ describe("traces (D72)", () => {
     const trace = await readRun(env.DB, "t-trace", run.jobId);
     expect(trace?.spans).toMatchObject([{ status: "error", error: "TypeError" }]);
 
+    // The same for a model call inside a step.
+    const call = { ...run, jobId: crypto.randomUUID() };
+    await expect(
+      tracedStep(env.DB, call, "step", (span) =>
+        tracedCall(span, "model_call", "check", () =>
+          Promise.reject(new RangeError("CONTRACT TEXT")),
+        ),
+      ),
+    ).rejects.toThrow("CONTRACT TEXT");
+    const stored = JSON.stringify(await readRun(env.DB, "t-trace", call.jobId));
+    expect(stored).toContain('"error":"RangeError"');
+    expect(stored).not.toContain("CONTRACT TEXT");
+
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const broken = {
       prepare: () => {
@@ -574,6 +631,21 @@ describe("audit log: pages and the report's anchor (T18, D73)", () => {
     expect(page?.check).toEqual({ ok: true, events: 2 });
     expect(await auditPage(env.DB, tenant, 9)).toBeNull();
     expect((await auditPage(env.DB, tenant, 5))?.events).toEqual([]);
+  });
+
+  it("a page must continue the hash of the page before it", async () => {
+    const tenant = "t-link";
+    for (let i = 0; i < 5; i++) await log(tenant, String(i));
+    // Event 3 is changed in place: page 4-5 holds together, but no longer links to it.
+    await env.DB.prepare("DROP TRIGGER audit_log_no_update").run();
+    await env.DB.prepare("UPDATE audit_log SET hash = ? WHERE tenant_id = ? AND seq = 3")
+      .bind("f".repeat(64), tenant)
+      .run();
+    await env.DB.prepare(
+      `CREATE TRIGGER audit_log_no_update BEFORE UPDATE ON audit_log
+       BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END`,
+    ).run();
+    expect((await auditPage(env.DB, tenant, 3))?.check).toMatchObject({ ok: false });
   });
 
   it("a fully rewritten chain verifies, and the line in an earlier report exposes it", async () => {

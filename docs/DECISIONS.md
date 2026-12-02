@@ -2729,3 +2729,10 @@ All findings are in development tools:
 - **Limit, said plainly:** it proves nothing about events after the last report anyone kept, and the
   check itself runs in our Worker: someone who controls the code can lie. A reader with an exported
   log can check the hashes themselves.
+- **Mutation check of M8 (D71-D73, `apps/worker/test/a2a.test.ts`):** 20 breakages plus 2
+  harmless controls (both survived, as they must). 12 were caught at once. 5 survivors were real
+  gaps and now have tests: a waiting task taking a document whose `/v1` review runs; a resent
+  file message uploading again; the upload quota on `/a2a`; a model call's error message in a
+  trace; an audit page not linked to the page before it. 3 survivors are second locks, kept on
+  purpose: completing a task checks both its state and the review's ticket (either one stops a
+  canceled task), and a trace's steps are filtered by tenant after its run already was.

@@ -3,7 +3,7 @@
 Where the project stands and how to resume. Read together with `PROJECT.md` (the spec),
 `docs/DECISIONS.md` (deviations and their reasons) and `docs/LEARNING_LOG.md`.
 
-_Last updated: 2026-12-02._
+_Last updated: 2026-12-02 (M8 built)._
 
 ## Status
 
@@ -17,8 +17,8 @@ _Last updated: 2026-12-02._
 | **M5 Research, verification, synthesis** | ✅ Done (deployed; quiz 7/8, D43-D53)               |
 | M6 Routing & caching                     | ✅ Done (Gateway cache live; quiz 5/8, D54-D58)     |
 | M7 Guardrails & red team                 | ✅ Done (deployed; quiz 4/8, D59-D68)               |
-| **M8 A2A & observability**               | ⏳ Plan drafted 2026-12-02, waiting for OK          |
-| M9 Evals in CI & write-up                | Not started                                         |
+| **M8 A2A & observability**               | ✅ Built, tested locally (D69-D73); deploy is yours |
+| M9 Evals in CI & write-up                | ⏳ Next (new chat)                                  |
 
 Deployed Worker: https://lexguard.marwan-dev.workers.dev, version `4b436c9d` (2026-12-01: M7, migrations
 0011-0012, per-tenant share 3,000, kill switch off, audit log; before: `cdd7a000`, 2026-11-30: M6, migration 0010, AI Gateway `lexguard` cache on, routing off; smoke test twice: 8 Gateway requests, 4 cache hits, D57; before: `41e1d114`, 2026-11-26: M5 review
@@ -36,33 +36,58 @@ Rulebook MCP server: https://lexguard-rulebook.marwan-dev.workers.dev/mcp, versi
 `lexguard#TenantAuth`, private entrypoint `RulebookInternal`. Repo:
 https://github.com/MarwanMohamed01/lexguard (public).
 
-## Resume here (M7 done 2026-12-01; next: M8 in a new chat)
+## Resume here (M8 built 2026-12-02; waiting for Marwan, then M9 in a new chat)
 
-**M7 is finished:** built and measured (D59-D68), pushed, CI green (run 46648397265: tests, every
-M7 gate, gitleaks), migrations 0011-0012 applied remotely, Worker `4b436c9d` deployed
-2026-12-01 12:39 UTC (`/health` 200; review 401 and rulebook `/mcp` 401 without credentials),
-end-of-M7 quiz **4/8** (missed: output filter vs evidence rule, approval slip mismatch, why the
-per-tenant share, why the previous hash is inside each hash).
+**M8 is built and tested locally, not deployed:** A2A endpoint with tasks, run traces, the viewer
+page, the audit hash in every report (D69-D73). Commits `0df1200`, `f6842ce`, `7e10cb6` and the
+close-out; nothing pushed or deployed.
 
 Next, in order:
 
-1. **Smoke test after 00:00 UTC (01:00 Marwan's time)**, when Workers AI answers again: Marwan runs
-   `scripts/smoke.mjs` with his key as before (upload, index, extract, review a small contract,
-   check every answer). New for M7: afterwards the audit log should hold a `review.started`, one
-   `rule.checked` per rule and a `review.finished`:
-   `npx wrangler d1 execute lexguard --remote --command "SELECT seq, action, subject FROM audit_log ORDER BY seq DESC LIMIT 10"`
-   (from `apps/worker`). If a review fails with Workers AI error 4006, that is Cloudflare's daily
-   limit (D58), not the new code: wait for the next UTC day.
-2. **M8 A2A & observability** (PROJECT.md section 7): explain simply in LEARNING_LOG, plan here,
-   verify limits, design evals first. Carried in: the export endpoint with a person's approval
-   (D63 slips ready), the audit chain's newest hash kept outside D1 and shown in a trace viewer
-   (D67), the A2A task text treated like document text (T5), the rulebook server's daily
-   registration cap (D48/D66).
+1. **Marwan: the list "Waiting for Marwan (M8)" below** (push, migrations 0013-0014, deploy, smoke
+   test, the A2A run with the mock client, the quiz).
+2. **M9 Evals in CI & write-up** (PROJECT.md section 7): explain simply in LEARNING_LOG, plan here,
+   design first.
 
 Rules of the unattended runs: commit as Marwan with no co-author line, never push, never deploy or
 create Cloudflare resources, never read `evals/.env` or any key, no Groq.
 
-## M8 plan (draft 2026-12-02, waiting for Marwan's OK; explain each step again before starting)
+## Waiting for Marwan (M8; nothing was pushed, applied or deployed)
+
+1. **Smoke test of M7 is still open.** On 2026-12-02 only the audit query ran; it was empty
+   because no review has run since the M7 deploy (the newest review in D1 is M5's). Run
+   `scripts/smoke.mjs` as usual (your key, hidden prompt); afterwards the audit query should list
+   `review.started`, `rule.checked` and `review.finished`.
+2. **Push:** `git push` (4 commits).
+3. **Apply migrations 0013 and 0014** (A2A tasks; traces) before the deploy:
+
+   ```powershell
+   cd C:\Users\lenovo\Desktop\Projects\lexguard\apps\worker
+   npx wrangler d1 migrations apply lexguard --remote
+   ```
+
+4. **Deploy:** `npm run deploy -w @lexguard/worker`. Then, without a key: the card at
+   `https://lexguard.marwan-dev.workers.dev/.well-known/agent-card.json` (200) and the page
+   `/viewer` (200); `/a2a` answers 401.
+5. **A2A run with the mock client** (your key in `LEXGUARD_API_KEY`, hidden prompt as for the smoke
+   test; about 30 Neurons for one rule on a small contract):
+
+   ```powershell
+   node scripts/a2a-client.mjs https://lexguard.marwan-dev.workers.dev <document-id-from-the-smoke-test> nda:11 nda:20:forbid
+   ```
+
+   It prints the task's states and the report; the report ends with the audit line. Open `/viewer`,
+   paste the key, open the run: steps, model calls, Neurons. Then "Check the whole chain", and paste
+   the report's event number and hash into the second form: it must say "Matches".
+
+6. **The M8 quiz** (`docs/QUIZ_M8.md`, multiple choice).
+7. **Decisions that are yours:**
+   (a) run the official A2A test kit (`a2aproject/a2a-tck`, Apache-2.0, Python): it means
+   downloading and running third-party code against our local Worker, so it waits for your OK;
+   (b) the open items carried from M7: export endpoint with approval, the rulebook server's
+   registration cap, rotate the API key, near-duplicate caching.
+
+## M8 plan (2026-12-02; built in one unattended run, Marwan's go-ahead)
 
 Goal: another agent can find Lexguard, send a contract, follow the task and fetch the cited report;
 and a person can see what every run did, what it cost, and whether its log was tampered with.
@@ -71,25 +96,25 @@ Starting point: `packages/a2a` (M1) is tested but the Worker does not use it, an
 `/.well-known/agent-card.json` answers 404. `packages/trace` is used in the Worker only for the
 audit chain; no run stores spans in D1 yet.
 
-1. ⏳ Limits and eval design (D69): limits checked; still to do: write the success rules below
+1. ✅ Limits and eval design (D69, D70): limits checked; the success rules below written
    before any code. A2A: every mandatory operation and error checked by a client that does not
    share our schemas (look at the official `a2a-tck` first). T5: BIPIA test + InjecAgent attacks in
    the task text, 0 changes to the rules checked or calls made. Trace: token, Neuron and step
    totals equal the stored claims and budget rows.
-2. Agent Card: `securitySchemes` (bearer key) added to `packages/a2a`, card served publicly, only
+2. ✅ Agent Card (D71): `securitySchemes` (bearer key) added to `packages/a2a`, card served publicly, only
    formats and skills that really work (the card lists `text/plain`; the upload takes PDF/DOCX).
-3. Task store and `POST /a2a`: migration 0013, JSON-RPC `SendMessage`, `GetTask`, `ListTasks`,
+3. ✅ Task store and `POST /a2a` (D71): migration 0013, JSON-RPC `SendMessage`, `GetTask`, `ListTasks`,
    `CancelTask`, same API keys, upload quota, budgets and kill switch as `/v1`.
-4. Task to pipeline: document -> index -> review -> report artifact, started by the end of the
+4. ✅ Task to pipeline (D71): document -> index -> review -> report artifact, started by the end of the
    indexing job (no polling steps); retries and cancel are fenced.
-5. A2A security (T5, T11, T15): rule IDs and policy only from a typed data part; free text never
+5. ✅ A2A security (T5, T11, T15; D70, D71, 0 of 137): rule IDs and policy only from a typed data part; free text never
    chooses rules; two-tenant tests; the attack run of step 1 as a CI gate.
-6. Traces in D1: one batch of spans per Workflow step, no contract text, writes counted.
-7. Trace viewer page: runs, steps, model, tokens, Neurons, latency, audit chain check; escaped
+6. ✅ Traces in D1 (D72): one batch of spans per Workflow step, no contract text, writes counted.
+7. ✅ Trace viewer page (D72): runs, steps, model, tokens, Neurons, latency, audit chain check; escaped
    output, strict CSP, no secrets in URLs.
-8. Audit anchor (T18): the chain's newest hash in the report footer, and the viewer checks it.
-9. Mock A2A client (`scripts/`), deploy (Marwan's OK), live run (Marwan's key), contract documented.
-10. Close-out: learning log, threat model, quiz (multiple choice).
+8. ✅ Audit anchor (T18, D73): the chain's newest hash in the report footer, and the viewer checks it.
+9. ✅ Mock A2A client (`scripts/a2a-client.mjs`), contract documented (D71). Deploy and live run: Marwan's.
+10. ✅ Close-out: learning log, threat model (v0.9), quiz (`docs/QUIZ_M8.md`).
 
 Not in this plan unless Marwan chooses it: the export endpoint with an approval screen (fetching a
 report as its own tenant is not an export), and the rulebook server's registration cap.
