@@ -2628,3 +2628,19 @@ All findings are in development tools:
   version (Dependabot will propose it).
 - **Still in place from M0:** exact version pins and the lock file, Actions pinned to commit
   SHAs, least-privilege CI permissions, Dependabot, gitleaks over the full history.
+
+## D69. M8 limits and protocol facts checked (M8 step 1, 2026-12-02)
+
+- **A2A:** the latest release is still **1.0.0** (D13 stands). Read in the v1.0.0 source:
+  - an empty `A2A-Version` header MUST be read as 0.3, so a call without it gets a version error
+    from us (we serve 1.0 only), never a 1.0 answer;
+  - `SendMessage` **waits by default** until the task ends or needs input; `returnImmediately: true`
+    skips the wait. A review takes longer than a request should stay open, so the wait needs a
+    cap: a deviation to decide and document in step 3;
+  - another caller's task MUST answer like a missing one (`TaskNotFoundError`), our 404 rule (D17).
+  - Without streaming and push, the operations are `SendMessage`, `GetTask`, `ListTasks`,
+    `CancelTask` (from a summary of section 3.1; re-read it in step 3).
+- **D1 Free:** 5 million rows read and 100,000 written a day, 500 MB per database, 50 queries per
+  invocation. Spans share the write budget, so they are written in batches per step.
+- **Workflows Free:** 1,024 steps per instance, 100 running at once, 10 ms CPU per step, state kept
+  3 days. The limits page shows no daily step count today; we keep planning with D43's 3,000 a day.

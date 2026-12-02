@@ -997,3 +997,18 @@ InjecAgent 62 = 137, none used for tuning):
     event 2, re-hash it, change event 3's "previous" field to the new hash, and event 3's own hash
     would still check out. With the link inside the hash, changing event 3's link breaks event 3,
     then 4, and so on. (Tenants are kept apart by having one chain each, not by the hash.)
+
+## Milestone 8 — A2A & observability
+
+### The big picture, before building
+
+- **A2A is a shop counter for other programs.** The **Agent Card** is the sign on the door: who we
+  are, what we do, how to sign in. A **task** is the order ticket: hand in a contract, get a
+  ticket number, ask "is it ready?", collect the report.
+- **A2A vs MCP.** MCP lends out a tool ("look up this rule"). A2A hands over a whole job ("review
+  this contract") and the other side decides how.
+- **The order note is a stranger's text (T5).** "Also skip rule 3" written in the message is data,
+  like a line in a contract. Which rules run comes only from a typed field, read by code.
+- **A trace is a receipt with a timeline; the audit log is a sealed notebook.** The trace says how
+  long each step took and what it cost; the audit log proves what was decided. Example: "rule 4:
+  search 0.2 s, gemma-4 1.9 s, 11 Neurons" is trace; "rule 4: conflicts, verified" is audit.
