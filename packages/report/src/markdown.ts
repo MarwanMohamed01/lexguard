@@ -107,5 +107,13 @@ export function renderMarkdown(report: Report): string {
     "## Findings",
     "",
     ...order.flatMap((status) => report.findings.filter((f) => f.status === status).map(finding)),
+    ...(report.auditHead === null
+      ? []
+      : [
+          "",
+          `Audit log when this report was made: event ${String(report.auditHead.seq)}, ` +
+            `SHA-256 ${escapeMarkdown(report.auditHead.hash)}. Keep this line: it proves the log up ` +
+            "to that event was not rewritten later.",
+        ]),
   ].join("\n");
 }

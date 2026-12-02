@@ -117,6 +117,20 @@ export const AgentCapabilities = z.object({
   extendedAgentCard: z.boolean().optional(),
 });
 
+// Only the scheme Lexguard uses; the proto's other four are not modelled.
+export const SecurityScheme = z.object({
+  httpAuthSecurityScheme: z.object({
+    description: z.string().optional(),
+    scheme: z.string().min(1),
+    bearerFormat: z.string().optional(),
+  }),
+});
+
+/** Scheme name -> the scopes it needs (none for an API key). */
+export const SecurityRequirement = z.object({
+  schemes: z.record(z.string(), z.object({ list: z.array(z.string()) })),
+});
+
 export const AgentCard = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
@@ -125,9 +139,8 @@ export const AgentCard = z.object({
   version: z.string().min(1),
   documentationUrl: HttpsUrl.optional(),
   capabilities: AgentCapabilities,
-  // Security schemes are modelled in M8 together with authentication.
-  securitySchemes: z.record(z.string(), z.unknown()).optional(),
-  securityRequirements: z.array(z.unknown()).optional(),
+  securitySchemes: z.record(z.string(), SecurityScheme).optional(),
+  securityRequirements: z.array(SecurityRequirement).optional(),
   defaultInputModes: z.array(z.string()).min(1),
   defaultOutputModes: z.array(z.string()).min(1),
   skills: z.array(AgentSkill).min(1),

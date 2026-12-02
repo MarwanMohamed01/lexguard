@@ -20,10 +20,20 @@ export function lexguardAgentCard({ baseUrl, version }: LexguardCardOptions): Ag
     ],
     version,
     capabilities: { streaming: false, pushNotifications: false },
+    securitySchemes: {
+      apiKey: {
+        httpAuthSecurityScheme: {
+          description: "A Lexguard API key, sent as a bearer token.",
+          scheme: "Bearer",
+        },
+      },
+    },
+    securityRequirements: [{ schemes: { apiKey: { list: [] } } }],
+    // The review plan is JSON; the document is a PDF or DOCX (what the upload accepts).
     defaultInputModes: [
+      "application/json",
       "application/pdf",
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "text/plain",
     ],
     defaultOutputModes: ["application/json", "text/markdown"],
     skills: [
@@ -31,10 +41,12 @@ export function lexguardAgentCard({ baseUrl, version }: LexguardCardOptions): Ag
         id: "contract-review",
         name: "Contract review",
         description:
-          "Review a contract or policy document and return risks per clause, each backed by " +
-          "an exact quote from the document.",
+          "Check a contract against the rules you name and return one finding per rule, each " +
+          'backed by an exact quote. Send one data part {"rules": [{"id": "nda:11", "policy": ' +
+          '"require"}], "documentId": "..."} with the ID of an uploaded document, or leave ' +
+          "documentId out and add one raw PDF or DOCX part. Text parts are ignored.",
         tags: ["legal", "contracts", "compliance", "gdpr"],
-        examples: ["Review this data processing agreement for GDPR Article 28 issues."],
+        examples: ['{"rules": [{"id": "gdpr:28(3)(a)", "policy": "require"}]}'],
       },
     ],
   });

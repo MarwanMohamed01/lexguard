@@ -37,6 +37,14 @@ export interface ReportInput {
   versions: Record<string, string>;
   /** ISO time, injected so reports are reproducible in tests. */
   generatedAt: string;
+  /** Newest event of the tenant's audit chain when the report was made (T18, D73). */
+  auditHead?: AuditHead | null;
+}
+
+/** Printed in the report, so a copy of it lives outside our database. */
+export interface AuditHead {
+  seq: number;
+  hash: string;
 }
 
 export interface CitedSpan {
@@ -86,6 +94,7 @@ export interface Report {
   findings: Finding[];
   /** Claims the verifier refused, with why: they are not findings, but are reported. */
   rejectedClaims: { count: number; problems: Partial<Record<Problem, number>> };
+  auditHead: AuditHead | null;
 }
 
 /** 1-based page containing `offset` (binary search, same as the Worker's pageAt, D21). */
@@ -214,6 +223,7 @@ export function buildReport(input: ReportInput): Report {
     document: input.document,
     generatedAt: input.generatedAt,
     versions: input.versions,
+    auditHead: input.auditHead ?? null,
     rulebooks: [...input.rulebooks.values()].map((b) => ({
       id: b.source.id,
       title: b.source.title,

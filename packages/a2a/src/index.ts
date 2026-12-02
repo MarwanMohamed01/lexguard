@@ -23,3 +23,20 @@ export {
   TaskState,
   TaskStatus,
 } from "./schema";
+export { reviewRequest, type ReviewRequest } from "./review-request";
+export {
+  errorReason,
+  ListTasksParams,
+  parseParams,
+  parseRpcRequest,
+  RPC_ERRORS,
+  RpcError,
+  rpcFailure,
+  rpcIdOf,
+  rpcResult,
+  SendMessageParams,
+  TaskIdParams,
+  type RpcErrorName,
+  type RpcId,
+  type RpcRequest,
+} from "./rpc";

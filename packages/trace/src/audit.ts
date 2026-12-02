@@ -100,11 +100,17 @@ export type ChainCheck =
   | { ok: true; events: number }
   | { ok: false; seq: number; problem: "sequence_gap" | "broken_link" | "hash_mismatch" };
 
-/** Checks a whole chain in order; reports the first event that does not fit. */
-export async function verifyChain(events: readonly AuditEvent[]): Promise<ChainCheck> {
-  let prev = GENESIS;
+/**
+ * Checks a chain in order; reports the first event that does not fit. `after` is the event before
+ * the first one given (for checking a long chain in pages); without it the chain starts at 1.
+ */
+export async function verifyChain(
+  events: readonly AuditEvent[],
+  after: Pick<AuditEvent, "seq" | "hash"> = { seq: 0, hash: GENESIS },
+): Promise<ChainCheck> {
+  let prev = after.hash;
   for (const [i, e] of events.entries()) {
-    if (e.seq !== i + 1) return { ok: false, seq: e.seq, problem: "sequence_gap" };
+    if (e.seq !== after.seq + i + 1) return { ok: false, seq: e.seq, problem: "sequence_gap" };
     if (e.prev !== prev) return { ok: false, seq: e.seq, problem: "broken_link" };
     const { hash: stored, ...rest } = e;
     if ((await eventHash(rest)) !== stored)

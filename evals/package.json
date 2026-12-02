@@ -10,6 +10,7 @@
     "@modelcontextprotocol/client": "2.4.0"
   },
   "dependencies": {
+    "@lexguard/a2a": "0.0.0",
     "@lexguard/checker": "0.0.0",
     "@lexguard/chunker": "0.0.0",
     "@lexguard/extraction": "0.0.0",
