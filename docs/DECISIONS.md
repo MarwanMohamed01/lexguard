@@ -2778,3 +2778,8 @@ All findings are in development tools:
 - **Not done:** the official A2A test kit (third-party code, needs Marwan's OK, D70); an LLM judge
   for citations (PROJECT.md section 6): the deterministic verifier rejects 5,223 of 5,223 tampered
   claims, and a judge would need hand labels, which the no-hand-made-data rule (D10) excludes.
+- **First CI run of the check failed (2026-12-06), fixed:** `report.test.ts` and `verifier.test.ts`
+  rewrote their Groq sections empty because CI has no cached model answers (an old bug the new check
+  exposed). They now keep the committed section when no answer is cached. Checked locally with the
+  local-only data moved away: RESULTS.md matched. `cuad-retrieval.json` is still rewritten smaller in
+  CI (no embeddings there); it feeds no table, so it is left as is.
