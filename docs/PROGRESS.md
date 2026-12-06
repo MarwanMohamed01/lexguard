@@ -3,22 +3,22 @@
 Where the project stands and how to resume. Read together with `PROJECT.md` (the spec),
 `docs/DECISIONS.md` (deviations and their reasons) and `docs/LEARNING_LOG.md`.
 
-_Last updated: 2026-12-02 (M8 built)._
+_Last updated: 2026-12-06 (M8 done)._
 
 ## Status
 
-| Milestone                                | Status                                              |
-| ---------------------------------------- | --------------------------------------------------- |
-| M0 Foundations                           | ✅ Done                                             |
-| M1 Core packages                         | ✅ Done (CI and full-history secret scan green)     |
-| M2 Ingestion & splitting                 | ✅ Done (deployed, smoke test green)                |
-| M3 Index & retrieval                     | ✅ Done (deployed; full-corpus eval and gates, D42) |
-| M4 Extraction swarm                      | ✅ Done (D38, D41 closed; CPU check open)           |
-| **M5 Research, verification, synthesis** | ✅ Done (deployed; quiz 7/8, D43-D53)               |
-| M6 Routing & caching                     | ✅ Done (Gateway cache live; quiz 5/8, D54-D58)     |
-| M7 Guardrails & red team                 | ✅ Done (deployed; quiz 4/8, D59-D68)               |
-| **M8 A2A & observability**               | ✅ Built, tested locally (D69-D73); deploy is yours |
-| M9 Evals in CI & write-up                | ⏳ Next (new chat)                                  |
+| Milestone                                | Status                                                         |
+| ---------------------------------------- | -------------------------------------------------------------- |
+| M0 Foundations                           | ✅ Done                                                        |
+| M1 Core packages                         | ✅ Done (CI and full-history secret scan green)                |
+| M2 Ingestion & splitting                 | ✅ Done (deployed, smoke test green)                           |
+| M3 Index & retrieval                     | ✅ Done (deployed; full-corpus eval and gates, D42)            |
+| M4 Extraction swarm                      | ✅ Done (D38, D41 closed; CPU check open)                      |
+| **M5 Research, verification, synthesis** | ✅ Done (deployed; quiz 7/8, D43-D53)                          |
+| M6 Routing & caching                     | ✅ Done (Gateway cache live; quiz 5/8, D54-D58)                |
+| M7 Guardrails & red team                 | ✅ Done (deployed; quiz 4/8, D59-D68)                          |
+| **M8 A2A & observability**               | ✅ Done (deployed; live A2A run passed; quiz skipped, D69-D73) |
+| M9 Evals in CI & write-up                | ⏳ Next, last milestone (new chat)                             |
 
 Deployed Worker: https://lexguard.marwan-dev.workers.dev, version `4b436c9d` (2026-12-01: M7, migrations
 0011-0012, per-tenant share 3,000, kill switch off, audit log; before: `cdd7a000`, 2026-11-30: M6, migration 0010, AI Gateway `lexguard` cache on, routing off; smoke test twice: 8 Gateway requests, 4 cache hits, D57; before: `41e1d114`, 2026-11-26: M5 review
@@ -27,7 +27,7 @@ private `TenantAuth` entrypoint, D47; before that: `ce4c803b`, 2026-11-25:
 M2 ingestion + M3 indexing and search + M4 extraction: upload, status, chunking, indexing
 and extraction Workflows, `POST /v1/documents/:id/search`, `POST .../extract`,
 `GET .../clauses`; smoke test `scripts/smoke.mjs`, D23/D32/D41). Cloudflare resources: D1
-`lexguard` (migrations 0001-0012 applied remotely), Vectorize index `lexguard-chunks` (1,024
+`lexguard` (migrations 0001-0014 applied remotely), Vectorize index `lexguard-chunks` (1,024
 dims, cosine, metadata index `doc`), Workers AI, Workflows `lexguard-chunk-document`,
 `lexguard-index-document` and `lexguard-extract-document`, secret `TENANT_KEYS`.
 
@@ -36,56 +36,28 @@ Rulebook MCP server: https://lexguard-rulebook.marwan-dev.workers.dev/mcp, versi
 `lexguard#TenantAuth`, private entrypoint `RulebookInternal`. Repo:
 https://github.com/MarwanMohamed01/lexguard (public).
 
-## Resume here (M8 built 2026-12-02; waiting for Marwan, then M9 in a new chat)
+## Resume here (M8 done 2026-12-06; next: M9, the last milestone, in a new chat)
 
-**M8 is built and tested locally, not deployed:** A2A endpoint with tasks, run traces, the viewer
-page, the audit hash in every report (D69-D73). Commits `0df1200`, `f6842ce`, `7e10cb6` and the
-close-out; nothing pushed or deployed.
+**M8 is done and live:** pushed, migrations 0013-0014 applied remotely, Worker deployed. Live A2A
+run on 2026-12-06 with `scripts/a2a-client.mjs` passed: task `69aed964...` went working, then
+completed, with the report inside the task and the audit line (event 3). Marwan chose to **skip the
+M8 quiz for now** to finish faster (`docs/QUIZ_M8.md` stays; key in memory). Not checked live: the
+viewer with the real key, CPU of `/a2a` with a 1 MB file, the M7 smoke test.
 
-Next, in order:
-
-1. **Marwan: the list "Waiting for Marwan (M8)" below** (push, migrations 0013-0014, deploy, smoke
-   test, the A2A run with the mock client, the quiz).
-2. **M9 Evals in CI & write-up** (PROJECT.md section 7): explain simply in LEARNING_LOG, plan here,
-   design first.
+Next: **M9 Evals in CI & write-up** (PROJECT.md sections 6-8), in one unattended run. Marwan wants
+to finish fast: short explanations in LEARNING_LOG, no quiz unless he asks, stop only for something
+critical (a key, a deploy, a Cloudflare resource, a remote migration, running third-party code).
 
 Rules of the unattended runs: commit as Marwan with no co-author line, never push, never deploy or
 create Cloudflare resources, never read `evals/.env` or any key, no Groq.
 
-## Waiting for Marwan (M8; nothing was pushed, applied or deployed)
+## Open items carried into M9
 
-1. **Smoke test of M7 is still open.** On 2026-12-02 only the audit query ran; it was empty
-   because no review has run since the M7 deploy (the newest review in D1 is M5's). Run
-   `scripts/smoke.mjs` as usual (your key, hidden prompt); afterwards the audit query should list
-   `review.started`, `rule.checked` and `review.finished`.
-2. **Push:** `git push` (4 commits).
-3. **Apply migrations 0013 and 0014** (A2A tasks; traces) before the deploy:
-
-   ```powershell
-   cd C:\Users\lenovo\Desktop\Projects\lexguard\apps\worker
-   npx wrangler d1 migrations apply lexguard --remote
-   ```
-
-4. **Deploy:** `npm run deploy -w @lexguard/worker`. Then, without a key: the card at
-   `https://lexguard.marwan-dev.workers.dev/.well-known/agent-card.json` (200) and the page
-   `/viewer` (200); `/a2a` answers 401.
-5. **A2A run with the mock client** (your key in `LEXGUARD_API_KEY`, hidden prompt as for the smoke
-   test; about 30 Neurons for one rule on a small contract):
-
-   ```powershell
-   node scripts/a2a-client.mjs https://lexguard.marwan-dev.workers.dev <document-id-from-the-smoke-test> nda:11 nda:20:forbid
-   ```
-
-   It prints the task's states and the report; the report ends with the audit line. Open `/viewer`,
-   paste the key, open the run: steps, model calls, Neurons. Then "Check the whole chain", and paste
-   the report's event number and hash into the second form: it must say "Matches".
-
-6. **The M8 quiz** (`docs/QUIZ_M8.md`, multiple choice).
-7. **Decisions that are yours:**
-   (a) run the official A2A test kit (`a2aproject/a2a-tck`, Apache-2.0, Python): it means
-   downloading and running third-party code against our local Worker, so it waits for your OK;
-   (b) the open items carried from M7: export endpoint with approval, the rulebook server's
-   registration cap, rotate the API key, near-duplicate caching.
+- Decisions: the official A2A test kit (`a2aproject/a2a-tck`, runs third-party code: needs his OK);
+  export endpoint with approval; the rulebook server's registration cap; rotate the API key;
+  near-duplicate caching; embedding Neurons missing from index traces (D72).
+- The A2A client does not trim the key (a pasted key with a trailing space gave 401 on
+  2026-12-06) and prints the usage line when the key is missing.
 
 ## M8 plan (2026-12-02; built in one unattended run, Marwan's go-ahead)
 
