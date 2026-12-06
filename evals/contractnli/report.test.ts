@@ -11,7 +11,7 @@ import { chunkDocument } from "@lexguard/chunker";
 import { buildReport, renderMarkdown, type Report } from "@lexguard/report";
 import { getRule, ndaPlaybook, ruleText } from "@lexguard/rulebook";
 import { verifyClaims, type Claim } from "@lexguard/verifier";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { pinnedSubset } from "../extraction/dataset";
 import { AnswerCache } from "../extraction/models";
@@ -90,6 +90,12 @@ function checkInvariants(report: Report, doc: NliDoc) {
   expect(renderMarkdown(report)).not.toMatch(/<(?!-)/u); // no raw "<" (the summary uses none)
 }
 
+/** A section of a committed results file, for runs that cannot measure it (no local cache). */
+function committedSection(name: string, key: string): unknown {
+  const file = new URL(`../results/${name}.json`, import.meta.url);
+  return (JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>)[key];
+}
+
 describe.skipIf(!contractNliAvailable())("reports from real checker claims", () => {
   let test: NliSplit;
   let docs: NliDoc[];
@@ -159,7 +165,12 @@ describe.skipIf(!contractNliAvailable())("reports from real checker claims", () 
       const mixed = (r: Report) => Math.min(r.summary.meets, r.summary.breaks, r.summary.missing);
       if (example === null || mixed(report) > mixed(example)) example = report;
     }
-    summary.groq = { ndas: pairs.length, ...agreement(pairs) };
+    // CI has no cached model answers: keep the committed Groq numbers instead of writing an empty
+    // section (the results tables are checked against this file, D75).
+    summary.groq =
+      pairs.length > 0
+        ? { ndas: pairs.length, ...agreement(pairs) }
+        : committedSection("contractnli-reports", "groq");
     if (example !== null) {
       writeFileSync(
         new URL("../results/contractnli-example-report.md", import.meta.url),

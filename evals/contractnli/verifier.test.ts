@@ -8,7 +8,7 @@ import { checkRule, buildCheckPrompt, type CheckResult } from "@lexguard/checker
 import { chunkDocument } from "@lexguard/chunker";
 import { getRule, ndaPlaybook, ruleText } from "@lexguard/rulebook";
 import { verifyClaim, type Claim } from "@lexguard/verifier";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { pinnedSubset } from "../extraction/dataset";
 import { AnswerCache } from "../extraction/models";
@@ -119,6 +119,12 @@ async function tallyClaims(cases: CheckCase[], answerOf: (c: CheckCase) => strin
   return { tally, failures };
 }
 
+/** A section of a committed results file, for runs that cannot measure it (no local cache). */
+function committedSection(name: string, key: string): unknown {
+  const file = new URL(`../results/${name}.json`, import.meta.url);
+  return (JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>)[key];
+}
+
 describe.skipIf(!contractNliAvailable())("the verifier on real checker claims", () => {
   let test: NliSplit;
   const report: Record<string, unknown> = {};
@@ -158,7 +164,9 @@ describe.skipIf(!contractNliAvailable())("the verifier on real checker claims", 
       const passages = passagesOf(c);
       return cache.get(buildCheckPrompt(rule, passages, caseNonce(rule.text, passages)).user)?.text;
     });
-    report.groq = tally;
+    // CI has no cached model answers: keep the committed Groq numbers instead of writing zeros
+    // (the results tables are checked against this file, D75).
+    report.groq = tally.claims > 0 ? tally : committedSection("contractnli-verifier", "groq");
     expect(failures).toEqual([]);
     expect(tally.verified).toBe(tally.claims);
     expect(tally.tamperRejected).toBe(tally.tampered);
