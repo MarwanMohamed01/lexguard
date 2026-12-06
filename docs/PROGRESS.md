@@ -3,7 +3,7 @@
 Where the project stands and how to resume. Read together with `PROJECT.md` (the spec),
 `docs/DECISIONS.md` (deviations and their reasons) and `docs/LEARNING_LOG.md`.
 
-_Last updated: 2026-12-06 (M8 done)._
+_Last updated: 2026-12-06 (M9 built; live 200-page run and push are Marwan's)._
 
 ## Status
 
@@ -18,7 +18,7 @@ _Last updated: 2026-12-06 (M8 done)._
 | M6 Routing & caching                     | ✅ Done (Gateway cache live; quiz 5/8, D54-D58)                |
 | M7 Guardrails & red team                 | ✅ Done (deployed; quiz 4/8, D59-D68)                          |
 | **M8 A2A & observability**               | ✅ Done (deployed; live A2A run passed; quiz skipped, D69-D73) |
-| M9 Evals in CI & write-up                | ⏳ Next, last milestone (new chat)                             |
+| **M9 Evals in CI & write-up**            | ✅ Built (needle eval, results gate, README; D74-D75)          |
 
 Deployed Worker: https://lexguard.marwan-dev.workers.dev, version `4b436c9d` (2026-12-01: M7, migrations
 0011-0012, per-tenant share 3,000, kill switch off, audit log; before: `cdd7a000`, 2026-11-30: M6, migration 0010, AI Gateway `lexguard` cache on, routing off; smoke test twice: 8 Gateway requests, 4 cache hits, D57; before: `41e1d114`, 2026-11-26: M5 review
@@ -36,28 +36,48 @@ Rulebook MCP server: https://lexguard-rulebook.marwan-dev.workers.dev/mcp, versi
 `lexguard#TenantAuth`, private entrypoint `RulebookInternal`. Repo:
 https://github.com/MarwanMohamed01/lexguard (public).
 
-## Resume here (M8 done 2026-12-06; next: M9, the last milestone, in a new chat)
+## Resume here (M9 built 2026-12-06, unattended run; all milestones built)
 
-**M8 is done and live:** pushed, migrations 0013-0014 applied remotely, Worker deployed. Live A2A
-run on 2026-12-06 with `scripts/a2a-client.mjs` passed: task `69aed964...` went working, then
-completed, with the report inside the task and the audit line (event 3). Marwan chose to **skip the
-M8 quiz for now** to finish faster (`docs/QUIZ_M8.md` stays; key in memory). Not checked live: the
-viewer with the real key, CPU of `/a2a` with a 1 MB file, the M7 smoke test.
+**M9 is built and committed locally, not pushed.** What it added:
 
-Next: **M9 Evals in CI & write-up** (PROJECT.md sections 6-8), in one unattended run. Marwan wants
-to finish fast: short explanations in LEARNING_LOG, no quiz unless he asks, stop only for something
-critical (a key, a deploy, a Cloudflare resource, a remote migration, running third-party code).
+1. ✅ Long-document needle test (D74): a real CUAD clause planted on page 1, 100 or 200 of a 200+
+   page haystack, 192 runs, CI gate. Exact offsets everywhere; position does not matter (page 200
+   37.5% top 10 vs page 1 28.1%); length does (92.2% in a 10-page document).
+2. ✅ `docs/RESULTS.md` generated from `evals/results/*.json` by `scripts/results.mjs`; `npm run
+check` fails when it no longer matches; tables also in the GitHub Actions run summary (D75).
+3. ✅ `README.md` (results, red team before/after, how it works, usage, CI gates) and
+   `docs/ARCHITECTURE.md` (diagram, review step by step, agent roles, orchestration choice,
+   deviations, security table, repository map).
+4. ✅ Demo document `scripts/long-doc.mjs`: a 247-page DOCX with a real NDA on page 200.
+5. ✅ A2A client: the key is trimmed; a missing key gets its own message (M8 open item).
+6. ✅ Learning log (short), threat model v1.0.
+
+**Not verified (needs Marwan):** the live 200-page end-to-end run (PROJECT.md section 8); CI on
+GitHub after the push (the needle test and the results check run there for the first time); the
+viewer with the real key; CPU of `/a2a` with a 1 MB file. The Worker code did not change in M9
+(only `scripts/`, `evals/`, docs), so **no deploy and no migration are needed**.
 
 Rules of the unattended runs: commit as Marwan with no co-author line, never push, never deploy or
 create Cloudflare resources, never read `evals/.env` or any key, no Groq.
 
-## Open items carried into M9
+## Waiting for Marwan after M9 (in order)
 
-- Decisions: the official A2A test kit (`a2aproject/a2a-tck`, runs third-party code: needs his OK);
-  export endpoint with approval; the rulebook server's registration cap; rotate the API key;
-  near-duplicate caching; embedding Neurons missing from index traces (D72).
-- The A2A client does not trim the key (a pasted key with a trailing space gave 401 on
-  2026-12-06) and prints the usage line when the key is missing.
+1. `git push` (the M9 commits), then check that CI is green on GitHub.
+2. Build the demo document and run it end to end with your key (hidden prompt); about 250 Neurons
+   and 470 vectors:
+   `node scripts/long-doc.mjs`, then
+   `node scripts/a2a-client.mjs https://lexguard.marwan-dev.workers.dev evals/data/long/lexguard-200-pages.docx nda:1 nda:2 nda:3 nda:4`.
+   Record the task ID, time and whether a quote comes from the planted NDA in D74.
+3. Optional: a licence file (the repo is public with no licence: nobody may reuse it legally); the
+   README GIF (MCP Inspector `get_rule`, the A2A run, the viewer); rotate the API key (open since M3);
+   the official A2A test kit (third-party code, D70).
+
+## Open items carried into M9 (status after M9)
+
+- Decisions still yours: the official A2A test kit; export endpoint with approval; the rulebook
+  server's registration cap; rotate the API key; near-duplicate caching; embedding Neurons missing
+  from index traces (D72).
+- ✅ The A2A client trims the key and names a missing key (M9).
 
 ## M8 plan (2026-12-02; built in one unattended run, Marwan's go-ahead)
 
@@ -512,6 +532,7 @@ PICK=3 node scripts/cpu-load.mjs <worker-url>        # one new upload + 20 searc
   indexing ~5 ms per step.
 - ContractNLI test split (2,091 pairs, D44): majority label macro F1 0.211, majority per
   hypothesis 0.617 (the checker's bar); keyword top 10 spans hold expert evidence for 89%.
-- Tests: 999 (worker 218, rulebook-mcp 64, checker 28, verifier 26, report 15, a2a 34, chunker 68, extraction 51,
-  guardrails 168, retrieval 26, router 58, rulebook 24, trace 32, evals 187; the live-run, converted-PDF and
+- Tests: 1,049 after M9 (the 14 workspaces of `npm run check`; the live-run, converted-PDF and
   hybrid-gate evals skip in CI).
+- **M9 needle (D74):** clause on page 200 of 200+ pages in the keyword top 10 37.5% (page 1 28.1%,
+  random 2.5%), 192 of 192 runs with exact offsets; 92.2% in a 10-page document.

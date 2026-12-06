@@ -2736,3 +2736,45 @@ All findings are in development tools:
   trace; an audit page not linked to the page before it. 3 survivors are second locks, kept on
   purpose: completing a task checks both its state and the review's ticket (either one stops a
   canceled task), and a trace's steps are filtered by tenant after its run already was.
+
+## D74. The long-document needle test, and a 200-page demo document (M9, 2026-12-06)
+
+- **Built from public data only (D10):** for each of the 32 CUAD clause types found in at most 214
+  of the 510 contracts, a haystack of CUAD contracts that lawyers labelled as NOT containing that
+  type, joined (SHA-256 order of titles) past 200 pages of 3,000 characters (340-475 chunks). Two
+  real labelled clauses of the type (100-3,000 characters, from contracts outside the haystack) are
+  planted as their own paragraph on page 1, 100 or 200. Query: CUAD's own question for the type.
+  192 runs, plus a control: the same needle on page 5 of the haystack's first 10 pages.
+- **Path measured:** the production chunking path (200k-character windows, one plan, the Worker's
+  options) and the keyword half of search (FTS5 + bm25, porter). Found = a chunk holding the needle
+  in the top 10, which is what the review hands to the checker (D52). The vector half needs
+  Neurons and is not run.
+- **Result (`evals/results/needle.json`):** offsets exact in 192 of 192 runs (citations stay exact at
+  page 200); needle kept in one chunk 95.8%; top 10: page 1 28.1%, page 100 35.9%, page 200 37.5%,
+  random 2.5%; top 50: 62.0%. Short control: 92.2% top 10. **Position does not matter; length does.**
+  With 300+ chunks, many unrelated clauses share the question's words, so the right chunk falls below
+  rank 10 two times in three. This is a finding, not a bug fixed here: the hybrid side adds a little
+  (+0.022 MRR on short contracts, D42); deeper top-k for long documents, or querying with the rule
+  text plus its keywords, are the next things to measure.
+- **CI gates (`evals/needle/needle.test.ts`):** offsets exact = 1; top 10 >= 0.29; kept whole >= 0.90;
+  |page 200 - page 1| <= 0.15; short control >= 0.87; top 10 > 5 x random.
+- **Demo document (`scripts/long-doc.mjs`):** CUAD contracts past 200 pages with the shortest
+  ContractNLI test NDA (id 293) planted on page 200, written as a DOCX with Node's zlib only (no new
+  dependency): 738,263 characters, 247 pages of 3,000, 205 KB, under the 1 MB A2A file cap.
+  Validated as a ZIP and as XML. The NDA rules can also find confidentiality clauses in the CUAD
+  contracts, so whether a cited quote comes from page 200 is read from the report. Running it live
+  is Marwan's (key, about 250 Neurons, about 470 vectors of the ~4,880 Vectorize space, D25).
+
+## D75. Results tables generated from the results files, and the CI gate (M9, 2026-12-06)
+
+- **One source of numbers:** `scripts/results.mjs` reads `evals/results/*.json` and writes
+  `docs/RESULTS.md` (quality, needle, routing and cache, red team before/after, false alarms), so the
+  README never quotes a number from memory. The README's short tables copy RESULTS.md.
+- **Gate:** `npm run check` ends with `node scripts/results.mjs --check`: after the tests rewrite the
+  deterministic results files, RESULTS.md must still match them, or CI fails. The thresholds stay in
+  the eval tests (named per row). In GitHub Actions the tables are also written to the run summary.
+- **Said plainly in the table:** rows whose check needs model answers, converted PDFs or a live
+  Worker are marked "(local)"; their committed results file is the record (CI cannot spend Neurons).
+- **Not done:** the official A2A test kit (third-party code, needs Marwan's OK, D70); an LLM judge
+  for citations (PROJECT.md section 6): the deterministic verifier rejects 5,223 of 5,223 tampered
+  claims, and a judge would need hand labels, which the no-hand-made-data rule (D10) excludes.

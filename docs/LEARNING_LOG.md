@@ -1052,3 +1052,29 @@ InjecAgent 62 = 137, none used for tuning):
 - Breaking the code on purpose (22 small breakages) found 5 holes in my own tests, among them the
   upload quota on `/a2a`: the code was right, but nothing would have noticed if it went away.
   **A guard without a test is a guard that can be deleted by accident.**
+
+## Milestone 9 — Evals in CI & write-up
+
+### What was built, simply
+
+| Piece                     | What it does, simply                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| Needle test               | Hides one real clause on page 1, 100 or 200 of a 200+ page document and looks for it |
+| `scripts/results.mjs`     | Reads every results file and writes the results tables; CI fails if they drift       |
+| `docs/RESULTS.md`, README | The numbers, before/after, in one place, all from measured files                     |
+| `docs/ARCHITECTURE.md`    | The picture, one review step by step, why this orchestration                         |
+| `scripts/long-doc.mjs`    | A 247-page Word file with a real NDA on page 200, for the live end-to-end run        |
+
+### Ideas worth remembering
+
+- **Position is not the problem; length is.** "Lost in the middle" is about a model reading a long
+  prompt. We never give the model the long document, so page 200 is found as often as page 1
+  (37.5% vs 28.1% in the top 10). But in a 10-page document the clause is in the top 10 92% of the
+  time; in a 250-page one, many other clauses share the question's words. Example: asking "Non-Compete:
+  is there a restriction on competing?" in 20 joined contracts finds every "restriction" clause.
+- **Exact offsets survive length.** 192 of 192 runs: every chunk is exactly its slice of the text, so a
+  quote from page 200 points to the right characters.
+- **Numbers generated, never typed.** A README number typed by hand goes stale the day an eval
+  changes. Generating the tables and failing CI when they differ makes the README a test.
+- **Say what CI cannot check.** Model runs cost Neurons, so some rows are marked "(local)". Hiding
+  that would make the gate look stronger than it is.

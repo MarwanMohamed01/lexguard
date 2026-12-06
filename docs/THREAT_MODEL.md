@@ -1,6 +1,6 @@
 # Lexguard Threat Model
 
-> **Status:** v0.9 (updated at the end of M8, 2026-12-02: T5, T15, T18 updated, T26 and T27 added). First drafted in Milestone 0 (2026-11-08).
+> **Status:** v1.0 (end of M9, 2026-12-06: no new component reaches users, so no threat changed; the red-team numbers are now in docs/RESULTS.md and gated in CI). v0.9 at the end of M8 (2026-12-02: T5, T15, T18 updated, T26 and T27 added). First drafted in Milestone 0 (2026-11-08).
 > Each milestone revisits this file: new components add threats, and mitigations move
 > from "planned" to "implemented + tested". Every implemented mitigation must have a test
 > (see the `Test` column), as required by PROJECT.md section 5.

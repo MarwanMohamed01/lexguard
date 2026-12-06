@@ -125,11 +125,16 @@ export class A2AClient {
 }
 
 async function main([origin, document, ...rules]) {
-  const key = process.env.LEXGUARD_API_KEY;
-  if (origin === undefined || document === undefined || rules.length === 0 || !key) {
+  // A pasted key often carries a trailing space or newline (401 on 2026-12-06).
+  const key = process.env.LEXGUARD_API_KEY?.trim();
+  if (origin === undefined || document === undefined || rules.length === 0) {
     console.error(
       "usage: LEXGUARD_API_KEY=... node scripts/a2a-client.mjs <url> <file|document-id> <rule>[:forbid] ...",
     );
+    process.exit(2);
+  }
+  if (!key) {
+    console.error("LEXGUARD_API_KEY is not set (or is empty). Set it with a hidden prompt first.");
     process.exit(2);
   }
   const { readFile } = await import("node:fs/promises");
