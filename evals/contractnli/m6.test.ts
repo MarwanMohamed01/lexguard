@@ -365,14 +365,16 @@ describe.skipIf(!contractNliAvailable())("M6 gate: the cache on real ContractNLI
     expect(out.hitRate).toBeGreaterThanOrEqual(0.5);
     expect(out.wrongHits).toBe(0);
     expect(out.neuronsSaved).toBeGreaterThan(0);
-  });
+    // Timeouts are generous: under a full parallel `npm run check` (the needle test adds about
+    // 20 s of CPU, M9) these replays took over 5 s; alone they take about 1 s.
+  }, 60_000);
 
   it("two tenants with the same documents never share an entry", async () => {
     const one = await replayCache("1", pairs, exactLookup(ruleOf), ["acme"]);
     const two = await replayCache("2", pairs, exactLookup(ruleOf), ["acme", "globex"]);
     expect(two.hits).toBe(2 * one.hits);
     expect(two.wrongHits).toBe(2 * one.wrongHits);
-  });
+  }, 60_000);
 
   it("the risky-words guard never adds wrong hits, and strict near hits are never wrong", async () => {
     for (const threshold of [0.95, 0.8, 0.6, 0.5]) {
@@ -382,5 +384,5 @@ describe.skipIf(!contractNliAvailable())("M6 gate: the cache on real ContractNLI
       expect(guarded.hits).toBeLessThanOrEqual(loose.hits);
       if (threshold >= 0.8) expect(guarded.wrongHits).toBe(0);
     }
-  }, 60_000);
+  }, 300_000);
 });

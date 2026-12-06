@@ -1,0 +1,1976 @@
+{
+  "description": "Long-document needle test (D74): a lawyer-labelled CUAD clause planted on page 1, 100 or 200 of a 200+ page haystack of CUAD contracts without that clause type; production chunking + FTS5 keyword search; found = a chunk holding it in the top 10.",
+  "pageChars": 3000,
+  "pages": 200,
+  "overall": {
+    "runs": 192,
+    "hit1": 0.06770833333333333,
+    "hit10": 0.3385416666666667,
+    "hit50": 0.6197916666666666,
+    "keptWhole": 0.9583333333333334,
+    "offsetsExact": 1,
+    "randomHit10": 0.02459472280965713
+  },
+  "byPage": {
+    "1": {
+      "runs": 64,
+      "hit1": 0.03125,
+      "hit10": 0.28125,
+      "hit50": 0.609375,
+      "keptWhole": 0.953125,
+      "offsetsExact": 1,
+      "randomHit10": 0.024598113988021066
+    },
+    "100": {
+      "runs": 64,
+      "hit1": 0.09375,
+      "hit10": 0.359375,
+      "hit50": 0.59375,
+      "keptWhole": 0.96875,
+      "offsetsExact": 1,
+      "randomHit10": 0.0245963569660421
+    },
+    "200": {
+      "runs": 64,
+      "hit1": 0.078125,
+      "hit10": 0.375,
+      "hit50": 0.65625,
+      "keptWhole": 0.953125,
+      "offsetsExact": 1,
+      "randomHit10": 0.024589697474908252
+    }
+  },
+  "shortDocument": {
+    "pages": 10,
+    "page": 5,
+    "runs": 64,
+    "hit1": 0.421875,
+    "hit10": 0.921875,
+    "hit50": 1,
+    "keptWhole": 0.984375,
+    "offsetsExact": 1,
+    "randomHit10": 0.45759737318840543
+  },
+  "runs": [
+    {
+      "clauseType": "Affiliate License-Licensee",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 388,
+      "rank": 3,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensee",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 388,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensee",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 388,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensee",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 388,
+      "rank": 5,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensee",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 388,
+      "rank": 2,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensee",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 388,
+      "rank": 5,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensor",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 388,
+      "rank": 2,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensor",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 388,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensor",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 388,
+      "rank": 2,
+      "keptWhole": false,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensor",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 389,
+      "rank": 4,
+      "keptWhole": false,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensor",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 388,
+      "rank": 2,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Affiliate License-Licensor",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 388,
+      "rank": 3,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Audit Rights",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 433,
+      "rank": 42,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Audit Rights",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 433,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Audit Rights",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 433,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Audit Rights",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 433,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Audit Rights",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 433,
+      "rank": 45,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Audit Rights",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 433,
+      "rank": 18,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Change Of Control",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 395,
+      "rank": 40,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Change Of Control",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 396,
+      "rank": 14,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Change Of Control",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 395,
+      "rank": 19,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Change Of Control",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 395,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Change Of Control",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 395,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Change Of Control",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 395,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Competitive Restriction Exception",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 443,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Competitive Restriction Exception",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 443,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Competitive Restriction Exception",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 444,
+      "rank": 27,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Competitive Restriction Exception",
+      "source": "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 443,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Competitive Restriction Exception",
+      "source": "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 443,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Competitive Restriction Exception",
+      "source": "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 444,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Covenant Not To Sue",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 418,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Covenant Not To Sue",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 418,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Covenant Not To Sue",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 418,
+      "rank": 49,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Covenant Not To Sue",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 418,
+      "rank": 16,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Covenant Not To Sue",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 418,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Covenant Not To Sue",
+      "source": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 418,
+      "rank": 5,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Exclusivity",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 413,
+      "rank": 21,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Exclusivity",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 412,
+      "rank": 11,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Exclusivity",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 412,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Exclusivity",
+      "source": "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 413,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Exclusivity",
+      "source": "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 412,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Exclusivity",
+      "source": "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 412,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Insurance",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 408,
+      "rank": 6,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Insurance",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 408,
+      "rank": 4,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Insurance",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 408,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Insurance",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 408,
+      "rank": 6,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Insurance",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 408,
+      "rank": 4,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Insurance",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 408,
+      "rank": 4,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Ip Ownership Assignment",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 449,
+      "rank": 27,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Ip Ownership Assignment",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 449,
+      "rank": 16,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Ip Ownership Assignment",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 449,
+      "rank": 46,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Ip Ownership Assignment",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 449,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Ip Ownership Assignment",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 449,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Ip Ownership Assignment",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 449,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Irrevocable Or Perpetual License",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 376,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Irrevocable Or Perpetual License",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 376,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Irrevocable Or Perpetual License",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 376,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Irrevocable Or Perpetual License",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 376,
+      "rank": 10,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Irrevocable Or Perpetual License",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 376,
+      "rank": 25,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Irrevocable Or Perpetual License",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 377,
+      "rank": 11,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Joint Ip Ownership",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 421,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Joint Ip Ownership",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 421,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Joint Ip Ownership",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 421,
+      "rank": 39,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Joint Ip Ownership",
+      "source": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 421,
+      "rank": 48,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Joint Ip Ownership",
+      "source": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 421,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Joint Ip Ownership",
+      "source": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 421,
+      "rank": 22,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Liquidated Damages",
+      "source": "SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 397,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Liquidated Damages",
+      "source": "SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 398,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Liquidated Damages",
+      "source": "SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 397,
+      "rank": 40,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Liquidated Damages",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 397,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Liquidated Damages",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 398,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Liquidated Damages",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 398,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Minimum Commitment",
+      "source": "SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 353,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Minimum Commitment",
+      "source": "SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 353,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Minimum Commitment",
+      "source": "SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 353,
+      "rank": 10,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Minimum Commitment",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 353,
+      "rank": 13,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Minimum Commitment",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 353,
+      "rank": 4,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Minimum Commitment",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 353,
+      "rank": 2,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Most Favored Nation",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 399,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Most Favored Nation",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 399,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Most Favored Nation",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 399,
+      "rank": 7,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Most Favored Nation",
+      "source": "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 399,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Most Favored Nation",
+      "source": "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 399,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Most Favored Nation",
+      "source": "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 399,
+      "rank": 18,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Customers",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": 26,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Customers",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": 5,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Customers",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": 19,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Customers",
+      "source": "NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Customers",
+      "source": "NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": 17,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Customers",
+      "source": "NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Employees",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 399,
+      "rank": 3,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Employees",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 399,
+      "rank": 6,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Employees",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 399,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Employees",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 399,
+      "rank": 2,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Employees",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 399,
+      "rank": 5,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "No-Solicit Of Employees",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 399,
+      "rank": 7,
+      "keptWhole": false,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Compete",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 420,
+      "rank": 26,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Compete",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 420,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Compete",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 421,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Compete",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 420,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Compete",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 420,
+      "rank": 41,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Compete",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 420,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Disparagement",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 449,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Disparagement",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 450,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Disparagement",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 449,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Disparagement",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 449,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Disparagement",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 449,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Disparagement",
+      "source": "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 449,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Transferable License",
+      "source": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 365,
+      "rank": 3,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Transferable License",
+      "source": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 365,
+      "rank": 3,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Transferable License",
+      "source": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 365,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Transferable License",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 365,
+      "rank": 3,
+      "keptWhole": false,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Transferable License",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 365,
+      "rank": 1,
+      "keptWhole": false,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Non-Transferable License",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 365,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Notice Period To Terminate Renewal",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 368,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Notice Period To Terminate Renewal",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 368,
+      "rank": 9,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Notice Period To Terminate Renewal",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 368,
+      "rank": 32,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Notice Period To Terminate Renewal",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 368,
+      "rank": 24,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Notice Period To Terminate Renewal",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 368,
+      "rank": 3,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Notice Period To Terminate Renewal",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 368,
+      "rank": 4,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Post-Termination Services",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 444,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Post-Termination Services",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 445,
+      "rank": 44,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Post-Termination Services",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 444,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Post-Termination Services",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 444,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Post-Termination Services",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 445,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Post-Termination Services",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 444,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Price Restrictions",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 401,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Price Restrictions",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 401,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Price Restrictions",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 402,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Price Restrictions",
+      "source": "NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 401,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Price Restrictions",
+      "source": "NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 401,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Price Restrictions",
+      "source": "NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 402,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Renewal Term",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 340,
+      "rank": 7,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Renewal Term",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 340,
+      "rank": 4,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Renewal Term",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 341,
+      "rank": 4,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Renewal Term",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 340,
+      "rank": 20,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Renewal Term",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 340,
+      "rank": 4,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Renewal Term",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 341,
+      "rank": 12,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Revenue/Profit Sharing",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 412,
+      "rank": 38,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Revenue/Profit Sharing",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 412,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Revenue/Profit Sharing",
+      "source": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 412,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Revenue/Profit Sharing",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 412,
+      "rank": 37,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Revenue/Profit Sharing",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 412,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Revenue/Profit Sharing",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 412,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Rofr/Rofo/Rofn",
+      "source": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Rofr/Rofo/Rofn",
+      "source": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Rofr/Rofo/Rofn",
+      "source": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Rofr/Rofo/Rofn",
+      "source": "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": 12,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Rofr/Rofo/Rofn",
+      "source": "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": 11,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Rofr/Rofo/Rofn",
+      "source": "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": 5,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Source Code Escrow",
+      "source": "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 472,
+      "rank": 11,
+      "keptWhole": false,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Source Code Escrow",
+      "source": "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 471,
+      "rank": 10,
+      "keptWhole": false,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Source Code Escrow",
+      "source": "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 475,
+      "rank": 6,
+      "keptWhole": false,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Source Code Escrow",
+      "source": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": 40,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Source Code Escrow",
+      "source": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": 50,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Source Code Escrow",
+      "source": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": 5,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Termination For Convenience",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 353,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Termination For Convenience",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 353,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Termination For Convenience",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 353,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Termination For Convenience",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 353,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Termination For Convenience",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 353,
+      "rank": 35,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Termination For Convenience",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 353,
+      "rank": 11,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Third Party Beneficiary",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 399,
+      "rank": 3,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Third Party Beneficiary",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 399,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Third Party Beneficiary",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 399,
+      "rank": 2,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Third Party Beneficiary",
+      "source": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 399,
+      "rank": 21,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Third Party Beneficiary",
+      "source": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 399,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Third Party Beneficiary",
+      "source": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 399,
+      "rank": 11,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Uncapped Liability",
+      "source": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 365,
+      "rank": 50,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Uncapped Liability",
+      "source": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 365,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Uncapped Liability",
+      "source": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 365,
+      "rank": 14,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Uncapped Liability",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 365,
+      "rank": 35,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Uncapped Liability",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 365,
+      "rank": 37,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Uncapped Liability",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 365,
+      "rank": 9,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Unlimited/All-You-Can-Eat-License",
+      "source": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": 40,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Unlimited/All-You-Can-Eat-License",
+      "source": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": 26,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Unlimited/All-You-Can-Eat-License",
+      "source": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": 32,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Unlimited/All-You-Can-Eat-License",
+      "source": "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Unlimited/All-You-Can-Eat-License",
+      "source": "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Unlimited/All-You-Can-Eat-License",
+      "source": "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": 1,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Volume Restriction",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 373,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Volume Restriction",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 373,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Volume Restriction",
+      "source": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 373,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Volume Restriction",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 373,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Volume Restriction",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 373,
+      "rank": 31,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Volume Restriction",
+      "source": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 373,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Warranty Duration",
+      "source": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": 49,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Warranty Duration",
+      "source": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": 39,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Warranty Duration",
+      "source": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": null,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Warranty Duration",
+      "source": "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+      "page": 1,
+      "plantedPage": 1,
+      "chunks": 470,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Warranty Duration",
+      "source": "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+      "page": 100,
+      "plantedPage": 100,
+      "chunks": 470,
+      "rank": 8,
+      "keptWhole": true,
+      "offsetsExact": true
+    },
+    {
+      "clauseType": "Warranty Duration",
+      "source": "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+      "page": 200,
+      "plantedPage": 200,
+      "chunks": 470,
+      "rank": 19,
+      "keptWhole": true,
+      "offsetsExact": true
+    }
+  ]
+}
