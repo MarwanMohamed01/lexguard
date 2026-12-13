@@ -12,12 +12,12 @@
   },
   "dependencies": {
     "@lexguard/rulebook": "0.0.0",
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "zod": "4.6.7",
-    "@cloudflare/workers-oauth-provider": "1.4.0"
+    "@cloudflare/workers-oauth-provider": "1.4.2"
   },
   "devDependencies": {
     "@lexguard/guardrails": "0.0.0",
-    "@modelcontextprotocol/client": "2.4.0"
+    "@modelcontextprotocol/client": "2.5.0"
   }
 }
