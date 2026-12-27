@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/assets/social-preview.png" alt="Lexguard: contract review where every claim carries a checked quote" width="820">
-</p>
-
 # Lexguard
 
 [![CI](https://github.com/MarwanMohamed01/lexguard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarwanMohamed01/lexguard/actions/workflows/ci.yml)
