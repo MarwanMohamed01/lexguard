@@ -1,6 +1,6 @@
 # Decisions
 
-PROJECT.md is the original spec and stays untouched. This file records where we
+PROJECT.md is the original spec (only its private working notes were removed). This file records where we
 deliberately deviated from it, or made a choice it left open, and why.
 Limits were checked against the official Cloudflare docs in November 2026.
 They change, so re-check before relying on them.
@@ -8,7 +8,7 @@ They change, so re-check before relying on them.
 ## D1. Document storage: D1 instead of R2
 
 - **Spec said:** store uploads in R2.
-- **Found:** enabling R2 asks for a payment method. Rule 3 of PROJECT.md is
+- **Found:** enabling R2 asks for a payment method. The free-only rule of the project is
   "free only, no card".
 - **Decision:** convert PDF/DOCX to Markdown at upload time, store only the
   Markdown chunks (with offsets) in D1, and keep a SHA-256 hash of the original
@@ -834,8 +834,6 @@ default 10), mode? ("hybrid" | "keyword" | "vector") }`, validated with a strict
   - The first CPU capture recorded nothing: the tail was started from the repo root with a
     path meant for `apps/worker`. The command now uses `--cwd apps/worker` from the root, and
     `scripts/cpu-load.mjs` makes one new upload so both Workflows run again under the tail.
-  - The API key appeared in clear text in a terminal shared with the assistant; it was not
-    used or repeated, and Marwan is asked to rotate it (`new-tenant-key.mjs --set`).
 
 ## D33. CPU on the deployed Worker (M3 step 8, 2026-11-25)
 

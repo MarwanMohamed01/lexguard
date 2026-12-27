@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" role="img" aria-labelledby="ti de">
+<title id="ti">Lexguard architecture</title>
+<desc id="de">People, agents and the trace viewer call the Lexguard Worker. It splits and indexes a contract, then reviews it rule by rule: search, screen, AI checker, verifier, report. It uses D1, Vectorize and Workers AI. A separate MCP server offers the same rulebook to outside clients.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5b64"/></marker></defs>
+<style>
+text{font-family:"Segoe UI",Helvetica,Arial,sans-serif;fill:#10202b}.t{font-size:17px;font-weight:600;text-anchor:middle}.s{font-size:14px;text-anchor:middle;fill:#3c4c55}.g{font-size:16px;font-weight:600}.l{font-size:14px;fill:#3c4c55}
+.bg{fill:#fff}.group{fill:#f4f6f7;stroke:#8fa0a8;stroke-width:1.5}.inner{fill:#e7ecee;stroke:#8fa0a8}
+.code{fill:#fff;stroke:#4a5b64;stroke-width:1.5}.opt{fill:#fff;stroke:#4a5b64;stroke-width:1.5;stroke-dasharray:6 4}.ext{fill:#10202b0d;stroke:#10202b;stroke-width:1.5}
+.ai{fill:#fbe3bd;stroke:#b8741a;stroke-width:1.5}.store{fill:#d5e8ee;stroke:#2f7288;stroke-width:1.5}
+.a,.d{fill:none;stroke:#4a5b64;stroke-width:1.8}.d{stroke-dasharray:6 4}
+</style><rect class="bg" width="1200" height="770" rx="12"/>
+<rect class="ext" x="64" y="28" width="220" height="62" rx="8"/>
+<text class="t" x="174.0" y="55">Person or script</text>
+<text class="s" x="174.0" y="75">REST API</text>
+<rect class="ext" x="330" y="28" width="220" height="62" rx="8"/>
+<text class="t" x="440.0" y="55">Another AI agent</text>
+<text class="s" x="440.0" y="75">A2A 1.0</text>
+<rect class="ext" x="596" y="28" width="220" height="62" rx="8"/>
+<text class="t" x="706.0" y="55">Trace viewer</text>
+<text class="s" x="706.0" y="75">runs, costs, audit log</text>
+<rect class="ext" x="900" y="28" width="240" height="62" rx="8"/>
+<text class="t" x="1020.0" y="55">MCP client</text>
+<text class="s" x="1020.0" y="75">e.g. Claude Desktop</text>
+<rect class="group" x="40" y="140" width="800" height="440" rx="12"/><text class="g" x="60" y="168">Lexguard service (Cloudflare Worker)</text>
+<rect class="group" x="880" y="140" width="280" height="216" rx="12"/><text class="g" x="900" y="168">Rulebook MCP server (Worker)</text>
+<rect class="code" x="64" y="184" width="752" height="52" rx="8"/>
+<text class="t" x="440.0" y="216">API gate: keys, daily quotas, kill switch</text>
+<path class="a" d="M174 90V138" marker-end="url(#m)"/>
+<path class="a" d="M440 90V138" marker-end="url(#m)"/>
+<path class="a" d="M706 90V138" marker-end="url(#m)"/>
+<path class="a" d="M1020 90V138" marker-end="url(#m)"/>
+<rect class="code" x="904" y="184" width="232" height="62" rx="8"/>
+<text class="t" x="1020.0" y="211">OAuth 2.1 sign-in</text>
+<text class="s" x="1020.0" y="231">with a Lexguard API key</text>
+<rect class="code" x="904" y="270" width="232" height="62" rx="8"/>
+<text class="t" x="1020.0" y="297">3 read-only tools</text>
+<text class="s" x="1020.0" y="317">get, list and search rules</text>
+<path class="a" d="M1020 246V268" marker-end="url(#m)"/>
+<path class="d" d="M904 215H818" marker-end="url(#m)"/>
+<rect class="code" x="64" y="284" width="210" height="62" rx="8"/>
+<text class="t" x="169.0" y="311">1. Split</text>
+<text class="s" x="169.0" y="331">by clause, exact positions</text>
+<rect class="code" x="330" y="284" width="210" height="62" rx="8"/>
+<text class="t" x="435.0" y="311">2. Index</text>
+<text class="s" x="435.0" y="331">keywords + vectors</text>
+<rect class="opt" x="606" y="284" width="210" height="62" rx="8"/>
+<text class="t" x="711.0" y="311">Extract clauses</text>
+<text class="s" x="711.0" y="331">optional, uses the AI model</text>
+<path class="a" d="M169 236V282" marker-end="url(#m)"/>
+<path class="a" d="M274 315H328" marker-end="url(#m)"/>
+<path class="d" d="M711 236V282" marker-end="url(#m)"/>
+<path class="a" d="M435 346V388" marker-end="url(#m)"/>
+<rect class="inner" x="64" y="390" width="752" height="166" rx="12"/><text class="g" x="84" y="418">3. Review: a fixed plan run by code, once per rule</text>
+<rect class="code" x="80" y="438" width="132" height="94" rx="8"/>
+<text class="t" x="146.0" y="471">Search</text>
+<text class="s" x="146.0" y="491">10 best</text>
+<text class="s" x="146.0" y="511">passages</text>
+<rect class="code" x="227" y="438" width="132" height="94" rx="8"/>
+<text class="t" x="293.0" y="471">Screen</text>
+<text class="s" x="293.0" y="491">withholds planted</text>
+<text class="s" x="293.0" y="511">instructions</text>
+<rect class="ai" x="374" y="438" width="132" height="94" rx="8"/>
+<text class="t" x="440.0" y="471">Checker</text>
+<text class="s" x="440.0" y="491">AI model, no tools,</text>
+<text class="s" x="440.0" y="511">fills in a form</text>
+<rect class="code" x="521" y="438" width="132" height="94" rx="8"/>
+<text class="t" x="587.0" y="471">Verifier</text>
+<text class="s" x="587.0" y="491">every quote</text>
+<text class="s" x="587.0" y="511">must exist</text>
+<rect class="code" x="668" y="438" width="132" height="94" rx="8"/>
+<text class="t" x="734.0" y="471">Report</text>
+<text class="s" x="734.0" y="491">cited, with</text>
+<text class="s" x="734.0" y="511">suggested edits</text>
+<path class="a" d="M212 485H225" marker-end="url(#m)"/>
+<path class="a" d="M359 485H372" marker-end="url(#m)"/>
+<path class="a" d="M506 485H519" marker-end="url(#m)"/>
+<path class="a" d="M653 485H666" marker-end="url(#m)"/>
+<rect class="store" x="880" y="430" width="280" height="110" rx="8"/>
+<text class="t" x="1020.0" y="471">Rulebook data</text>
+<text class="s" x="1020.0" y="491">GDPR: 786 rules</text>
+<text class="s" x="1020.0" y="511">NDA playbook: 17 rules</text>
+<path class="a" d="M1020 430V358" marker-end="url(#m)"/>
+<text class="l" x="1032" y="398" text-anchor="start">served to clients</text>
+<path class="a" d="M880 485H818" marker-end="url(#m)"/>
+<rect class="store" x="40" y="650" width="250" height="92" rx="8"/>
+<text class="t" x="165.0" y="682">D1 database</text>
+<text class="s" x="165.0" y="702">text, keyword index, results,</text>
+<text class="s" x="165.0" y="722">traces, audit log</text>
+<rect class="store" x="315" y="650" width="250" height="92" rx="8"/>
+<text class="t" x="440.0" y="682">Vectorize</text>
+<text class="s" x="440.0" y="702">one vector space</text>
+<text class="s" x="440.0" y="722">per tenant</text>
+<rect class="ai" x="590" y="650" width="250" height="92" rx="8"/>
+<text class="t" x="715.0" y="682">Workers AI</text>
+<text class="s" x="715.0" y="702">PDF to text, embeddings,</text>
+<text class="s" x="715.0" y="722">gemma-4 (via AI Gateway cache)</text>
+<path class="a" d="M165 584V646" marker-end="url(#m)" marker-start="url(#m)"/>
+<path class="a" d="M440 584V646" marker-end="url(#m)" marker-start="url(#m)"/>
+<path class="a" d="M715 584V646" marker-end="url(#m)" marker-start="url(#m)"/>
+<rect class="code" x="900" y="656" width="26" height="18" rx="4"/>
+<text class="l" x="938" y="670" text-anchor="start">Plain code</text>
+<rect class="ai" x="900" y="686" width="26" height="18" rx="4"/>
+<text class="l" x="938" y="700" text-anchor="start">AI model</text>
+<rect class="store" x="900" y="716" width="26" height="18" rx="4"/>
+<text class="l" x="938" y="730" text-anchor="start">Stored data</text>
+</svg>

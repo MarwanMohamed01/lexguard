@@ -6,6 +6,12 @@ Measured numbers are in [RESULTS.md](RESULTS.md); threats in [THREAT_MODEL.md](T
 
 ## 1. The picture
 
+<p align="center">
+  <img src="assets/architecture.svg" alt="Architecture: callers reach the Lexguard Worker, which splits, indexes and reviews a contract using D1, Vectorize and Workers AI; a separate MCP server offers the same rulebook to outside clients" width="100%">
+</p>
+
+The same system with every component and call:
+
 ```mermaid
 flowchart LR
   subgraph Callers
@@ -33,7 +39,9 @@ flowchart LR
     LLM[gemma-4<br/>quarantined readers]
   end
 
-  MCP[rulebook MCP Worker<br/>OAuth, GDPR + NDA playbook]
+  RB[(Rulebook package<br/>pinned GDPR + NDA playbook)]
+  MCP[rulebook MCP Worker<br/>OAuth, read-only tools]
+  C[MCP client]
 
   U --> API
   A --> API
@@ -44,7 +52,10 @@ flowchart LR
   IX --> D1
   API --> EX --> LLM
   API --> RV
-  RV -- rules by clause type --> MCP
+  RB -- rule text, bundled --> RV
+  RB -- same data --> MCP
+  C --> MCP
+  MCP -- checks the API key --> API
   RV -- hybrid search --> D1
   RV -- hybrid search --> VZ
   RV -- passages + rule --> LLM
@@ -85,14 +96,14 @@ batches and 12 embedding batches. Nothing ever puts the whole document in a prom
 
 ## 3. The agents, and why this orchestration
 
-| Role (PROJECT.md 3.2) | In Lexguard                                                                                        |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| Supervisor            | The `ReviewDocument` Workflow: fixed plan from typed input, budgets, call cap, stop conditions     |
-| Extractors (parallel) | Quarantined gemma-4 readers in parallel Workflow steps                                             |
-| Researchers (swarm)   | Code that fetches rules by ID or clause type through the rulebook MCP server (allowlisted, no web) |
-| Risk analyst          | The checker (one model call per rule, structured verdict)                                          |
-| Verifier              | `packages/verifier`: deterministic span check, not a model                                         |
-| Synthesizer           | `packages/report`: deterministic report and redline from verified claims                           |
+| Role (PROJECT.md 3.2) | In Lexguard                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| Supervisor            | The `ReviewDocument` Workflow: fixed plan from typed input, budgets, call cap, stop conditions    |
+| Extractors (parallel) | Quarantined gemma-4 readers in parallel Workflow steps                                            |
+| Researchers (swarm)   | Code that reads rules by ID from the bundled rulebook (no web); outside agents use the MCP server |
+| Risk analyst          | The checker (one model call per rule, structured verdict)                                         |
+| Verifier              | `packages/verifier`: deterministic span check, not a model                                        |
+| Synthesizer           | `packages/report`: deterministic report and redline from verified claims                          |
 
 **Patterns compared.** _Hierarchical with an LLM supervisor_ is flexible but lets document text
 steer what runs, which is exactly what a planted instruction wants. _Debate_ (two models argue)

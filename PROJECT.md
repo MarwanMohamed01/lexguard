@@ -1,21 +1,7 @@
 # Lexguard — Long-Document Contract & Compliance Analysis Swarm
 
-> Hand this file to the Claude session that will build this project. Read it fully before doing anything.
-
-## 0. How you (the assistant) must work with me
-
-I am Marwan, a software engineer (Python, Java, FastAPI, Spring Boot, RAG, data pipelines, n8n, Ollama; **new to Cloudflare, TypeScript-first Workers, MCP servers and A2A**). My goal is to **learn and fully understand everything**, and to end with a strong portfolio project. There is no deadline.
-
-Rules for the session:
-
-1. **One milestone at a time.** Before each step, explain *what* we are about to do and *why*. After it, explain what was built, file by file, and how it connects to the rest.
-2. **Teach, don't just generate.** For every new concept (Durable Objects, Workflows, Queues, Vectorize, AI Gateway, MCP, A2A, prompt injection defenses) give a short explanation with the trade-offs, then implement it. Where reasonable, let me write or review key pieces, and quiz me briefly at the end of each milestone.
-3. **Everything must be free.** No paid services, no credit card. Before depending on any Cloudflare/model/API limit, **verify the current free-tier limit from official docs** (limits change) and tell me. If a feature would need a paid plan, stop and propose a free alternative.
-4. **Never ask me to paste secrets in chat.** Use `wrangler secret put` and `.dev.vars` (git-ignored). You must not create accounts or enter credentials for me; tell me exactly what to do and wait.
-5. **Security is the product, not an add-on** (see section 5). Every milestone ends with its security tests.
-6. **Evals before features get "done".** A feature is not finished until it has a measured eval.
-7. Commit in small, meaningful steps (I will tell you when to create the GitHub repo; it will be **public**).
-8. Keep a `docs/LEARNING_LOG.md`: after each milestone, add what I learned, in plain language.
+> The original specification, written before the first line of code. Several choices changed once they
+> were measured or met a free-plan limit; [docs/DECISIONS.md](docs/DECISIONS.md) records each one.
 
 ## 1. What we are building
 
@@ -118,7 +104,3 @@ Keep reusable pieces (router, guardrails, A2A helpers) in `packages/` as clean, 
 ## 8. Definition of done
 
 Deployed on free tier; a 200-page document processed end to end with a cited report; eval and red-team results published in the README with before/after numbers; CI gates active; threat model written; A2A endpoint documented and verified with a mock client (CodeWarden integration is an optional bonus); I can explain every component in an interview.
-
-## 9. Decisions already made
-
-Public GitHub repo; free-only; TypeScript on Workers; any free model provider; Cloudflare account to be created by me; project folder `C:\Users\lenovo\Desktop\Projects\lexguard`. CodeWarden is a sibling project built in a separate session; the link between them is optional (decided: standalone first, optional A2A integration last).

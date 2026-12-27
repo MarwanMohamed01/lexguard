@@ -52,10 +52,10 @@ trust more. Every crossing needs validation.
  Internet users ──TB1──►┐
  A2A agents ─────TB1──►├─► Worker API ──► Workflow / Supervisor ──► Report
                         │       │                 │
- Document text ──TB2────┘       │                 ├──TB4──► MCP servers (rulebook, clause-store)
- (inside uploads)               │                 ├──TB5──► Web (allowlisted fetch only)
-                                │                 └──TB6──► Model providers (Workers AI, Gemini, Groq)
-                                └──TB3──► Storage: D1, Vectorize, DO SQLite (per-tenant namespaces)
+ Document text ──TB2────┘       │                 ├──TB4──► MCP server (rulebook)
+ (inside uploads)               │                 ├──TB5──► Web (not used: no fetch is built)
+                                │                 └──TB6──► Model provider (Workers AI)
+                                └──TB3──► Storage: D1, Vectorize (separated per tenant)
 
  Developer laptop / GitHub / npm ──TB7──► CI ──► Deployed Worker
 ```
