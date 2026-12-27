@@ -234,4 +234,10 @@ and their results are committed.
 | [`evals`](evals)                         | Every measurement, with its data scripts and results                       |
 | [`experiments`](experiments)             | Small probes used to measure Cloudflare's limits                           |
 
+## Licence
+
+The code is under the [MIT licence](LICENSE). Third-party texts and data keep their own terms: the
+GDPR text in the rulebook comes from EUR-Lex, and the NDA playbook and the contract excerpts in the
+results come from ContractNLI and CUAD (both CC BY 4.0).
+
 Built by [Marwan Mohamed](https://github.com/MarwanMohamed01).
