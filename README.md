@@ -23,7 +23,7 @@ can be **measured and defended**, not just demoed.
 - **The contract cannot give orders.** The models that read it have no tools and can only fill in a
   form. Code decides what runs.
 - **Every number can be traced.** Results come from public datasets and committed files, with
-  1,049 automated tests.
+  1,050 automated tests.
 
 [Example](#what-a-finding-looks-like) · [Architecture](#architecture) · [How it works](#how-it-works) · [Results](#results) ·
 [Security](#security) · [Limits](#known-limits) · [API](#use-the-api) · [Run it](#run-it-yourself) ·
@@ -223,7 +223,7 @@ and their results are committed.
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, one review step by step, repository map           |
 | [docs/RESULTS.md](docs/RESULTS.md)           | Every measurement, its data, its baseline and its test        |
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Assets, attackers, 27 threats and their defences              |
-| [docs/DECISIONS.md](docs/DECISIONS.md)       | 75 design decisions, including the ones that did not work out |
+| [docs/DECISIONS.md](docs/DECISIONS.md)       | 76 design decisions, including the ones that did not work out |
 | [docs/LEARNING_LOG.md](docs/LEARNING_LOG.md) | What I learned at each milestone, in plain language           |
 
 | Folder                                   | What is inside                                                             |

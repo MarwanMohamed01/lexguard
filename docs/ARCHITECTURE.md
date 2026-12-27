@@ -92,7 +92,7 @@ flowchart LR
    latency; never contract text); every decision is an event in a per-tenant hash chain (D67, D72).
 
 A 200-page document is about 600,000 characters: roughly 380 chunks, 4 detection windows, 4 store
-batches and 12 embedding batches. Nothing ever puts the whole document in a prompt.
+batches and 16 embedding batches. Nothing ever puts the whole document in a prompt.
 
 ## 3. The agents, and why this orchestration
 

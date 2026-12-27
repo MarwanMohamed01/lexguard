@@ -11,7 +11,7 @@
 //               160 tokens/s: ~15 hours per variant of the full corpus.
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { embeddingBatches } from "@lexguard/retrieval";
+import { EMBED_MAX_PADDED_CHARS, embeddingBatches } from "@lexguard/retrieval";
 import { normalize } from "./search";
 
 export const CACHE_DIR = new URL("../data/retrieval/", import.meta.url);
@@ -32,8 +32,7 @@ export interface Embedder {
    * Padded characters per request: texts in the batch x the longest one. Workers AI pads every
    * text of a batch to the longest, and both its 60,000-token request limit and its billing
    * count the padded size (measured, D26: one 842-token text alone = 842 tokens; with four
-   * 6-token texts = 4,210 tokens). 100,000 padded chars is ~31k tokens at the measured 3.19
-   * chars per token, so even text twice as dense in tokens stays under the limit.
+   * 6-token texts = 4,210 tokens). The cap assumes one token per character, the worst case (D76).
    */
   maxPaddedChars: number;
   embed(texts: readonly string[]): Promise<Embedded>;
@@ -125,7 +124,7 @@ export function ollamaEmbedder(url = "http://127.0.0.1:11434", model = "bge-m3")
   return {
     name: `ollama-${model}`,
     batch: 16,
-    maxPaddedChars: 100_000,
+    maxPaddedChars: EMBED_MAX_PADDED_CHARS,
     async embed(texts) {
       const response = await fetch(`${url}/api/embed`, {
         method: "POST",
@@ -145,7 +144,7 @@ export function workersAiEmbedder(url = "http://127.0.0.1:8787"): Embedder {
   return {
     name: "workers-ai-bge-m3",
     batch: 100,
-    maxPaddedChars: 100_000,
+    maxPaddedChars: EMBED_MAX_PADDED_CHARS,
     async embed(texts) {
       const response = await fetch(`${url}/embed`, {
         method: "POST",

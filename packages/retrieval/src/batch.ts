@@ -11,10 +11,12 @@
  */
 export const EMBED_BATCH = 32;
 /**
- * Padded characters per request: ~31k tokens at the measured 3.19 characters per token, so
- * even text twice as dense in tokens stays under the 60,000-token limit.
+ * Padded characters per request. Set for the worst case, one token per character, so a request
+ * stays under the 60,000-token limit however dense its text is; the rest is room for the
+ * tokens the model adds to each text. The average is 3.19 characters per token, but real
+ * contract text went down to 1.43 and broke the earlier cap of 100,000 (D76).
  */
-export const EMBED_MAX_PADDED_CHARS = 100_000;
+export const EMBED_MAX_PADDED_CHARS = 55_000;
 
 /**
  * Indices of texts (given by their lengths) grouped into requests, longest first. Every index

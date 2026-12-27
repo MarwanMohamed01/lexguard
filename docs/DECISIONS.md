@@ -2781,3 +2781,19 @@ All findings are in development tools:
   exposed). They now keep the committed section when no answer is cached. Checked locally with the
   local-only data moved away: RESULTS.md matched. `cuad-retrieval.json` is still rewritten smaller in
   CI (no embeddings there); it feeds no table, so it is left as is.
+
+## D76. Embedding batches sized for the worst case, found by the live 200-page run (2026-12-27)
+
+- **What happened:** the first live run of the 247-page demo document failed at `embed 3` with
+  `8007: Max context reached 64160 tokens but model supports only 60000`. The task ended as
+  `TASK_STATE_FAILED indexing_failed`; four attempts gave the same error, since retrying cannot help.
+- **Cause:** D26 capped a request at 100,000 padded characters, about 31k tokens at the average 3.19
+  characters per token, assuming no text is more than twice as dense. The failing batch held 32
+  chunks of up to 2,873 characters, padded to 2,005 tokens each: 1.43 characters per token.
+- **Fix:** the cap is now **55,000** padded characters. A token covers at least one character of
+  normalised text, so a request stays under 60,000 tokens whatever the text; the difference is room
+  for the tokens the model adds. No tokenizer is needed in the Worker.
+- **Cost, replayed on the document's real chunk lengths (374 chunks):** 16 requests instead of 12,
+  and 1.8% fewer padded characters billed, because smaller groups pad less.
+- **Why the tests missed it:** they checked the plan against the character cap, never against the
+  token limit it stands for. A new test does that at one token per character.

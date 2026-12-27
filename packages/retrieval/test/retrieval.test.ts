@@ -137,6 +137,15 @@ describe("embeddingBatches", () => {
     }
   });
 
+  it("stays under the 60,000-token request limit even at one token per character (D76)", () => {
+    // The live 200-page run failed on 32 texts of up to 2,873 characters (2,005 tokens each).
+    for (const length of [500, 1_800, 2_873, 4_000]) {
+      const plan = embeddingBatches(Array.from({ length: 100 }, () => length));
+      // + 2: the start and end tokens the model adds to every text.
+      for (const batch of plan) expect(batch.length * (length + 2)).toBeLessThanOrEqual(60_000);
+    }
+  });
+
   it("refuses a text too long for any request, and nonsense limits", () => {
     expect(() => embeddingBatches([11], 2, 10)).toThrow();
     expect(() => embeddingBatches([1], 0, 10)).toThrow();

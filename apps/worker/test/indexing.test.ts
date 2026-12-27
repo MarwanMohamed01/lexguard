@@ -223,15 +223,15 @@ describe("indexing job", () => {
   });
 
   it("caps each embedding request by padded size, longest chunks first", async () => {
-    // 40 chunks of 3,500 chars: 28 x 3,500 = 98,000 fits the padded size, 29 would not.
+    // 40 chunks of 3,500 chars: 15 x 3,500 = 52,500 fits the padded size, 16 would not.
     const doc = await readyDocument(
       "acme",
       Array.from({ length: 40 }, (_, i) => String(i).padEnd(3_500, "x")),
     );
     const fake = fakeServices();
     const outcome = await runIndexing(env.DB, fake.services, doc.params, directSteps().step);
-    expect(outcome).toEqual({ indexed: 40, batches: 2 });
-    expect(fake.embedCalls.map((c) => c.length)).toEqual([28, 12]);
+    expect(outcome).toEqual({ indexed: 40, batches: 3 });
+    expect(fake.embedCalls.map((c) => c.length)).toEqual([15, 15, 10]);
   });
 
   it("caps each embedding request at EMBED_BATCH texts (CPU per step, D33)", async () => {
