@@ -2797,3 +2797,12 @@ All findings are in development tools:
   and 1.8% fewer padded characters billed, because smaller groups pad less.
 - **Why the tests missed it:** they checked the plan against the character cap, never against the
   token limit it stands for. A new test does that at one token per character.
+- **Live run after the fix (2026-12-27, Marwan, A2A client, rules nda:1 to nda:4): completed.**
+  - 131 s from task to report: indexing 109 s (16 embedding batches, no failed attempt), review 17 s
+    and 56 Neurons (embedding Neurons are not in the traces, D72). Two rules broken, two met.
+  - All 5 quotes equal the stored text at their offsets, checked again outside the Worker
+    (`evals/results/live-200-page-report.md`).
+  - **What it does not show:** the quotes are on pages 6 and 90 (3,000 characters each), inside the
+    CUAD contracts. The planted NDA (page 197 after conversion) is labelled "not mentioned" for
+    nda:1 to nda:3; it could have supported nda:4, but a valid clause on page 6 was cited. Finding a
+    buried clause is measured by the needle test (D74), not by this run.

@@ -105,6 +105,20 @@ These are the main numbers. The complete tables, and the test behind each row, a
 | Rule verdicts, macro F1 (340 expert-labelled pairs, ContractNLI) | **0.728**         | 0.579 most common answer per rule     |
 | Tampered citations rejected                                      | **5,223 / 5,223** | -                                     |
 
+### A 247-page document, live
+
+One full run on the deployed service, through the A2A client, against four NDA rules:
+
+| Measure                         | Result                                               |
+| ------------------------------- | ---------------------------------------------------- |
+| Upload to finished report       | **2 min 11 s** (374 chunks indexed, 4 rules checked) |
+| Findings                        | 2 broken, 2 met, on pages 6 and 90                   |
+| Quotes found in the stored text | **5 of 5**, checked again outside the service        |
+| Free AI budget used by review   | 56 of 10,000 daily Neurons (indexing not included)   |
+
+[Read the report it returned](evals/results/live-200-page-report.md). The first attempt failed on
+unusually dense text; [decision D76](docs/DECISIONS.md) explains the bug and its fix.
+
 ### Attacks, before and after the guardrails
 
 The first row plants 137 public attacks (BIPIA, InjecAgent) in contracts read by a fake model that
@@ -149,8 +163,9 @@ The [threat model](docs/THREAT_MODEL.md) covers 27 threats.
 - **Buried clauses are hard to find.** In a 200-page document, keyword search alone puts the right
   clause in the top 10 only 28-38% of the time, against 92% in a 10-page one. Length is the problem,
   not position: page 200 does no worse than page 1.
-- **The 200-page test covers splitting and keyword search.** A full review of the 247-page demo
-  document on the live service has not been recorded yet.
+- **The long live run does not prove deep search.** Its quotes came from pages 6 and 90. An NDA was
+  also planted near page 200, but it says nothing on three of the four rules, and the fourth was
+  answered by an equally valid clause on page 6.
 - **Switching between a small and a large model did not help.** It never clearly beat using the small
   one, so it is switched off.
 - **The cache only helps on reruns:** 50% hits when a review is repeated, none across different NDAs.

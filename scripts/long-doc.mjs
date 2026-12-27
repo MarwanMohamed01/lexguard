@@ -5,9 +5,9 @@
 //
 // Public data only (D10): real CUAD contracts (by SHA-256 order of their titles) joined until
 // the text passes 200 pages of 3,000 characters, with one real ContractNLI test NDA (the
-// shortest one) planted as its own paragraphs on page 200. The NDA playbook rules (nda:1 ...)
-// can only find evidence in that NDA, so a cited finding in the report proves the clause was
-// found at page 200 of a long document. Written as a DOCX (the upload takes PDF or DOCX) with
+// shortest one) planted as its own paragraphs on page 200. The CUAD contracts have
+// confidentiality clauses too, so a cited finding proves the NDA was found only if its offsets
+// lie inside it (live run, D76: the quotes came from pages 6 and 90). Written as a DOCX (the upload takes PDF or DOCX) with
 // only Node's own zlib: no new dependency. Needs the datasets:
 //   npm run fetch:cuad -w @lexguard/evals ; npm run fetch:contractnli -w @lexguard/evals
 // Then send it with your key (hidden prompt), e.g. through A2A:
